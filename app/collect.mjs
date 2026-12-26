@@ -32,7 +32,7 @@ await save('own',Object.fromEntries([...rec].map(([k,a])=>[k,cut(a,48).map(row)]
 const day=await load('day')||{};for(const k in day)if(!(day[k]=day[k].filter(p=>p[0]>NOW-24*H)).length)delete day[k];
 for(const s of live){if(rec.has(s.id)||s.avg==null)continue;const a=day[s.id]??=[];if(!a.length||a[a.length-1][0]<s.t)a.push(row(s))}await save('day',day);
 /* Swiss model, in case a browser cannot load it itself */
-const model=async(f,every,run)=>{const o=await load(f+'-at');if(o&&NOW-o.at<every)return;try{const v=await run();await save(f,v);await save(f+'-at',{at:NOW})}catch(e){console.warn('Swiss model:',f,e?.code||String(e).slice(0,120))}};
+const model=async(f,every,run)=>{const o=await load(f+'-at'),n=Object.keys(src.LEARN).length;if(o&&o.n===n&&NOW-o.at<every)return;try{const v=await run();v.at=NOW;await save(f,v);await save(f+'-at',{at:NOW,n})}catch(e){console.warn('Swiss model:',f,e?.code||String(e).slice(0,120))}};
 await model('outlook',55*MIN,()=>src.outlook());await model('surface',170*MIN,()=>src.surface());
 /* keeps every reading of the lake stations that share no past themselves, one file per month, for later learning */
 const GEO=JSON.parse(await readFile(path.join(HERE,'site','geo.json'),'utf8')),KX=76.2,KZ=111.2;

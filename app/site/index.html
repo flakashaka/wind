@@ -651,7 +651,10 @@ const lnEvery=()=>HOSTED?H:pace()>1?2*H:H;
 async function lnLoad(){
   if(LN.busy)return;LN.busy=true;try{
     LN.m??=await(await fetch('learned.json',{cache:'no-cache'})).json();LN.d??=await(await fetch('days.json',{cache:'no-cache'})).json();
-    if(!LN.o||Date.now()-LN.oAt>lnEvery()){await lnExtend();let o=HOSTED?await api('api/outlook'):await src.outlook().catch(e=>ONGIT?saved('outlook',10):Promise.reject(e));if(ONGIT&&!Object.values(o.m||{}).some(x=>Object.keys(x||{}).length))o={...o,m:(await saved('outlook',10).catch(()=>o)).m||{}};LN.o=o;LN.oAt=Date.now()}
+    if(!LN.o||Date.now()-LN.oAt>lnEvery()){await lnExtend();let o=null;
+      /* on GitHub the saved copy comes first: it is at most about an hour old, and the free limit of Open-Meteo for this address is not used up */
+      if(ONGIT)o=await saved('outlook',10).then(v=>Date.now()-(v.at||0)<150*MIN&&Object.values(src.LEARN).every(x=>v.s?.[x[3]])?v:null).catch(()=>null);
+      o??=HOSTED?await api('api/outlook'):await src.outlook().catch(e=>ONGIT?saved('outlook',10):Promise.reject(e));if(ONGIT&&!Object.values(o.m||{}).some(x=>Object.keys(x||{}).length))o={...o,m:(await saved('outlook',10).catch(()=>o)).m||{}};LN.o=o;LN.oAt=Date.now()}
     LN.err='';await lnCalc();
     if(ONGIT&&Date.now()-(LN.dayAt||0)>25*MIN)try{const q=await saved('day',10);LN.dayAt=Date.now();for(const id of LIDS)if(q[id])LN.rows.set(id,q[id].map(([t,avg,max])=>({t,avg,max})))}catch{}
     for(const id of lnNeed()){const every=HOSTED?10*MIN:/^meteoswiss/.test(id)?3*H:Infinity;if(Date.now()-(LN.got.get(id)||0)<every||(!HOSTED&&!/^meteoswiss/.test(id)))continue;
