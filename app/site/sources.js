@@ -25,7 +25,6 @@ const CLUB={zug:['Yacht Club Zug',417,47.1723,8.5049,'https://www.yczug.ch/ycz_s
   twann:['Twann',433,47.0935,7.1565,'https://twann.meteobase.ch/','https://twann.meteobase.ch/'],
   petersinsel:['St. Petersinsel',440,47.069,7.137,'https://st-petersinsel.meteobase.ch/','https://st-petersinsel.meteobase.ch/'],
   ipsachdorf:['Ipsach village',450,47.1135,7.235,'https://ipsach.meteobase.ch/','https://ipsach.meteobase.ch/'],
-  bielhafen:['Biel harbour',432,47.133,7.238,'https://biel-hafen.meteobase.ch/','https://biel-hafen.meteobase.ch/'],
   faoug:['Faoug, Lake Murten',434,46.91,7.074,'https://faoug.meteobase.ch/','https://faoug.meteobase.ch/'],
   thun:['Thun Strandbad, Windsurfclub Thun',562,46.7399,7.635,'https://www.thunerwetter.ch/wind2.html','https://www.thunerwetter.ch/wind2.html'],
   /* pages that only show values in a browser: read by the page in Claude, not by the server */
@@ -153,7 +152,7 @@ function arpaRows(t,c){const m=new Map();for(const x of parse(t)||[]){if(x.idsen
 const jobs=[
   {every:(often?20:60)*MIN,max:60*MIN,label:'Lake Como (ARPA Lombardia)',run:async()=>{const u=arpaUrl(Object.values(ARPA).flatMap(c=>[c[4],c[5]]),Date.now()-12*H),r=await get([u]);if(!r[u])throw{code:'empty'};for(const[k,c]of Object.entries(ARPA)){const l=arpaRows(r[u],c).pop();if(l)put('arpa-'+k,{name:c[0],net:'arpa',alt:c[1],lat:c[2],lon:c[3],...l})}}},
   {every:(often?1:5)*MIN,label:'Sailing club stations',run:()=>clubs(['zug','estavayer','bottighofen','auvernier','lugano','sisikon'])},
-  {every:(often?5:10)*MIN,label:'Lake Biel, Lake Murten and Thun harbours',run:()=>clubs(['ipsach','vingelz','erlach','moerigen','twann','petersinsel','ipsachdorf','bielhafen','faoug','thun'])},
+  {every:(often?5:10)*MIN,label:'Lake Biel, Lake Murten and Thun harbours',run:()=>clubs(['ipsach','vingelz','erlach','moerigen','twann','petersinsel','ipsachdorf','faoug','thun'])},
   ...(often?[]:[{every:10*MIN,label:'Davos and Ascona',run:()=>clubs(['davos','ascona'])}]),
   ...AREAS.map(u=>({every:(often?3:5)*MIN,max:10*MIN,label:'winds.mobi',run:async()=>{const r=await get([u]);if(!r[u])throw{code:'empty'};readWinds(r[u])}})),
   {every:(often?3:10)*MIN,max:10*MIN,label:'MeteoSwiss',run:async()=>{const r=await get([VQ]);if(!r[VQ])throw{code:'empty'};readMs(r[VQ])}},
