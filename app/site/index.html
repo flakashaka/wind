@@ -566,7 +566,7 @@ const LIDS=Object.keys(src.LEARN),lab=id=>src.LEARN[id][0],lakeId=id=>src.LEARN[
 /* stations whose measurements of the last day are needed, and the places shown for the chosen lake */
 const lnNeed=()=>LIDS.filter(id=>id===cur&&!spot(id)||LN.m?.own.includes(src.LEARN[id][3])),fcShown=()=>LIDS.filter(id=>!LKS.pick||lakeId(id)===LKS.pick);
 /* is every place in it? A copy from before a place was added is not enough */
-const lnAll=o=>Object.values(src.LEARN).every(x=>o?.s?.[x[3]]);
+const LN0=Object.values(src.LEARN),lnAll=o=>LN0.every(x=>o?.s?.[x[3]]);
 if(!HOSTED)try{const q=JSON.parse(localStorage.getItem(LK));if(q){if(Date.now()-q.oAt<3*H&&lnAll(q.o)){LN.o=q.o;LN.oAt=q.oAt}for(const[k,a,g]of q.rows){LN.rows.set(k,a.map(([t,avg,max])=>({t,avg,max})));LN.got.set(k,g)}}}catch{}
 const keepLn=()=>{if(HOSTED)return;try{localStorage.setItem(LK,JSON.stringify({o:LN.o,oAt:LN.oAt,rows:[...LN.rows].map(([k,a])=>[k,a.map(p=>[p.t,Math.round(p.avg*10)/10,p.max==null?null:Math.round(p.max*10)/10]),LN.got.get(k)||0])}))}catch{}};
 /* o: {t:[hour times], s:{place:{ws,gu,sw,p,t,rh,cc,u,v}}, k:{cha,sae,pil:{w,u,v,t}}, q:{ge,ba,rh,lu,zh:{p,t,g}}, m:{station:{hour time:{...}}}}; rows: measurements */
@@ -656,7 +656,9 @@ async function lnLoad(){
     if(!LN.o||Date.now()-LN.oAt>lnEvery()){await lnExtend();let o=null;
       /* on GitHub the saved copy comes first: it is at most about an hour old, and the free limit of Open-Meteo for this address is not used up */
       if(ONGIT)o=await saved('outlook',10).then(v=>Date.now()-(v.at||0)<150*MIN&&lnAll(v)?v:null).catch(()=>null);
-      o??=HOSTED?await api('api/outlook'):await src.outlook().catch(e=>ONGIT?saved('outlook',10):Promise.reject(e));if(ONGIT&&!Object.values(o.m||{}).some(x=>Object.keys(x||{}).length))o={...o,m:(await saved('outlook',10).catch(()=>o)).m||{}};LN.o=o;LN.oAt=lnAll(o)?Date.now():Date.now()-lnEvery()+5*MIN}
+      o??=HOSTED?await api('api/outlook'):await src.outlook().catch(e=>ONGIT?saved('outlook',10):Promise.reject(e));if(ONGIT&&!Object.values(o.m||{}).some(x=>Object.keys(x||{}).length))o={...o,m:(await saved('outlook',10).catch(()=>o)).m||{}};/* stations that appeared after the list was made */
+      const add=ONGIT?Object.values(src.LEARN).filter(x=>!o.s[x[3]]&&!LN0.includes(x)):[];if(add.length)try{const e=await src.outlook(add),into=(A,B)=>{if(!A||!B)return;const ix=A.t.map(t=>B.t.indexOf(t));for(const k in B.s)if(!A.s[k])A.s[k]=Object.fromEntries(Object.entries(B.s[k]).map(([c,v])=>[c,ix.map(i=>i<0?null:v[i])]))};into(o,e);into(o.d,e.d)}catch{}
+      LN.o=o;LN.oAt=lnAll(o)?Date.now():Date.now()-lnEvery()+5*MIN}
     LN.err='';await lnCalc();
     if(ONGIT&&Date.now()-(LN.dayAt||0)>25*MIN)try{const q=await saved('day',10);LN.dayAt=Date.now();for(const id of LIDS)if(q[id])LN.rows.set(id,q[id].map(([t,avg,max])=>({t,avg,max})))}catch{}
     for(const id of lnNeed()){const every=HOSTED?10*MIN:/^meteoswiss/.test(id)?3*H:Infinity;if(Date.now()-(LN.got.get(id)||0)<every||(!HOSTED&&!/^meteoswiss/.test(id)))continue;
