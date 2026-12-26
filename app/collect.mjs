@@ -17,7 +17,7 @@ async function text(u){const r=await fetch(u,{headers:{'user-agent':AGENT},signa
   const b=Buffer.from(await r.arrayBuffer()),t=b.toString('utf8');return t.includes('\ufffd')&&!/utf-?8/i.test(r.headers.get('content-type')||'')?b.toString('latin1'):t}
 /* one retry after a pause, except when a site says no; never more than two requests at a time to the same small site */
 const lanes=new Map(),lane=(u,run)=>{const h=new URL(u).hostname.split('.').slice(-2).join('.'),L=lanes.get(h)||lanes.set(h,[Promise.resolve(),Promise.resolve()]).get(h),k=(L.n=(L.n||0)+1)%2;return L[k]=L[k].then(run,run)};
-const get=async urls=>{const out={};await Promise.all(urls.map(u=>lane(u,async()=>{for(let k=0;k<2;k++)try{const t0=Date.now();out[u]=await text(u);if(/meteobase/.test(u))console.log('answer:',u,Date.now()-t0,'ms');delete problems[u];return}catch(e){problems[u]=why(e);if(k||(e?.status>=400&&e.status<500))return;await new Promise(f=>setTimeout(f,3000))}})));
+const get=async urls=>{const out={};await Promise.all(urls.map(u=>lane(u,async()=>{for(let k=0;k<2;k++)try{const t0=Date.now();out[u]=await text(u);if(/meteobase/.test(u)){console.log('answer:',u,Date.now()-t0,'ms');if(/twann|wsa/.test(u))console.log('RAW',JSON.stringify(out[u].slice(0,200)),out[u].length,JSON.stringify(out[u].slice(Math.max(0,out[u].indexOf('<main')),out[u].indexOf('<main')+2600)))};delete problems[u];return}catch(e){problems[u]=why(e);if(k||(e?.status>=400&&e.status<500))return;await new Promise(f=>setTimeout(f,3000))}})));
   return out};
 const src=globalThis.windSources({get,MS,HF,often:true}),{st,rec,jobs}=src,r1=v=>v==null?null:Math.round(v*10)/10,row=p=>[p.t,r1(p.avg),r1(p.max),p.dir==null?null:Math.round(p.dir)];
 await mkdir(OUT,{recursive:true});
