@@ -98,6 +98,7 @@ svg text{font:13px Barlow,Arial,sans-serif;fill:var(--mut)}
 .warn{background:var(--soft);border-radius:6px;padding:10px 12px;font-size:15px}
 details{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}summary::before{content:"+";width:20px;font-weight:700}details[open]>summary::before{content:"–"}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 6px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+#ownpage iframe{width:100%;height:600px;border:1px solid var(--line);border-radius:8px;background:#fff}#ownpage p{margin:6px 0 14px}
 .links{display:flex;flex-wrap:wrap;gap:4px 18px}.links a{min-height:36px;display:inline-flex;align-items:center}
 @media(max-width:900px){#panel{border:0;overflow:visible}}
 </style>
@@ -124,6 +125,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:ta
 <button id="back" class="plain" type="button">All stations</button>
 <h2 id="name" tabindex="-1"></h2><div class="mut" id="sub"></div>
 <div class="now" id="now"></div>
+<section id="ownpage" hidden></section>
 <div id="ranges" role="group" aria-label="Time range"></div>
 <div class="lg"><span><i style="background:var(--avg)"></i>Mean</span><span><i style="background:var(--gust)"></i>Gust</span><button id="unzoom" type="button" class="plain" style="margin-left:auto;min-height:32px" hidden>Reset zoom</button></div>
 <div id="chart"><svg id="svg" tabindex="0" role="img" aria-label="Wind over time"></svg><div id="tip" hidden></div></div>
@@ -205,7 +207,7 @@ let ownAt=0,savedAt=0;const ownRows=async()=>{if(Date.now()-ownAt<9*MIN)return;c
 const ghJobs=()=>[{every:3*MIN,label:'the readings saved on GitHub',run:async()=>{const j=await saved('live',1);for(const x of j.stations)src.put(x.id,x);savedAt=j.at;serverFails=j.fails||[];await ownRows().catch(()=>{})}},
   ...src.jobs.filter(j=>/^(winds\.mobi|MeteoSwiss)$/.test(j.label)).map(j=>{let bad=0;return{every:4*MIN,label:j.label,run:async()=>{if(bad<3)try{await j.run();bad=0}catch{bad++}}}})];
 /* past readings: straight from the network, else what GitHub saved in the last day */
-const ghPull=async(id,h,g)=>{let q=null;try{q=await src.pull(id,h,g)}catch{}if(q?.own){await ownRows().catch(()=>{});return src.pull(id,h,g)}if(q?.rows?.length)return q;
+const ghPull=async(id,h,g)=>{if(mbUrl(id)){await mbRows().catch(()=>{});const f=Date.now()-h*H,rows=(src.rec.get(id)||[]).filter(p=>p.t>=f);if(!rows.length&&!st.has(id))return{rows:[],note:'No past readings of this station are saved for this period.'};return{rows,note:'The past readings are taken once a day from the chart of the station.'}}let q=null;try{q=await src.pull(id,h,g)}catch{}if(q?.own){await ownRows().catch(()=>{});return src.pull(id,h,g)}if(q?.rows?.length)return q;
   const o=await saved('day',5);if(!o[id])throw{code:'empty'};return{rows:o[id].map(([t,avg,max,dir])=>({t,avg,max,dir})),src:q?.src||'',note:'Past readings of this station come from the copies saved on GitHub, for the last 24 hours.'}};
 const jobs=ONGIT?ghJobs():HOSTED?[{every:MIN,label:'the server',run:async()=>{const j=await api('api/live');if(!j.stations?.length&&!st.size)throw{code:'starting'};const old=new Set(st.keys());for(const x of j.stations){src.put(x.id,x);old.delete(x.id)}for(const k of old)st.delete(k);serverFails=j.fails||[]}}]:src.jobs;
 const pull=(id,h,g)=>HOSTED?api(`api/history/${encodeURIComponent(id)}?hours=${h}`).then(j=>({...j,rows:j.rows.map(([t,avg,max,dir])=>({t,avg,max,dir}))})):ONGIT?ghPull(id,h,g):src.pull(id,h,g);
@@ -319,7 +321,15 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));const id=h!=
   if(view==='fcst')bar();head();chart();lnOne();loadHist();const s=st.get(id);if(s){const p=map.latLngToContainerPoint([s.lat,s.lon]),z=map.getSize();if(p.x<40||p.y<40||p.x>z.x-40||p.y>z.y-40)map.panTo([s.lat,s.lon])}
   if(innerWidth<=900)$('panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else $('panel').scrollTop=0;$('name').focus({preventScroll:true})}
 addEventListener('hashchange',route);$('back').onclick=()=>{location.hash='all';cur=null;route();draw();if(view==='fcst')bar()};
-function head(){const s=st.get(cur);$('one').classList.toggle('spot',spot(cur));if(!s){if(src.LEARN[cur]){$('name').textContent=lab(cur);$('sub').textContent=spot(cur)?`${lakeId(cur)}. There is no station here, only a forecast.`:`${lakeId(cur)}. No recent reading from this station.`;$('now').replaceChildren();$('links').replaceChildren();return}$('name').textContent=stopped||st.size&&!busy?`${src.LEARN[cur]?lab(cur)+': no':'No'} recent reading${src.LEARN[cur]?'':' from this station'}`:'Loading station';$('sub').textContent='';$('now').replaceChildren();$('links').replaceChildren();return}
+/* Stations of meteoBase answer browsers but not GitHub's computers, and their page gives other pages no data: so it is shown itself, and its chart is read once a day for the past readings. */
+const mbUrl=id=>{const c=ONGIT&&id?.startsWith('club-')?src.CLUB[id.slice(5)]:null;return c&&/^https:\/\/[\w-]+\.meteobase\.ch\//.test(c[4])?c[4]:''};
+function ownPage(){const u=mbUrl(cur),b=$('ownpage');b.hidden=!u;if(!u){b.replaceChildren();return}if(b.dataset.u===u&&b.firstChild)return;b.dataset.u=u;
+  b.replaceChildren(el('h3',{textContent:'Live from the station itself'}),el('iframe',{src:u,title:`Live page of ${lab(cur)}`,loading:'lazy',referrerPolicy:'no-referrer'}),el('p',{className:'mut'},el('a',{href:u,target:'_blank',rel:'noopener',textContent:'Open this page on its own'})))}
+let mbAt=0;const mbRows=async()=>{if(Date.now()-mbAt<30*MIN)return;const base=window.GHDATA?window.GHDATA+'main/':SAVED.replace(/data\/$/,'main/'),mon=[0,1].map(k=>{const d=new Date();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-k);return d.toISOString().slice(0,7)});
+  const T=await Promise.all(mon.map(m=>fetch(`${base}readings/${m}.csv?${Math.floor(Date.now()/(20*MIN))}`).then(r=>r.ok?r.text():'').catch(()=>'')));mbAt=Date.now();const add={};
+  for(const l of T.join('\n').split('\n')){const[t,id,a,g,d]=l.split(','),q=Date.parse(t);if(!q||!id)continue;(add[id]||=[]).push({t:q,avg:+a,max:g===''?null:+g,dir:d===''||d==null?null:+d})}
+  for(const[k,a]of Object.entries(add)){const m=new Map((src.rec.get(k)||[]).map(p=>[p.t,p]));for(const p of a)m.set(p.t,p);src.rec.set(k,[...m.values()].sort((x,y)=>x.t-y.t))}};
+function head(){ownPage();const s=st.get(cur);$('one').classList.toggle('spot',spot(cur));if(!s){if(src.LEARN[cur]){$('name').textContent=lab(cur);$('sub').textContent=spot(cur)?`${lakeId(cur)}. There is no station here, only a forecast.`:`${lakeId(cur)}. ${mbUrl(cur)?'The live values are below, on the page of the station.':'No recent reading from this station.'}`;$('now').replaceChildren();$('links').replaceChildren();return}$('name').textContent=stopped||st.size&&!busy?`${src.LEARN[cur]?lab(cur)+': no':'No'} recent reading${src.LEARN[cur]?'':' from this station'}`:'Loading station';$('sub').textContent='';$('now').replaceChildren();$('links').replaceChildren();return}
   $('name').textContent=s.name;$('sub').textContent=`${s.alt?Math.round(s.alt)+' m, ':''}${nice(s.net)}, measured ${T1.format(s.t)} (${ago(s.t)})`;
   $('now').replaceChildren(...[['Mean',fmt(s.avg),un(),'--avg'],['Gust',fmt(s.max),s.max==null?'not reported':un(),'--gust'],['From',card(s.dir),s.dir==null?'not reported':Math.round(s.dir)+'°','--mut']].map(([a,b,c,d])=>el('div',{style:`--c:var(${d})`},el('small',{textContent:a}),el('span',{className:'num',textContent:b}),el('small',{textContent:c}))));
   const la=s.lat.toFixed(4),lo=s.lon.toFixed(4),L=[[`https://www.windfinder.com/#11/${la}/${lo}`,'Windfinder map here'],['https://www.windguru.cz/map/station/','Windguru station map'],[`https://map.geo.admin.ch/#/map?lang=en&swisssearch=${la},${lo}`,'swisstopo map here']];if(/^https:\/\//.test(srcUrl))$('sub').append(' ',el('a',{href:srcUrl,target:'_blank',rel:'noopener',textContent:`Data: ${nice(s.net)}`}));
