@@ -2,13 +2,14 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import net from 'node:net';
+import dns from 'node:dns';
 import {fileURLToPath} from 'node:url';
 import './site/sources.js';
 import {readWebcam,CAMERAS} from './webcam.mjs';
-// Node gives up on a connection after 250 ms; from GitHub's computers in America to a small Swiss server that is too short.
-net.setDefaultAutoSelectFamilyAttemptTimeout?.(8000);
+// GitHub's computers have no IPv6, and Node gives up on a connection after 250 ms when a site has several addresses. From America to a small Swiss server that is too short, so: IPv4 only, with the normal patience.
+dns.setDefaultResultOrder('ipv4first');net.setDefaultAutoSelectFamily(false);
 /* TEMP */
-{const dns=await import('node:dns/promises');for(const h of ['wsa-ipsach.meteobase.ch','twann.meteobase.ch','www.horus.ch']){let a=[];try{a=await dns.lookup(h,{all:true})}catch(e){console.log('dns',h,e.code)}for(const x of a)for(const port of [443,80]){const t0=Date.now();const r=await new Promise(f=>{const c=net.connect({host:x.address,port,family:x.family,autoSelectFamily:false});c.setTimeout(20000,()=>{c.destroy();f('silent')});c.on('connect',()=>{c.destroy();f('ok')});c.on('error',e=>f(e.code))});console.log('CONNECT',h,x.address,port,r,Date.now()-t0,'ms')}}
+{const dns=await import('node:dns/promises');for(const h of ['twann.meteobase.ch']){let a=[];try{a=await dns.lookup(h,{all:true})}catch(e){console.log('dns',h,e.code)}for(const x of a)for(const port of [443,80]){const t0=Date.now();const r=await new Promise(f=>{const c=net.connect({host:x.address,port,family:x.family,autoSelectFamily:false});c.setTimeout(20000,()=>{c.destroy();f('silent')});c.on('connect',()=>{c.destroy();f('ok')});c.on('error',e=>f(e.code))});console.log('CONNECT',h,x.address,port,r,Date.now()-t0,'ms')}}
 try{const r=await fetch('https://api.ipify.org');console.log('runner',(await r.text()).split('.').slice(0,2).join('.'))}catch{}}
 const HERE=path.dirname(fileURLToPath(import.meta.url)),OUT=path.resolve(process.argv[2]||'data'),MIN=60e3,H=3600e3,NOW=Date.now();
 const AGENT=`swiss-wind-live (${process.env.GITHUB_REPOSITORY||'self-hosted'})`,{MS,HF}=JSON.parse(await readFile(path.join(HERE,'stations.json'),'utf8'));
