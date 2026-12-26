@@ -93,7 +93,7 @@ function readThun(t){const x=plain(t),d=x.match(/am (\d\d)\.(\d\d)\.(\d{4}) um (
 function readEcowitt(t){const x=plain(t),a=x.match(/Reported (\d+) (second|minute|hour)s? ago/),w=x.match(/Wind\s+([\d.]+)\s+[\d.]+\s*(m\/s|km\/h|knots|mph)/),g=x.match(/Gust\s+([\d.]+)\s+[\d.]+\s*(m\/s|km\/h|knots|mph)/),d=x.match(/Real-Time\s+[NESW]{1,3}\s+(\d{1,3})\s*º/);if(!a||!w)return null;
   return{t:Date.now()-a[1]*{second:1e3,minute:MIN,hour:H}[a[2]],avg:w[1]*SPEED[w[2]],max:g?g[1]*SPEED[g[2]]:null,dir:d?+d[1]:null}}
 function readEstavayer(t){const g=k=>num(t.match(new RegExp('"current_raw":\\{[^}]*"'+k+'":"([\\d.]+)"'))?.[1]),kn=v=>v==null?null:v*1.852;return{t:(g('dateTime')||0)*1000,avg:kn(g('windSpeed')),max:kn(g('windGust')),dir:g('windDir')}}
-function readMeteobase(t){const x=t.replace(/<[^>]*>/g,' ').replace(/&Oslash;/g,'Ø').replace(/&nbsp;/g,' '),d=x.match(/(\d\d)\.(\d\d)\.(\d{4}) \((CES?T)\) (\d\d):(\d\d)/),w=k=>x.match(new RegExp('Wind-10min-'+k+':\\s*([\\d.]+)\\s*km/h[^)]*\\)\\s*([NSEOW]{1,3})?')),a=w('[^M:\\s]{1,3}'),m=w('Max');if(!d||!a)return null;
+function readMeteobase(t){const x=t.replace(/<[^>]*>/g,' ').replace(/&(Oslash|#216);?/g,'Ø').replace(/&nbsp;/g,' '),d=x.match(/(\d\d)\.(\d\d)\.(\d{4}) \((CES?T)\) (\d\d):(\d\d)/),w=k=>x.match(new RegExp('Wind-10min-'+k+':\\s*([\\d.]+)\\s*km/h[^)]*\\)\\s*([NSEOW]{1,3})?')),a=w('[^M:\\s]{1,3}'),m=w('Max');if(!d||!a)return null;
   return{t:Date.UTC(+d[3],d[2]-1,+d[1],+d[5]-(d[4]==='CEST'?2:1),+d[6]),avg:num(a[1]),max:num(m?.[1]),dir:cardDir(a[2])}}
 
 /* one row per time, columns named station_sensor_kind; -999 marks a gap */
