@@ -16,7 +16,7 @@ async function text(u){const r=await fetch(u,{headers:{'user-agent':AGENT},signa
   const b=Buffer.from(await r.arrayBuffer()),t=b.toString('utf8');return t.includes('\ufffd')&&!/utf-?8/i.test(r.headers.get('content-type')||'')?b.toString('latin1'):t}
 /* one retry after a pause, except when a site says no; never more than two requests at a time to the same small site */
 const lanes=new Map(),lane=(u,run)=>{const h=new URL(u).hostname.split('.').slice(-2).join('.'),L=lanes.get(h)||lanes.set(h,[Promise.resolve(),Promise.resolve()]).get(h),k=(L.n=(L.n||0)+1)%2;return L[k]=L[k].then(run,run)};
-const get=async urls=>{const out={};await Promise.all(urls.map(u=>lane(u,async()=>{for(let k=0;k<2;k++)try{out[u]=await text(u);delete problems[u];return}catch(e){problems[u]=why(e);if(k||(e?.status>=400&&e.status<500))return;await new Promise(f=>setTimeout(f,3000))}})));
+const get=async urls=>{const out={};await Promise.all(urls.map(u=>lane(u,async()=>{for(let k=0;k<2;k++)try{const t0=Date.now();out[u]=await text(u);if(/meteobase/.test(u))console.log('answer:',u,Date.now()-t0,'ms');delete problems[u];return}catch(e){problems[u]=why(e);if(k||(e?.status>=400&&e.status<500))return;await new Promise(f=>setTimeout(f,3000))}})));
   return out};
 const src=globalThis.windSources({get,MS,HF,often:true}),{st,rec,jobs}=src,r1=v=>v==null?null:Math.round(v*10)/10,row=p=>[p.t,r1(p.avg),r1(p.max),p.dir==null?null:Math.round(p.dir)];
 await mkdir(OUT,{recursive:true});
@@ -27,6 +27,7 @@ const fails=new Set(),go=j=>j.run().catch(e=>{fails.add(j.label);console.warn('n
 await Promise.all(first.map(go));await Promise.all(jobs.filter(j=>!first.includes(j)).map(go)); // winds.mobi first: it knows which stations share their past
 const live=[...st.values()].filter(s=>NOW-s.t<3*H);console.log('stations:',live.length);
 if(!live.length){console.error('No source answered.');process.exit(1)}
+await save('problems',{at:Date.now(),problems});for(const u in problems)console.warn('no answer:',u,problems[u]);
 await save('live',{at:Date.now(),fails:[...fails],stations:live});
 const cut=(a,h)=>a.filter(p=>p.t>NOW-h*H);
 await save('history',Object.fromEntries([...rec].map(([k,a])=>[k,cut(a,168).map(row)]).filter(x=>x[1].length)));
