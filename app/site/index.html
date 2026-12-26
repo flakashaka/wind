@@ -565,7 +565,9 @@ const LN={m:null,o:null,oAt:0,rows:new Map(),got:new Map(),res:new Map(),busy:fa
 const LIDS=Object.keys(src.LEARN),lab=id=>src.LEARN[id][0],lakeId=id=>src.LEARN[id][5],spot=id=>/^spot-/.test(id||'');
 /* stations whose measurements of the last day are needed, and the places shown for the chosen lake */
 const lnNeed=()=>LIDS.filter(id=>id===cur&&!spot(id)||LN.m?.own.includes(src.LEARN[id][3])),fcShown=()=>LIDS.filter(id=>!LKS.pick||lakeId(id)===LKS.pick);
-if(!HOSTED)try{const q=JSON.parse(localStorage.getItem(LK));if(q){if(Date.now()-q.oAt<3*H){LN.o=q.o;LN.oAt=q.oAt}for(const[k,a,g]of q.rows){LN.rows.set(k,a.map(([t,avg,max])=>({t,avg,max})));LN.got.set(k,g)}}}catch{}
+/* is every place in it? A copy from before a place was added is not enough */
+const lnAll=o=>Object.values(src.LEARN).every(x=>o?.s?.[x[3]]);
+if(!HOSTED)try{const q=JSON.parse(localStorage.getItem(LK));if(q){if(Date.now()-q.oAt<3*H&&lnAll(q.o)){LN.o=q.o;LN.oAt=q.oAt}for(const[k,a,g]of q.rows){LN.rows.set(k,a.map(([t,avg,max])=>({t,avg,max})));LN.got.set(k,g)}}}catch{}
 const keepLn=()=>{if(HOSTED)return;try{localStorage.setItem(LK,JSON.stringify({o:LN.o,oAt:LN.oAt,rows:[...LN.rows].map(([k,a])=>[k,a.map(p=>[p.t,Math.round(p.avg*10)/10,p.max==null?null:Math.round(p.max*10)/10]),LN.got.get(k)||0])}))}catch{}};
 /* o: {t:[hour times], s:{place:{ws,gu,sw,p,t,rh,cc,u,v}}, k:{cha,sae,pil:{w,u,v,t}}, q:{ge,ba,rh,lu,zh:{p,t,g}}, m:{station:{hour time:{...}}}}; rows: measurements */
 const HR=3600e3,lnAt=(o,a,t)=>{const i=(t-o.t[0])/HR,k=Math.floor(i+1e-9),f=Math.max(0,i-k);if(k<0||a?.[k]==null)return NaN;if(f<1e-6)return a[k];return a[k+1]==null?NaN:a[k]+(a[k+1]-a[k])*f};
@@ -653,8 +655,8 @@ async function lnLoad(){
     LN.m??=await(await fetch('learned.json',{cache:'no-cache'})).json();LN.d??=await(await fetch('days.json',{cache:'no-cache'})).json();
     if(!LN.o||Date.now()-LN.oAt>lnEvery()){await lnExtend();let o=null;
       /* on GitHub the saved copy comes first: it is at most about an hour old, and the free limit of Open-Meteo for this address is not used up */
-      if(ONGIT)o=await saved('outlook',10).then(v=>Date.now()-(v.at||0)<150*MIN&&Object.values(src.LEARN).every(x=>v.s?.[x[3]])?v:null).catch(()=>null);
-      o??=HOSTED?await api('api/outlook'):await src.outlook().catch(e=>ONGIT?saved('outlook',10):Promise.reject(e));if(ONGIT&&!Object.values(o.m||{}).some(x=>Object.keys(x||{}).length))o={...o,m:(await saved('outlook',10).catch(()=>o)).m||{}};LN.o=o;LN.oAt=Date.now()}
+      if(ONGIT)o=await saved('outlook',10).then(v=>Date.now()-(v.at||0)<150*MIN&&lnAll(v)?v:null).catch(()=>null);
+      o??=HOSTED?await api('api/outlook'):await src.outlook().catch(e=>ONGIT?saved('outlook',10):Promise.reject(e));if(ONGIT&&!Object.values(o.m||{}).some(x=>Object.keys(x||{}).length))o={...o,m:(await saved('outlook',10).catch(()=>o)).m||{}};LN.o=o;LN.oAt=lnAll(o)?Date.now():Date.now()-lnEvery()+5*MIN}
     LN.err='';await lnCalc();
     if(ONGIT&&Date.now()-(LN.dayAt||0)>25*MIN)try{const q=await saved('day',10);LN.dayAt=Date.now();for(const id of LIDS)if(q[id])LN.rows.set(id,q[id].map(([t,avg,max])=>({t,avg,max})))}catch{}
     for(const id of lnNeed()){const every=HOSTED?10*MIN:/^meteoswiss/.test(id)?3*H:Infinity;if(Date.now()-(LN.got.get(id)||0)<every||(!HOSTED&&!/^meteoswiss/.test(id)))continue;
