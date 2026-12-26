@@ -34,11 +34,13 @@ for(const s of live){if(rec.has(s.id)||s.avg==null)continue;const a=day[s.id]??=
 /* Swiss model, in case a browser cannot load it itself */
 const model=async(f,every,run)=>{const o=await load(f+'-at');if(o&&NOW-o.at<every)return;try{const v=await run();await save(f,v);await save(f+'-at',{at:NOW})}catch(e){console.warn('Swiss model:',f,e?.code||String(e).slice(0,120))}};
 await model('outlook',55*MIN,()=>src.outlook());await model('surface',170*MIN,()=>src.surface());
-/* keeps every reading of the places with a corrected forecast that share no past, one file per month, for later learning */
-/* a site that answered, but whose text could not be read */
-for(const[k,c]of Object.entries(src.CLUB))if(!st.has('club-'+k)&&!/\.jpg$|ecowitt/.test(c[5])&&!problems[c[5]])try{problems[c[5]]='no value in the answer: '+(await text(c[5])).replace(/<(script|style)[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,700)}catch(e){problems[c[5]]=why(e)}
-await save('problems',{at:Date.now(),problems});for(const[u,w]of Object.entries(problems))console.warn(u.slice(0,90),'|',w.slice(0,160));
-await mkdir(path.join(OUT,'stations'),{recursive:true});let n=0;
-for(const id of Object.keys(src.LEARN)){const s=st.get(id);if(/^meteoswiss/.test(id)||!s||NOW-s.t>2*H)continue;const t=new Date(s.t).toISOString(),f=path.join(OUT,'stations',t.slice(0,7)+'.csv');let old='';try{old=await readFile(f,'utf8')}catch{}
-  if(old.includes(`${t},${id},`))continue;const v=x=>x==null?'':r1(x);await writeFile(f,(old||'time_utc,station,mean_kmh,gust_kmh,direction_deg\n')+`${t},${id},${v(s.avg)},${v(s.max)},${v(s.dir)}\n`);n++}
-console.log('new readings kept for learning:',n);
+/* keeps every reading of the lake stations that share no past themselves, one file per month, for later learning */
+const GEO=JSON.parse(await readFile(path.join(HERE,'site','geo.json'),'utf8')),KX=76.2,KZ=111.2;
+const lake=s=>{const x=s.lon*KX,z=s.lat*KZ;return GEO.lk.some(([,h,i])=>{if(s.alt!=null&&Math.abs(s.alt-h)>100)return false;let near=1e9,inside=false;
+  for(const r of GEO.lakes[i])for(let a=0,b=r.length-1;a<r.length;b=a++){const ax=r[b][0]*KX,az=r[b][1]*KZ,bx=r[a][0]*KX,bz=r[a][1]*KZ,dx=bx-ax,dz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1)));near=Math.min(near,Math.hypot(x-ax-t*dx,z-az-t*dz));if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)inside=!inside}
+  return inside||near<=1.5})};
+await mkdir(path.join(OUT,'stations'),{recursive:true});let n=0;const files={},L=live.filter(s=>src.LEARN[s.id]?!/^meteoswiss/.test(s.id):!/^(meteoswiss|agro|oasi|zh|eawag|osm|arpa)-/.test(s.id)&&lake(s));
+for(const s of L){const t=new Date(s.t).toISOString(),f=path.join(OUT,'stations',t.slice(0,7)+'.csv');if(files[f]==null)try{files[f]=await readFile(f,'utf8')}catch{files[f]='time_utc,station,mean_kmh,gust_kmh,direction_deg\n'}
+  if(files[f].includes(`${t},${s.id},`))continue;const v=x=>x==null?'':r1(x);files[f]+=`${t},${s.id},${v(s.avg)},${v(s.max)},${v(s.dir)}\n`;n++}
+for(const f in files)await writeFile(f,files[f]);
+console.log('lake stations:',L.length,'new readings kept for learning:',n);
