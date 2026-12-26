@@ -16,19 +16,18 @@ jobs:
     concurrency: readings
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Unpack
-        run: &unpack |
-          zip=$(git log --name-only --format= -- '*.zip' | while read -r f; do if [ -f "$f" ]; then echo "$f"; break; fi; done)
-          mkdir ../app && unzip -qo "$zip" -d ../app
-          dir=$(dirname "$(find ../app -name collect.mjs | head -n 1)")
-          echo "APP=$(realpath "$dir")" >> "$GITHUB_ENV"
-      - name: Collect the readings
+      # The branch "data" holds the saved measurements. If it exists but cannot be loaded, the run stops here, so that nothing is overwritten.
+      - name: Load what is already saved
         run: |
           mkdir ../data
-          if git rev-parse -q --verify origin/data; then git archive origin/data | tar -x -C ../data; fi
-          node "$APP/collect.mjs" ../data
+          code=0; git ls-remote --exit-code origin refs/heads/data || code=$?
+          if [ "$code" = 0 ]; then
+            git fetch -q --depth 1 origin data
+            git archive FETCH_HEAD > ../data.tar && tar -xf ../data.tar -C ../data
+            test -s ../data/live.json
+          elif [ "$code" != 2 ]; then exit 1; fi
+      - name: Collect the readings
+        run: node app/collect.mjs ../data
       - name: Save them in the branch "data"
         run: |
           cd ../data
@@ -47,13 +46,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Unpack
-        run: *unpack
-      - run: mv "$APP/site" ./site
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: app/site
       - id: deploy
         uses: actions/deploy-pages@v5

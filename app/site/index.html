@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Swiss wind live</title>
+<meta name="description" content="Live wind map of Switzerland with more than 600 weather stations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23cf3510%22/%3E%3Cpath d=%22M16 5L25 26L16 21L7 26Z%22 fill=%22white%22/%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="leaflet.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171a1c);--ink:light-dark(#1b1f22,#eef0f0);--mut:light-dark(#5a6468,#a5afb2);--line:light-dark(#dde1e2,#353b3e);--soft:light-dark(#f3f5f5,#22272a);--sock:light-dark(#cf3510,#a82a0b);--link:light-dark(#b42d0c,#ff9372);
+--out:light-dark(#e9ede3,#1f2526);--land:light-dark(#fff,#1b2122);--lake:light-dark(#a5d0e8,#1a4a66);--shore:light-dark(#6fa9c8,#3a7391);--river:light-dark(#8fc0dc,#2c617e);--canton:light-dark(#8d978f66,#9aa5a540);--border:light-dark(#6d6470,#b9b3bd);--abroad:light-dark(#b3b0b4,#565d60);--town:light-dark(#59625f,#a9b3b1);--water:light-dark(#3f7ea0,#7fb6d3);--avg:light-dark(#257de0,#338ced);--gust:light-dark(#f47230,#e76624);--rf:none;--rfs:saturate(.35) contrast(1.15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--rf:brightness(.4) contrast(1.15) saturate(.4);--rfs:brightness(.4) contrast(1.25) saturate(.25)}}:root[data-theme=dark]{--rf:brightness(.4) contrast(1.15) saturate(.4);--rfs:brightness(.4) contrast(1.25) saturate(.25)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit;font-size:16px}
+button{cursor:pointer}a{color:var(--link)}
+:focus-visible{outline:3px solid var(--avg);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sock);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px 18px}
+header h1{font-size:34px;font-weight:700}
+#status{margin:0;font-size:15px;flex:1 1 240px}
+#hid{margin:0;font-size:15px;flex:1 1 100%;order:9}#hid[hidden]{display:none}#hid button{min-height:32px;padding:0 12px;margin-left:6px;border:1px solid #ffffff80;border-radius:6px;background:#fff;color:#111;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl #net{max-width:190px}.ctl select,.ctl button{height:44px;border-radius:6px;border:1px solid #ffffff80;background:#0000002e;color:#fff;padding:0 10px}
+.ctl option{color:#111;background:#fff}
+main{display:grid;grid-template-columns:minmax(0,1fr) 430px;flex:1 1 0;min-height:600px}
+@media(min-width:901px){body{height:100dvh;display:flex;flex-direction:column;overflow-y:auto}}
+#mapbox{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--out)}#stage{position:relative;overflow:hidden}#map{position:absolute;inset:0;background:var(--out);font:inherit}
+#views{display:flex;gap:4px;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto}#views button{flex:none;height:46px;padding:0 12px;border:0;border-bottom:3px solid transparent;background:none;font-weight:600;color:var(--mut)}#views button[aria-pressed=true]{color:var(--ink);border-color:var(--sock)}
+#bar{background:var(--bg);border-top:1px solid var(--line);padding:8px 14px 8px}#bar[hidden]{display:none}#bar p{margin:4px 0}.b1{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.b1 select{height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px}.b1 label{display:inline-flex;align-items:center;gap:6px;min-height:44px}.b1 [hidden],.b1[hidden],#hpart[hidden]{display:none!important}.b1 input{width:20px;height:20px;accent-color:var(--sock)}#fopt{display:inline-flex;flex-wrap:wrap;gap:0 16px}
+#bt{font-weight:600}#bt.model::before{content:'Model';display:inline-block;margin-right:8px;padding:0 7px;border-radius:4px;background:var(--ink);color:var(--bg);font-size:13px}
+.seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px}.seg span{margin-right:6px;color:var(--mut);font-size:14px}.seg button{height:36px;padding:0 11px;border:1px solid var(--line);background:var(--bg);font-size:15px;border-radius:0;margin-left:-1px}.seg button:first-of-type{border-radius:6px 0 0 6px}.seg button:last-of-type{border-radius:0 6px 6px 0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#disp{margin-top:6px}
+.hbox{position:relative;height:62px}#hc{position:absolute;left:0;top:0;width:100%;height:46px}#hz{position:absolute;inset:0 0 0 0;width:100%;height:62px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:ew-resize}#hz::-webkit-slider-runnable-track{height:62px}#hz::-moz-range-track{height:62px}#hz::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:62px;background:linear-gradient(var(--ink),var(--ink)) center top/3px 44px no-repeat,radial-gradient(circle at 50% 50px,var(--sock) 9px,transparent 10px)}#hz::-moz-range-thumb{width:20px;height:62px;border:0;border-radius:0;background:linear-gradient(var(--ink),var(--ink)) center top/3px 44px no-repeat,radial-gradient(circle at 50% 50px,var(--sock) 9px,transparent 10px)}
+.hs{position:relative;height:20px;font-size:13px;color:var(--mut);margin:0 10px}.hs span{position:absolute;transform:translateX(-50%);white-space:nowrap}#str{width:110px;accent-color:var(--sock)}#lkt tr.on td{background:var(--soft)}#lkt td{padding-top:0;padding-bottom:0}.b1 .seg{margin:0}.b1 .seg button{padding:0 11px;min-height:38px}.b1 .seg span{margin:0 6px 0 10px}#lkt .r{display:flex;gap:8px;justify-content:flex-end;align-items:center;width:100%;padding-right:5px}#lkt .r b{flex:none}#lkt table{table-layout:fixed}#lkt th:nth-child(1){width:36%}#lkt th:nth-child(2){width:17%}#lkt th:nth-child(3){width:12%}#lkt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut);font-weight:400}#lkt b{font-size:16px}#one{display:flex;flex-direction:column}#one>*{flex:none;order:3}#one>#back,#one>#name,#one>#sub{order:1}#back{align-self:flex-start}body[data-v=fcst] #one>#fc{order:2}#ln,#lkt,body[data-v=fcst] #all>:not(#ln){display:none}body[data-v=fcst] #ln,body[data-v=lake] #lkt{display:block}#ln h2{font-size:26px;margin:0 0 4px}#map .leaflet-relief-pane{filter:var(--rf)}#stage.sf .leaflet-relief-pane{filter:var(--rfs)}.hd{image-rendering:auto}
+#key{position:absolute;left:10px;bottom:10px;z-index:500;background:var(--bg);border-radius:6px;padding:8px 10px;font-size:13px;box-shadow:0 1px 4px #0004;max-width:calc(100% - 20px)}
+#key ol{list-style:none;display:flex;margin:0 0 4px;padding:0}#key li{width:46px;text-align:left}#key li i{display:block;height:8px;margin-bottom:2px}
+#msg{position:absolute;z-index:600;inset:auto 12px auto 12px;top:12px;max-width:520px;margin:auto;background:var(--bg);border-radius:8px;padding:14px 16px;box-shadow:0 2px 12px #0005}
+#msg p{margin:0 0 10px}#msg button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--sock);color:#fff;font-weight:600}
+#hover{position:absolute;z-index:550;pointer-events:none;background:var(--ink);color:var(--bg);padding:5px 9px;border-radius:5px;font-size:14px;line-height:1.3;max-width:230px}
+.leaflet-control-attribution{font-size:11px!important;background:var(--bg)!important;color:var(--mut)!important;opacity:.85}.leaflet-control-attribution a{color:inherit!important}
+.swt.dk{filter:invert(.92) hue-rotate(180deg)}
+.leaflet-bar a{background:var(--bg)!important;color:var(--ink)!important;border-color:var(--line)!important;width:40px!important;height:40px!important;line-height:40px!important}
+@media(max-width:900px){.ctl #net{max-width:none}main{display:block;height:auto}#mapbox{display:block}#stage{height:54dvh;min-height:360px}#views{padding:0 6px;gap:0}#views button{padding:0 clamp(6px,2.1vw,12px);font-size:clamp(14px,3.9vw,16px)}header h1{font-size:29px}.ctl{width:100%}.ctl select{flex:1 1 27%;padding:0 6px}.ctl #age{order:1}.ctl #net,.ctl #area{order:2;flex:1 1 27%}.ctl button{order:3}#map{bottom:50px}#key{left:0;right:0;bottom:0;height:50px;max-width:none;border-radius:0;box-shadow:none;display:flex;align-items:center;gap:14px;padding:4px 18px;line-height:1.25}#key ol{margin:0;flex:none}#key li{width:36px}}
+</style>
+<header>
+<h1>Swiss wind live</h1>
+<p id="status" role="status">Loading stations</p>
+<p id="hid" hidden><span id="hidt"></span> <button type="button">Show all</button></p>
+<div class="ctl">
+<select id="metric" aria-label="Value on the map"><option value="avg">Mean</option><option value="max">Gusts</option></select>
+<select id="unit" aria-label="Unit"><option value="kmh">km/h</option><option value="kn">knots</option><option value="ms">m/s</option></select>
+<select id="net" aria-label="Network"><option value="">All networks</option></select>
+<select id="area" aria-label="Area"><option value="ch">Switzerland</option><option value="near">With border region</option></select>
+<select id="age" aria-label="Oldest reading to show"><option value="20">20 min</option><option value="90">90 min</option><option value="180">3 hours</option></select>
+<button id="reload" type="button">Refresh</button>
+</div>
+</header>
+<main>
+<section id="mapbox" aria-label="Wind map"><div id="views" role="group" aria-label="View"></div>
+<div id="stage"><div id="map"></div>
+<div id="msg" hidden><p></p><button type="button">Try again</button></div>
+<div id="hover" hidden></div>
+<div id="key"><ol></ol><span id="kt">Arrows point where the wind blows to</span></div></div>
+<div id="bar" hidden><div class="b1" id="b1l" hidden><label>Lake <select id="lkp"><option value="">All lakes</option></select></label><label>From the shore <select id="lkd"><option value="0.5">up to 500 m</option><option value="1" selected>up to 1 km</option><option value="2">up to 2 km</option></select></label><label>Height <select id="lkh"><option value="25">± 25 m</option><option value="50" selected>± 50 m</option><option value="100">± 100 m</option></select></label></div>
+<div class="b1" id="b1s" hidden><select id="place" aria-label="Go to a lake or town"></select><div id="modes" class="seg" role="group" aria-label="Which wind"><button type="button" data-v="model">Model</button><button type="button" data-v="adj">Adjusted with stations</button><button type="button" data-v="diff">Difference</button></div><label><input type="checkbox" id="fst"> Measured stations</label></div>
+<div class="b1" id="disp" hidden><div class="seg" id="dc" role="group" aria-label="Colours"><span>Colours</span><button type="button" data-v="pix">Pixels</button><button type="button" data-v="smooth">Smooth</button><button type="button" data-v="step">Steps</button><button type="button" data-v="none">Off</button></div><div class="seg" id="dm" role="group" aria-label="Wind signs"><span>Wind</span><button type="button" data-v="streak">Streaks</button><button type="button" data-v="arrow">Arrows</button><button type="button" data-v="barb">Barbs</button><button type="button" data-v="num">Numbers</button><button type="button" data-v="none">Off</button></div><label>Strength <input type="range" id="str" min="15" max="100" step="5"></label></div>
+<p id="bt" role="status"></p><p id="chk" class="mut" hidden></p>
+<div id="hpart"><div class="hbox"><canvas id="hc"></canvas><input type="range" id="hz" min="0" max="120" step="1" value="0" aria-label="Hour of the forecast"></div><div class="hs" id="hs"></div></div></div></section>
+<style>
+#prof{margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--line)}#prof h2{font-size:26px}#prof:has(~#one:not([hidden])){display:none}.pf,.nr{list-style:none;margin:0;padding:0}.pf button{display:grid;grid-template-columns:144px 26px minmax(0,1fr) 34px;gap:8px;align-items:center;width:100%;min-height:30px;padding:0;border:0;background:none;text-align:left;font-size:14px}.pf i{display:block;height:9px;border-radius:0 3px 3px 0}.pf b,.nr b{text-align:right;font-size:18px}.nr button{display:grid;grid-template-columns:26px minmax(0,1fr) 34px;gap:8px;align-items:center;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left}
+#panel{border-left:1px solid var(--line);overflow-y:auto;padding:16px 18px 28px}
+.lead{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.lead button{text-align:left;border:0;border-radius:8px;background:var(--soft);padding:10px 12px}
+.lead .num{display:block;font-size:34px;font-weight:700}.lead small,.mut{color:var(--mut);font-size:14px}
+.row2{display:flex;gap:8px;margin-bottom:6px}.row2 input{flex:1}.row2 input,.row2 select{height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px}
+#list{list-style:none;margin:0;padding:0}
+#list button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:8px 2px}
+#list button:hover{background:var(--soft)}#list b{font-weight:600;display:block}
+#list .v{text-align:right;font-size:14px;color:var(--mut)}#list .v .num{font-size:23px;font-weight:700;color:var(--ink)}
+.plain{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:0 14px}
+#more{margin-top:12px;width:100%}
+#one h2{outline:0;font-size:32px;font-weight:700;margin:12px 0 2px;overflow-wrap:anywhere}
+.now{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.now>div{border-top:4px solid var(--c);padding-top:6px}
+.now .num{font-size:40px;font-weight:700}.now small{color:var(--mut);display:block}
+#ranges{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 10px}#ranges button{flex:1;min-width:52px;height:44px;border:1px solid var(--line);background:var(--bg);border-radius:6px}
+#ranges button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+#chart{position:relative}#chart svg{display:block;width:100%;height:370px;touch-action:pan-y;user-select:none}#chart.busy svg{opacity:.45}
+#fwl{list-style:none;margin:0;padding:0}#fwl li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line)}#fwl p{flex:0 0 100%;margin:0;font-size:14px}.sg{font-size:14px;color:var(--mut)}.s1 .sg,.s2 .sg{color:var(--ink);font-weight:600}.s2 .sg{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px;text-decoration-color:var(--avg)}.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 10px}.seg button{border:0;background:none;color:var(--ink);font:inherit;min-height:40px;padding:0 16px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}#ln h3{font-size:17px;margin:14px 0 4px}.sx{overflow-x:auto}.fct td:first-child{white-space:nowrap}.fct small{display:block;font-size:13px;color:var(--mut)}.ldt td,.ldt th{padding-left:4px;padding-right:4px}.ldt .l1 b{border-bottom:2px solid var(--avg)}.ldt .l2 b{border-bottom:5px solid var(--avg)}#fc h3{font-size:20px;margin:20px 0 6px}#fs{width:100%;height:210px;display:block}#fh{min-height:20px;margin:2px 0}.fct th{white-space:normal;vertical-align:bottom;line-height:1.2}.lnk{border:0;background:none;padding:0;min-height:36px;text-align:left;color:var(--link);font:inherit;font-weight:600;cursor:pointer}#tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:14px;box-shadow:0 2px 8px #0003;white-space:nowrap}
+#tip b{font-size:17px}#tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+.lg{display:flex;gap:16px;font-size:14px;margin:0 0 4px}.lg i{display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle}
+svg text{font:13px Barlow,Arial,sans-serif;fill:var(--mut)}
+.warn{background:var(--soft);border-radius:6px;padding:10px 12px;font-size:15px}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}summary::before{content:"+";width:20px;font-weight:700}details[open]>summary::before{content:"–"}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 6px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}.links a{min-height:36px;display:inline-flex;align-items:center}
+@media(max-width:900px){#panel{border:0;overflow:visible}}
+</style>
+<section id="panel" aria-label="Stations">
+<div id="prof" hidden></div>
+<div id="all">
+<div class="lead" id="lead"></div>
+<div id="lkt"><table class="fct"><thead><tr><th>Lake</th><th>Stations</th><th>Mean</th><th>Strongest</th></tr></thead><tbody id="lkb"></tbody></table><p class="mut">Stations close to the shore and close to the lake level. Choose a lake to see only its stations.</p></div>
+<div id="ln"><h2>Corrected forecast</h2><p class="mut">Eight stations have a corrected forecast. Choose one to see its next five days.</p>
+<div id="ld" hidden><h3>Next days</h3><div class="sx"><table class="fct ldt"><thead id="ldh"></thead><tbody id="ldb"></tbody></table></div><p class="mut" id="ldm"></p><h3>Next hour</h3></div>
+<table class="fct"><thead><tr><th>Station</th><th>Measured</th><th>Swiss model</th><th>Corrected</th><th id="lnp">Over 20 km/h</th></tr></thead><tbody id="lnb"></tbody></table><p class="mut" id="lnm"></p></div>
+<div class="row2"><input id="q" type="search" placeholder="Find a station" aria-label="Find a station"><select id="sort" aria-label="Sort"><option value="v">Strongest</option><option value="n">A to Z</option><option value="h">Highest up</option></select></div>
+<ul id="list"></ul><button id="more" class="plain" type="button" hidden>Show all stations</button>
+<details id="src"><summary>Where the readings come from</summary>
+<table><thead><tr><th>Network</th><th>Live now</th><th>Newest</th></tr></thead><tbody id="nets"></tbody></table>
+<p>Most networks arrive through <a href="https://winds.mobi">winds.mobi</a>, a free community service. MeteoSwiss, <a href="https://holfuy.com">Holfuy</a>, OpenWindMap, the canton of Ticino (OASI, owners UMAm and UNA), <a href="https://www.datalakes-eawag.ch">Eawag</a>, harbour and sailing club stations (Zug, Estavayer, Bottighofen, Auvernier, Lugano, Sisikon, Thun, Davos, Ascona and meteoBase on Lake Biel and Lake Murten), the Zurich lake police stations and openSenseMap are also read directly.</p>
+<p>The Swiss plateau and the lakes are filled in with <a href="https://www.agrometeo.ch">Agrometeo</a> (Agroscope), private stations of the Citizen Weather Observer Program through NOAA <a href="https://madis.ncep.noaa.gov/">MADIS</a>, <a href="https://www.marluk-wetter.ch">marluk-wetter.ch</a> in Sempach, <a href="https://aesch.lu">aesch.lu</a>, <a href="https://www.horus.ch/energie-solaire/meteo/">Horus Energy</a> and the limnology institute in Konstanz. Positions of private stations are as given by their owners.</p>
+<p>Windguru and Windfinder do not allow their readings to be reused on other sites. Each station here links to both, so you can check what they show nearby.</p>
+<p>A station disappears from the map when its newest reading is older than the limit you pick at the top. Readings are unchecked raw data: do not rely on them alone for flying or going out on the water.</p>
+<p id="spent" class="mut"></p>
+<p class="mut">Map: terrain SRTM (NASA, about 25 m). Lakes and rivers: swissTLMRegio, © swisstopo. Borders: Federal Statistical Office via swiss-maps, neighbouring countries: Natural Earth. Place names: GeoNames. Wind model: ICON-CH1 and ICON-CH2 by MeteoSwiss through <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). A model is a forecast, not a measurement.</p>
+</details></div>
+<div id="one" hidden>
+<button id="back" class="plain" type="button">All stations</button>
+<h2 id="name" tabindex="-1"></h2><div class="mut" id="sub"></div>
+<div class="now" id="now"></div>
+<div id="ranges" role="group" aria-label="Time range"></div>
+<div class="lg"><span><i style="background:var(--avg)"></i>Mean</span><span><i style="background:var(--gust)"></i>Gust</span><button id="unzoom" type="button" class="plain" style="margin-left:auto;min-height:32px" hidden>Reset zoom</button></div>
+<div id="chart"><svg id="svg" tabindex="0" role="img" aria-label="Wind over time"></svg><div id="tip" hidden></div></div>
+<p class="mut" id="res"></p><p class="warn" id="stuck" hidden></p>
+<div id="fc" hidden><h3>Corrected forecast</h3>
+<div class="seg" id="fcv" role="group" aria-label="Length of the forecast"><button type="button" value="1">24 hours</button><button type="button" value="5">5 days</button></div>
+<div id="fcg"><div class="lg"><span><i style="background:var(--ink)"></i>Measured</span><span><i style="background:repeating-linear-gradient(90deg,var(--mut) 0 5px,transparent 5px 8px)"></i>Swiss model</span><span><i style="background:var(--avg)"></i>Corrected</span></div><svg id="fs" role="img" aria-label="Wind forecast, also in the tables below"></svg><p id="fh" class="mut"></p></div>
+<div id="fcd"><table class="fct"><thead><tr><th>Day</th><th>Strongest hour</th><th>Likely range</th><th>Swiss model</th><th id="fcq">Over 20 km/h</th></tr></thead><tbody id="fce"></tbody></table></div>
+<p class="mut" id="fcm"></p>
+<details id="fcw" open><summary>Which winds blow here</summary><ul id="fwl"></ul><p class="mut" id="fwv"></p><div class="links" id="fwq"></div></details>
+<details id="fct"><summary>Forecast hour by hour</summary><table class="fct"><thead><tr><th>Time</th><th>Swiss model</th><th>Corrected</th><th id="fcp">Over 20 km/h</th></tr></thead><tbody id="fcr"></tbody></table></details></div>
+<details id="tbl"><summary>Readings as a table</summary><p><button id="copy" class="plain" type="button">Copy as CSV</button></p><table><thead><tr><th>Time</th><th>Mean</th><th>Gust</th><th>From</th></tr></thead><tbody id="rows"></tbody></table></details>
+<details open><summary>Check elsewhere</summary><div class="links" id="links"></div></details>
+</div>
+</section></main>
+<script>window.GH=true</script>
+<script src="leaflet.min.js"></script>
+<script src="sources.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),MIN=60e3,H=3600e3,DAY=24*H;
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e&&a!=='style'?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k);return e};
+const store={get(){try{return JSON.parse(localStorage.getItem('swisswind')||'{}')}catch{return{}}},set(v){try{localStorage.setItem('swisswind',JSON.stringify(v))}catch{}}};
+const S={area:'ch',metric:'avg',unit:'kmh',net:'',age:'90',range:12,...store.get(),net:''};
+const save=()=>store.set({area:S.area,metric:S.metric,unit:S.unit,age:S.age,range:S.range});
+const U={kmh:[1,'km/h',0],kn:[1/1.852,'kn',0],ms:[1/3.6,'m/s',1]};
+const conv=v=>v*U[S.unit][0],fmt=v=>v==null?'–':conv(v).toFixed(U[S.unit][2]),un=()=>U[S.unit][1];
+const DIR=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'],card=d=>d==null?'–':DIR[Math.round(d/22.5)%16];
+const TZ='Europe/Zurich',tf=o=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,...o}),T1=tf({hour:'2-digit',minute:'2-digit'}),T2=tf({weekday:'short',hour:'2-digit',minute:'2-digit'}),T3=tf({day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),T4=tf({weekday:'short',day:'numeric'});
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/MIN));return m<1?'just now':m<120?m+' min ago':Math.round(m/60)+' h ago'};
+const css=n=>{const p=document.createElement('i');p.style.color=`var(${n})`;document.body.append(p);const c=getComputedStyle(p).color;p.remove();return c};
+const dark=()=>getComputedStyle(document.documentElement).colorScheme==='dark'||(getComputedStyle(document.documentElement).colorScheme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
+const EDGE=[0,5,12,20,30,45,65],RAMP=[['#7296a5','#2f8dbd','#2a68c2','#4a43b3','#7d2499','#970f5c','#6d0a1f'],['#6f8a98','#4ba3d8','#7bb9ff','#a7adff','#d79bfa','#ff9fcb','#ffd9c4']];
+const bin=v=>{let i=0;while(i<6&&v>=EDGE[i+1])i++;return i},col=v=>PAL()[bin(v||0)];
+let isDark=dark();
+/* the model views have their own scale, so that light wind can be told apart */
+const SOFT=['#c3dcea','#7cc3de','#46ab9e','#93c04f','#f1bb3d','#e4663a','#a02a70'],PAL=()=>typeof view!=='undefined'&&view==='surf'?SOFT:RAMP[isDark?1:0];
+
+/* ---------- where data comes from ---------- */
+const MS={"ABO":["Adelboden",1321,46.4917,7.5607],"AEG":["Oberägeri",724,47.1336,8.6082],"AIG":["Aigle",381,46.3266,6.9245],"ALT":["Altdorf",438,46.8871,8.6219],"AND":["Andeer",987,46.6101,9.432],"ANT":["Andermatt",1435,46.6309,8.5806],"ARH":["Altenrhein",398,47.4836,9.5669],"ARO":["Arosa",1878,46.7927,9.679],"ATT":["Les Attelas",2734,46.0991,7.2687],"BAN":["Bantiger",942,46.9778,7.5287],"BAS":["Basel / Binningen",316,47.5411,7.5835],"BEH":["Passo del Bernina",2260,46.4092,10.0196],"BER":["Bern / Zollikofen",553,46.9907,7.4641],"BEZ":["Beznau",326,47.5573,8.2333],"BIA":["Biasca",278,46.3361,8.9782],"BIE":["Bière",684,46.5249,6.3424],"BIN":["Binn",1479,46.3677,8.1923],"BIV":["Bivio",1856,46.4625,9.6686],"BIZ":["Bischofszell / Sitterdorf",507,47.5088,9.2668],"BLA":["Blatten, Lötschental",1548,46.4223,7.8259],"BOL":["Boltigen",820,46.6235,7.3842],"BOU":["Bouveret",374,46.3934,6.857],"BRL":["La Brévine",1050,46.9838,6.6103],"BRZ":["Brienz",567,46.7407,8.0609],"BUF":["Buffalora",1971,46.6484,10.2672],"BUS":["Buchs / Aarau",387,47.3844,8.0795],"CDF":["La Chaux-de-Fonds",1017,47.0829,6.7923],"CDM":["Col des Mosses",1412,46.3915,7.0982],"CEV":["Cevio",417,46.3205,8.6032],"CGI":["Nyon / Changins",458,46.4011,6.2277],"CHA":["Chasseral",1594,47.1318,7.0544],"CHB":["Les Charbonnières",1045,46.6701,6.3124],"CHD":["Château-d'Oex",1028,46.4798,7.1397],"CHM":["Chaumont",1136,47.0492,6.9788],"CHU":["Chur",556,46.8706,9.5308],"CHZ":["Cham",443,47.1883,8.4646],"CIM":["Cimetta",1661,46.2005,8.7917],"CMA":["Crap Masegn",2468,46.8423,9.18],"COM":["Acquarossa / Comprovasco",575,46.4595,8.9355],"COV":["Piz Corvatsch",3294,46.418,9.8213],"COY":["Courtelary",695,47.1808,7.0907],"CRM":["Cressier",430,47.0476,7.0591],"DAV":["Davos",1594,46.813,9.8436],"DEM":["Delémont",439,47.3517,7.3496],"DIA":["Les Diablerets",2964,46.3267,7.2038],"DIS":["Disentis",1197,46.7066,8.8535],"DOL":["La Dôle",1670,46.4248,6.0995],"EBK":["Ebnat-Kappel",623,47.2734,9.1085],"EGH":["Eggishorn",2892,46.4265,8.0927],"EGO":["Egolzwil",522,47.1794,8.0048],"EIN":["Einsiedeln",911,47.133,8.7566],"ELM":["Elm",958,46.9237,9.1753],"ENG":["Engelberg",1036,46.8216,8.4105],"EVI":["Evionnaz",482,46.183,7.0267],"EVO":["Evolène / Villa",1825,46.1122,7.5086],"FAH":["Fahy",596,47.4238,6.9412],"FLU":["Flühli, LU",940,46.8894,8.0203],"FRE":["Bullet / La Frétaz",1205,46.8406,6.5764],"FRU":["Frutigen",756,46.599,7.6575],"GEN":["Monte Generoso",1600,45.9276,9.0179],"GES":["Gersau",521,46.9961,8.5234],"GIH":["Giswil",471,46.8494,8.1902],"GLA":["Glarus",517,47.0346,9.067],"GOE":["Gösgen",380,47.3631,7.9737],"GOR":["Gornergrat",3129,45.9836,7.7859],"GOS":["Göschenen",950,46.6927,8.5954],"GRA":["Fribourg / Grangeneuve",651,46.7714,7.1137],"GRC":["Grächen",1605,46.1953,7.8368],"GRE":["Grenchen",428,47.1791,7.4151],"GRH":["Grimsel Hospiz",1980,46.5717,8.3333],"GRO":["Grono",324,46.2551,9.1638],"GSB":["Col du Grand St-Bernard",2472,45.8691,7.1707],"GUE":["Gütsch, Andermatt",2286,46.6525,8.6155],"GUT":["Güttingen",440,47.6017,9.2794],"GVE":["Genève / Cointrin",411,46.2475,6.1277],"HAI":["Salen-Reutenen",719,47.6512,9.0239],"HLL":["Hallau",419,47.6973,8.4705],"HOE":["Hörnli",1133,47.3709,8.9416],"ILZ":["Ilanz",698,46.775,9.2154],"INT":["Interlaken",578,46.672,7.8704],"JUN":["Jungfraujoch",3571,46.5476,7.9854],"KLO":["Zürich / Kloten",426,47.4796,8.536],"KOP":["Koppigen",485,47.1189,7.6055],"LAC":["Lachen / Galgenen",468,47.1792,8.8587],"LAE":["Lägern",845,47.4819,8.3972],"LAG":["Langnau i.E.",744,46.9396,7.8064],"LAT":["Bergün / Latsch",1408,46.6273,9.7537],"LEI":["Leibstadt",341,47.5974,8.1882],"LUG":["Lugano",273,46.0042,8.9603],"LUZ":["Luzern",454,47.0364,8.301],"MAG":["Magadino / Cadenazzo",203,46.16,8.9337],"MAH":["Mathod",435,46.737,6.568],"MAR":["Les Marécottes",990,46.1189,7.0166],"MAS":["Marsens",715,46.6565,7.0697],"MER":["Meiringen",589,46.7322,8.1692],"MLS":["Le Moléson",1974,46.5462,7.0178],"MOA":["Mosen",453,47.2438,8.2328],"MOB":["Montagnier, Bagnes",839,46.071,7.2253],"MOE":["Möhlin",343,47.5722,7.8779],"MTE":["Mottec",1580,46.1479,7.624],"MTR":["Matro",2171,46.4101,8.9247],"MUB":["Mühleberg",480,46.9733,7.2782],"MVE":["Montana",1423,46.2988,7.4608],"NAP":["Napf",1404,47.0047,7.9401],"NAS":["Naluns / Schlivera",2380,46.8172,10.2614],"NEU":["Neuchâtel",485,47.0001,6.9533],"OBR":["Oberriet / Kriessern",409,47.3766,9.6127],"ORO":["Oron",828,46.5723,6.8582],"OTL":["Locarno / Monti",367,46.1723,8.7875],"PAY":["Payerne",490,46.8116,6.9425],"PFA":["Pfäffikon, ZH",537,47.3768,8.7549],"PIL":["Pilatus",2105,46.9789,8.2523],"PIO":["Piotta",990,46.5148,8.688],"PLF":["Plaffeien",1042,46.7477,7.2663],"PMA":["Piz Martegnas",2668,46.5772,9.5295],"PRE":["St-Prex",425,46.4837,6.443],"PSI":["Würenlingen / PSI",334,47.5365,8.2269],"PUY":["Pully",456,46.5123,6.6675],"QUI":["Quinten",419,47.1287,9.216],"RAG":["Bad Ragaz",497,47.0166,9.5026],"REH":["Zürich / Affoltern",444,47.4277,8.518],"ROB":["Poschiavo / Robbia",1078,46.3472,10.063],"ROE":["Robièi",1898,46.4431,8.5134],"RUE":["Rünenberg",611,47.4346,7.8794],"SAE":["Säntis",2501,47.2494,9.3435],"SAG":["Sattel, SZ",790,47.0811,8.637],"SAM":["Samedan",1709,46.5262,9.8795],"SBE":["S. Bernardino",1639,46.4635,9.1847],"SBO":["Stabio",351,45.8434,8.9324],"SCM":["Schmerikon",408,47.2249,8.9403],"SCU":["Scuol",1304,46.7933,10.2833],"SHA":["Schaffhausen",438,47.6898,8.6201],"SIA":["Segl-Maria",1804,46.4323,9.7623],"SIM":["Simplon-Dorf",1465,46.1968,8.0563],"SIO":["Sion",482,46.2186,7.3302],"SMA":["Zürich / Fluntern",604,47.381,8.5672],"SMM":["Sta. Maria, Val Müstair",1386,46.6023,10.4263],"SPF":["Schüpfheim",744,46.947,8.0124],"SRS":["Schiers",626,46.9755,9.6681],"STC":["St. Chrischona",493,47.5718,7.6871],"STG":["St. Gallen",776,47.4255,9.3985],"STK":["Steckborn",397,47.6686,8.9814],"TAE":["Aadorf / Tänikon",539,47.4799,8.9049],"THU":["Thun",570,46.7499,7.5852],"TIT":["Titlis",3045,46.7706,8.426],"UEB":["Uetliberg",854,47.3514,8.4902],"ULR":["Ulrichen",1346,46.5049,8.3082],"VAB":["Valbella",1568,46.755,9.5544],"VAD":["Vaduz",457,47.1275,9.5176],"VEV":["Vevey / Corseaux",405,46.4712,6.8151],"VIO":["Vicosoprano",1089,46.353,9.6278],"VIS":["Visp",639,46.3029,7.843],"VIT":["Villars-Tiercelin",859,46.6218,6.7101],"VLS":["Vals",1242,46.6278,9.1887],"WAE":["Wädenswil",485,47.221,8.6777],"WFJ":["Weissfluhjoch",2691,46.8333,9.8064],"WYN":["Wynau",422,47.255,7.7875],"ZER":["Zermatt",1638,46.0293,7.7524]},HF={"709":["Anzonico Campagna",680,46.4226,8.8632],"869":["Braunwald Gumen",1910,46.9562,8.9851],"1625":["Blaser Swisslube AG",596,47.0194,7.6547],"1388":["Wispile",1939,46.4371,7.2931],"960":["Zugerberg",932,47.148,8.536],"172":["Hohwacht",1060,47.376,7.6736],"1292":["Chalet du Chef",1277,46.6004,6.2596],"1291":["Bürchen Mällig",2780,46.2465,7.802],"235":["Laubberg",640,47.5429,8.1492],"244":["Gschwänd / Galgenen",1080,47.1561,8.8719],"281":["Flugschule Jura Thal",1030,47.2985,7.5683],"297":["Sulwald",1604,46.623,7.8838],"324":["Ob Lucken",890,47.7629,8.5559],"365":["Steinebrunn",400,47.5374,9.3475],"375":["Gurli",1400,46.7138,7.2826],"376":["Gotschnagrat",2280,46.8587,9.8457],"1252":["Simplon",0,46.3247,8.0074],"420":["Schönhalden",1480,47.0598,9.3344],"435":["Binningen",330,47.5414,7.5684],"1812":["Rigi Scheidegg Arche",1655,47.0275,8.5203],"472":["Oberrieden",575,47.2673,8.5747],"1235":["Fréterette",1000,46.4549,6.1799],"1792":["ZFC: Schwarzsee",0,45.9909,7.7111],"481":["Spornegg",570,47.5565,8.3098],"484":["Metschstand",2100,46.4444,7.4957],"496":["Alp Scheidegg Top",1220,47.3053,8.9438],"507":["Schwengimatt DC-Falk",1111,47.2888,7.6743],"551":["Findelengletscher",3115,45.997,7.869],"571":["Prodkamm",1972,47.0732,9.2676],"573":["Lévanchy",1625,46.5443,7.1131],"579":["Teufen ZH",2,47.5497,8.5604],"584":["Rodomont",1878,46.5076,7.2261],"610":["Opfertshofen",610,47.7743,8.6566],"1547":["Arosa Weisshorn",2650,46.7893,9.6391],"623":["Alp Scheidegg Start",1200,47.3038,8.9432],"639":["Bäderhore vlgruyere",1611,46.618,7.3213],"680":["Schiltgrat",2100,46.5571,7.8725],"690":["Sonchaux",1400,46.4186,6.9507],"716":["CVL - Chamossaire",2113,46.3226,7.0652],"717":["CVL - Foot Ollon",420,46.2899,6.99],"776":["Muottas Muragl",2500,46.5213,9.9014],"2026":["Mervelier",800,47.3476,7.5146],"836":["BRIZ2",1758,46.6787,9.5927],"883":["Plaine Morte, CVLCMA",2850,46.3711,7.4926],"1989":["Stechelberg",850,46.5667,7.9084],"925":["MG Huttwil",726,47.1186,7.8582],"927":["Crêt du Midi",2332,46.2292,7.5287],"928":["Grimer",1660,46.5554,7.6864],"929":["GMR Avenches",440,46.8966,7.0235],"947":["Planplatten",2240,46.7362,8.2546],"961":["Ramenegg",1155,47.1021,8.6142],"1086":["Chalais",520,46.2736,7.5121],"969":["Alpe Foppa",1532,46.117,8.8935],"976":["www.hopp.pro",765,47.2343,9.0376],"1001":["Plaine Morte 1001",2689,46.3807,7.4982],"1003":["Plaine Morte 1003",2689,46.3807,7.4982],"1008":["Findel 1008",0,46.0096,7.8301],"1020":["CVN - Nid-du-Crô",436,46.9953,6.951],"1043":["Lago Ritom",1800,46.5312,8.6805],"1059":["Mülkerblatte",1935,46.4348,7.4135],"1072":["Vogelberg",1198,47.3674,7.6805],"1076":["Nendaz, Tracouet",2200,46.1618,7.2832],"1075":["LemischEigen",1455,46.3603,8.1809],"1083":["Flums Landeplatz",444,47.0891,9.3525],"1087":["Bälmeten",2414,46.831,8.6806],"1094":["La Berra arrivé télé",1640,46.6777,7.1789],"1124":["CCS",1050,47.3697,7.7105],"1125":["Schwyberg",1619,46.6773,7.261],"1226":["Corgémont",1120,47.1732,7.1382],"1158":["Prabé",2040,46.2833,7.3493],"1147":["Bellalui CVLCMA",2515,46.3441,7.4862],"1152":["Dreibündenstein",2173,46.8044,9.4952],"1164":["ZFC: Landing",2600,46.0264,7.7496],"1196":["Creux-de-Genthod",372,46.2623,6.1662],"1221":["Stockberg",1510,47.2244,9.2385],"1236":["Meilleret",1950,46.3334,7.1212],"1278":["La Roche Devant",1370,46.9316,6.7488],"1279":["Tête-de-Ran",1422,47.0541,6.8533],"1280":["La Robella",1360,46.8699,6.547],"1285":["Anzère, Chamossaire",2575,46.3177,7.384],"1287":["ZFC: Kl. Matterhorn",3800,45.9334,7.7316],"1293":["Mauborget",1180,46.8544,6.6122],"1297":["Marnex",1750,46.3681,7.1543],"1298":["Moléson,Plan-Francey",1529,46.5566,7.0245],"1307":["Les Ruinettes",2170,46.0905,7.2518],"1340":["Tschenten",2031,46.4978,7.5407],"1372":["PREO",1510,46.2502,8.9829],"1399":["Isleten Bachdelta",436,46.9187,8.5961],"1402":["Vieux Chateau",1130,46.4427,6.1591],"1448":["Fanas - Höreli",1798,47.0002,9.6847],"1452":["Niederwil",435,47.2127,8.4511],"1470":["Evolène",1390,46.1067,7.5015],"1540":["Wankdorf",585,46.963,7.4635],"1551":["Urnäsch",909,47.3186,9.2801],"1560":["Hohe Winde",1204,47.3432,7.5827],"1568":["Vercorin",1290,46.2596,7.5288],"1571":["Parpaner Rothorn",2890,46.7428,9.6031],"1572":["Brämabüel",2491,46.7806,9.8493],"1604":["Cry d'Err CVLCMA",2269,46.3363,7.4785],"1617":["Weissenstein - DCW",1300,47.2524,7.5105],"1621":["Monte Lema - CVLT",1617,46.0401,8.831],"1636":["Le Suchet",1573,46.7738,6.4693],"1707":["Falkenflue",1000,46.8241,7.6367],"1638":["ZFC: Riffelberg",1620,45.9912,7.7472],"1639":["ZFC: Rothorn South",3040,46.0207,7.7997],"1809":["Crap Sogn Gion",2190,46.8335,9.2146],"1668":["Madrisa Schaffürggli",2372,46.9177,9.8701],"1678":["Studnerberg",1070,47.1661,9.4239],"1681":["Brunni",0,46.8425,8.4101],"1808":["Amisbühl",1315,46.7026,7.8222],"1698":["Grabs Landeplatz",446,47.1765,9.4554],"1704":["Allmenalp-PGK",1808,46.4948,7.6499],"1769":["Lommiswil",582,47.2233,7.467],"1715":["Reichenbach",895,46.63,7.6996],"1804":["Höhematte",630,46.6857,7.857],"1771":["Stierenberg DC-Falk",1038,47.3317,7.6454],"1797":["Herlisberg",736,47.1982,8.2331],"1805":["BRWD1",1297,46.9402,8.9987],"1827":["ZFC: Gornergrat",3100,46.0182,7.782],"1829":["Hohwald",1600,46.7135,7.8235],"1850":["Lehn",560,46.6808,7.8255],"1870":["Nagens",2300,46.8667,9.2314],"1871":["Piz Scalottas",2300,46.7214,9.5116],"1872":["Parpan",1500,46.7626,9.5617],"1873":["Valbella",1491,46.7442,9.5518],"1885":["Rigi Kulm Bahndepot",1751,47.0551,8.4861],"1886":["Rigi Rotstock",1659,47.0483,8.4683],"1894":["Atterrissage Givrins",580,46.4329,6.2016],"1895":["Bosse",1000,46.4446,6.176],"1986":["LSZM south",450,47.0774,9.0627],"1941":["Vilan",2376,47.0126,9.6031],"1942":["The Glacier Hotel",1160,46.3468,7.1578],"1943":["Som la Proz",950,46.0208,7.1364],"1947":["Pléiades 2 Nord",1306,46.4929,6.9136],"1953":["TSF Pointe O amont",0,46.1994,6.841],"1954":["TSF AC intermédiaire",0,46.2058,6.8548],"1955":["TSD GP intermédiaire",0,46.1663,6.8463],"1969":["Evolène Servacresse",2508,46.1222,7.4442],"1957":["Bilitscher",1300,46.7164,8.2322],"1971":["Obere Wengi",961,47.3259,7.627],"1973":["Oberägeri",730,47.1337,8.6082],"1978":["CVL Leysin Kuklos",2030,46.3597,7.002],"1990":["Lagalb Bergstation",2893,46.4297,10.0215],"1992":["Röti new - DCW",1395,47.258,7.5278],"2045":["Fronalpstock, SZ",1920,46.9695,8.6372],"2090":["Pléiades1 Restaurant",1362,46.4824,6.9085],"2123":["Graitery",1200,47.2561,7.3744]},HOSTED=!!window.HOSTED,ONGIT=!!window.GH,OWN=HOSTED||ONGIT;
+let mcp=null,direct=false;
+const ready=(async()=>{if(HOSTED)return;if(ONGIT){direct=true;return}if(!window.claude?.use){direct=true;return}mcp=await window.claude.use('mcp');if(!mcp)throw{code:'no_mcp'}})();ready.catch(()=>{});
+/* TinyFish lets an account load 1000 addresses a day for free (new day at 00:00 UTC). This page counts its own share and slows down as it grows. */
+const LIMIT=/daily free Fetch limit|daily.{0,20}limit/i,UK='swisswind-used',today=()=>new Date().toISOString().slice(0,10);
+let used={day:today(),n:0,full:false};try{const u=JSON.parse(localStorage.getItem(UK));if(u?.day===today())used=u}catch{}
+const keepUsed=()=>{try{localStorage.setItem(UK,JSON.stringify(used))}catch{}},newDay=()=>{if(used.day!==today())used={day:today(),n:0,full:false}};
+const count=n=>{newDay();used.n+=n;keepUsed()},markLimit=()=>{newDay();used.full=true;keepUsed()},limited=()=>{newDay();return !HOSTED&&used.full};
+const pace=()=>{if(HOSTED)return 1;newDay();return used.n<150?1:used.n<600?2:used.n<750?4:8};
+/* returns {url:text}; addresses that failed are missing */
+async function get(urls){
+  await ready;const out={};
+  if(direct){await Promise.all(urls.map(async u=>{try{const r=await fetch(u,{cache:'no-store'});if(r.ok)out[u]=await r.text()}catch{}}));if(!Object.keys(out).length)throw{code:'offline'};return out}
+  /* one share page only arrives whole when asked for as such */
+  const odd=urls.filter(u=>/80DAUY|marluk-wetter|aesch\.lu/.test(u)),rest=urls.filter(u=>!odd.includes(u)),calls=[];for(let i=0;i<rest.length;i+=10)calls.push({urls:rest.slice(i,i+10),ttl:0});if(odd.length)calls.push({urls:odd,ttl:0,include_selectors:['body']});
+  if(limited())throw{code:'daily_limit'};
+  for(const input of calls){
+    const call=()=>mcp.callTool('TinyFish','fetch_content',input,{cache:false});let r;
+    try{r=await call()}catch(e){if(LIMIT.test(e?.message||'')){markLimit();throw{code:'daily_limit'}}if(!e?.retryable)throw e;await new Promise(f=>setTimeout(f,Math.min(e.retryAfterMs||1500+Math.random()*1500,15000)));r=await call()}
+    let p=[r.payload,r.structuredContent,...(r.content||[]).map(b=>b.text)].map(x=>typeof x==='string'?parse(x):x).find(x=>Array.isArray(x?.results));
+    if(!p&&(r.content||[]).some(b=>LIMIT.test(b.text||''))){markLimit();throw{code:'daily_limit'}}
+    if(!p)throw{code:'bad_answer',message:'TinyFish sent an answer this page does not understand.'};
+    count(p.results.length);for(const x of p.results)if(x.text!=null)out[x.url]=typeof x.text==='string'?x.text:JSON.stringify(x.text);
+  }
+  return out;
+}
+const parse=t=>{try{return JSON.parse(t)}catch{return null}};
+/* ---------- live values ---------- */
+let lastOk=0,fails=[],serverFails=[];
+const src=windSources({get,MS,HF}),{st,NAMES}=src;
+/* stations without a shared past: keep what this browser has seen, for two days */
+const RK='swisswind-rec';let recAt=Date.now();
+if(!HOSTED)try{for(const[k,a]of Object.entries(JSON.parse(localStorage.getItem(RK)||'{}')))for(const[t,avg,max,dir]of a)src.keep(k,{t,avg,max,dir})}catch{}
+const saveRec=()=>{if(HOSTED||Date.now()-recAt<55e3)return;recAt=Date.now();const f=Date.now()-2*DAY;try{localStorage.setItem(RK,JSON.stringify(Object.fromEntries([...src.rec].map(([k,a])=>[k,a.filter(p=>p.t>f).map(p=>[p.t,Math.round(p.avg*10)/10,p.max==null?null:Math.round(p.max*10)/10,p.dir])]))))}catch{}};
+const api=async u=>{let r;try{r=await fetch(u,{cache:'no-store'})}catch{throw{code:'offline'}}if(!r.ok)throw{code:'empty'};return r.json()};
+/* On GitHub: a small program there saves all readings every few minutes in the branch "data". The big sources are also asked directly, so they are newer; a source that refuses that is left alone and the saved copy is used. */
+const SAVED=(()=>{if(!ONGIT)return'';if(window.GHDATA)return window.GHDATA;const o=location.hostname.split('.')[0],r=location.pathname.split('/')[1]||location.hostname;return`https://raw.githubusercontent.com/${o}/${r}/data/`})();
+const saved=async(f,min)=>{const r=await fetch(`${SAVED}${f}.json?${Math.floor(Date.now()/(min*MIN))}`).catch(()=>null);if(!r)throw{code:'offline'};if(!r.ok)throw{code:'collecting'};return r.json()};
+let ownAt=0,savedAt=0;const ownRows=async()=>{if(Date.now()-ownAt<9*MIN)return;const o=await saved('own',5);ownAt=Date.now();for(const[k,a]of Object.entries(o)){const m=new Map((src.rec.get(k)||[]).map(p=>[p.t,p]));for(const[t,avg,max,dir]of a)m.set(t,{t,avg,max,dir});src.rec.set(k,[...m.values()].sort((x,y)=>x.t-y.t))}};
+const ghJobs=()=>[{every:3*MIN,label:'the readings saved on GitHub',run:async()=>{const j=await saved('live',1);for(const x of j.stations)src.put(x.id,x);savedAt=j.at;serverFails=j.fails||[];await ownRows().catch(()=>{})}},
+  ...src.jobs.filter(j=>/^(winds\.mobi|MeteoSwiss)$/.test(j.label)).map(j=>{let bad=0;return{every:4*MIN,label:j.label,run:async()=>{if(bad<3)try{await j.run();bad=0}catch{bad++}}}})];
+/* past readings: straight from the network, else what GitHub saved in the last day */
+const ghPull=async(id,h,g)=>{let q=null;try{q=await src.pull(id,h,g)}catch{}if(q?.own){await ownRows().catch(()=>{});return src.pull(id,h,g)}if(q?.rows?.length)return q;
+  const o=await saved('day',5);if(!o[id])throw{code:'empty'};return{rows:o[id].map(([t,avg,max,dir])=>({t,avg,max,dir})),src:q?.src||'',note:'Past readings of this station come from the copies saved on GitHub, for the last 24 hours.'}};
+const jobs=ONGIT?ghJobs():HOSTED?[{every:MIN,label:'the server',run:async()=>{const j=await api('api/live');if(!j.stations?.length&&!st.size)throw{code:'starting'};const old=new Set(st.keys());for(const x of j.stations){src.put(x.id,x);old.delete(x.id)}for(const k of old)st.delete(k);serverFails=j.fails||[]}}]:src.jobs;
+const pull=(id,h,g)=>HOSTED?api(`api/history/${encodeURIComponent(id)}?hours=${h}`).then(j=>({...j,rows:j.rows.map(([t,avg,max,dir])=>({t,avg,max,dir}))})):ONGIT?ghPull(id,h,g):src.pull(id,h,g);
+/* the last picture of the map, so that opening the page again does not load everything again */
+const SK='swisswind-snap';if(!HOSTED)try{const q=JSON.parse(localStorage.getItem(SK));if(q&&Date.now()-q.at<3*H){lastOk=q.at;for(const x of q.st)src.put(x.id,x);jobs.forEach((j,i)=>{if(q.jobs[i]?.[0]===j.label)j.at=q.jobs[i][1]})}}catch{}
+const saveSnap=()=>{if(HOSTED||!st.size)return;const f=Date.now()-3*H;try{localStorage.setItem(SK,JSON.stringify({at:Date.now(),jobs:jobs.map(j=>[j.label,j.err?0:j.at||0]),st:[...st.values()].filter(x=>x.t>f)}))}catch{}};
+let busy=false,stopped=null;
+async function refresh(force){
+  if(busy)return;busy=true;$('reload').disabled=true;const now=Date.now(),due=j=>now-(j.at||0)>=(force?55e3:Math.min(j.every*pace(),j.max||60*MIN)-5000),one=async j=>{if(!due(j))return;j.at=now;try{await j.run();j.err=null;lastOk=Date.now();stopped=null;$('msg').hidden=true;draw()}catch(e){j.err=e;console.warn(j.label,e?.code||e)}};
+  if(!lastOk){const j=jobs.find(due);if(j)await one(j)} /* the first call may ask for permission, so it goes alone */
+  await Promise.all(jobs.filter(j=>j.at!==now).map(one));
+  const bad=jobs.filter(j=>j.err),full=bad.find(j=>j.err.code==='daily_limit');if(full){for(const j of bad)j.at=0;stopped=full.err;explain(stopped)}else if(bad.length&&bad.length===jobs.length||(bad.length&&!st.size)){stopped=bad[0].err;explain(stopped)}
+  fails=full?[]:[...new Set([...bad.map(j=>j.label),...serverFails])];busy=false;$('reload').disabled=false;draw();saveRec();saveSnap();spent();
+}
+const spent=()=>{if(HOSTED)return;if(ONGIT){$('spent').textContent=savedAt?`GitHub last collected all stations at ${T1.format(savedAt)}. It runs about every 10 to 30 minutes. MeteoSwiss and winds.mobi are also loaded directly, about every 4 minutes.`:'';return}newDay();$('spent').textContent=`This page has loaded ${used.n} of the 1000 addresses that TinyFish gives your account free each day. ${pace()>1?'It now refreshes less often, so that they last longer.':'It refreshes less often once more than 150 are used.'}`};
+function explain(e){const c=e?.code,m={collecting:'GitHub has not collected any readings yet. Open the Actions tab of your repository, start "Swiss wind live" and try again about two minutes later.',daily_limit:`Your free daily TinyFish loads are used up, so new readings are paused. They start again at ${T1.format(Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth(),new Date().getUTCDate()+1))}.`,no_mcp:'Live readings reach this page through your TinyFish connector, and it is not available in this view. Open the page in Claude while signed in to the account that has TinyFish connected.',server_not_connected:'The TinyFish connector is not connected. Add it under Settings, Connectors in Claude, then try again.',needs_reauth:'TinyFish needs you to sign in again. Reconnect it under Settings, Connectors in Claude, then try again.',selection_required:'You have more than one TinyFish connector. Choose one when Claude asks, then try again.',not_in_manifest:'This page is not allowed to use TinyFish, so it cannot load live readings. Allow it from the page menu, then try again.',approval_required:'Claude needs your approval to load readings through TinyFish. Try again and choose Allow.',blocked_by_policy:'TinyFish is switched off for this page, so live readings cannot load.',starting:'The server is just starting and collecting its first readings. Try again in a few seconds.',offline:'None of the wind sources answered. Check your connection and try again.'}[c]||`The wind sources did not answer. Wait a moment and try again.${e?.message?` (${String(e.message).slice(0,160)})`:''}`;
+  if(['needs_reauth','server_not_connected','blocked_by_policy','approval_required','not_in_manifest'].includes(c)){st.clear()}
+  $('msg').firstElementChild.textContent=m;$('msg').hidden=false}
+$('msg').lastElementChild.onclick=()=>refresh(true);$('reload').onclick=()=>{refresh(true);if(cur)loadHist(true)};
+
+/* ---------- map ---------- */
+const map=L.map('map',{zoomSnap:.25,zoomDelta:.75,minZoom:6.5,maxZoom:13,zoomControl:false,attributionControl:false,maxBounds:[[45.05,5.05],[47.98,10.98]],maxBoundsViscosity:.8});
+L.control.zoom({position:'topright'}).addTo(map);L.control.attribution({prefix:false,position:'bottomright'}).addAttribution('winds.mobi, Holfuy, MeteoSwiss, SLF, Agrometeo, CWOP. Map: SRTM, © swisstopo').addTo(map);
+const CHB=[[45.82,5.96],[47.81,10.49]];const fit=()=>map.fitBounds(CHB,{padding:[8,8],animate:false});fit();
+for(const[p,z]of[['relief',210],['canton',220],['lake',230],['lines',240]]){map.createPane(p).style.zIndex=z;map.getPane(p).style.pointerEvents='none'}
+const flip=p=>p.map(q=>q.map(r=>r.map(c=>[c[1],c[0]]))),flipL=p=>p.map(r=>r.map(c=>[c[1],c[0]]));let shapes=null,TOWNS=[],WATER=[];
+/* terrain pictures of our own, up to about 30 m per pixel; the finer set covers Switzerland and its borders */
+let tiles=null;{const hd=devicePixelRatio>1.4?1:0,o={pane:'relief',tileSize:hd?512:1024,zoomOffset:hd?-1:-2,updateWhenZooming:false,keepBuffer:1};
+  L.tileLayer('t/{z}/{x}-{y}.webp',{...o,minNativeZoom:8-hd,maxNativeZoom:10-hd,bounds:[[45,5],[48,11]]}).addTo(map);if(!OWN)L.tileLayer('t/{z}/{x}-{y}.webp',{...o,minZoom:11-hd,maxNativeZoom:12-hd,bounds:[[45.75,5.8],[47.9,10.65]]}).addTo(map)
+  map.eachLayer(l=>l instanceof L.TileLayer&&l.on('tileloadstart',e=>{const q=e.target.getTileSize().x+1+'px';Object.assign(e.tile.style,{width:q,height:q,mixBlendMode:'normal'})}))}
+const thick=()=>Math.max(.8,Math.min(2.6,.8+(map.getZoom()-7.5)*.45));
+function paint(){if(OWN)map.getPane('detail').style.zIndex=view==='surf'?232:250;if(!shapes)return;const{river,lake,canton,abroad,border}=shapes,w=thick();river.setStyle({color:css('--river'),weight:w*1.1});lake.setStyle({fillColor:css('--lake'),color:css('--shore'),weight:w*.6});canton.setStyle({color:css('--canton'),weight:w*.75});abroad.setStyle({color:css('--abroad'),weight:w});border.setStyle({color:css('--border'),weight:w*1.5});tiles?.getContainer()?.classList.toggle('dk',isDark);ask()}
+(async()=>{let g;try{g=await(await fetch('geo.json')).json()}catch{return}
+  const o=(pane,x)=>({pane,renderer:L.canvas({pane,padding:.3}),interactive:false,smoothFactor:.5,lineJoin:'round',lineCap:'round',...x});
+  shapes={river:L.polyline(flipL(g.rivers||[]),o('lake',{})),lake:L.polygon(flip(g.lakes),o('lake',{fillOpacity:1})),canton:L.polygon(flip(g.cantons),o('canton',{fill:false})),abroad:L.polyline(flipL(g.abroad||[]),o('lines',{dashArray:'5 4'})),border:L.polygon(flip(g.country),o('lines',{fill:false}))};
+  for(const k in shapes)shapes[k].addTo(map);TOWNS=g.towns||[];WATER=g.water||[];GEO=g;places();paint();if(view!=='map')draw()})();
+/* on your own computer or website the detailed swisstopo map takes over when zooming in; Claude does not let a page load it */
+if(OWN){map.createPane('detail').style.zIndex=250;map.getPane('detail').style.pointerEvents='none';tiles=L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',{pane:'detail',minZoom:10,maxZoom:13,className:'swt',opacity:.62,bounds:[[45.8,5.9],[47.85,10.55]]}).addTo(map)}
+map.on('zoomend',paint);
+
+const cv=el('canvas');cv.style.cssText='position:absolute;pointer-events:none';map.getPane('markerPane').append(cv);
+let shown=[],kept=[],spots=[],cur=null,raf=0,view='map',GEO=null;
+const val=s=>S.metric==='max'?(s.max??s.avg):s.avg;
+const inArea=s=>S.area==='near'||!s.f,fresh=s=>Date.now()-s.t<=S.age*MIN;
+function arrow(x,c,px,py,d,r){x.save();x.translate(px,py);x.fillStyle=c;if(d==null){x.beginPath();x.arc(0,0,r*.42,0,7);x.fill();x.stroke()}else{x.rotate((d+180)*Math.PI/180);x.beginPath();x.moveTo(0,-r);x.lineTo(r*.66,r*.82);x.lineTo(0,r*.42);x.lineTo(-r*.66,r*.82);x.closePath();x.stroke();x.fill()}x.restore()}
+function plot(){raf=0;const z=map.getSize(),k=devicePixelRatio||1;if(!z.x)return;if(cv.width!==z.x*k||cv.height!==z.y*k){cv.width=z.x*k;cv.height=z.y*k;cv.style.width=z.x+'px';cv.style.height=z.y+'px'}
+  L.DomUtil.setPosition(cv,map.containerPointToLayerPoint([0,0]));const x=cv.getContext('2d');x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,z.x,z.y);x.lineJoin='round';
+  if(view==='fcst')return fcPlot(x,z);const R=map.getZoom()>=9?11:z.x<600?7:9,gap=z.x<600?11:12;
+  const pts=(view==='surf'&&!$('fst').checked?[]:shown).map(s=>{const p=map.latLngToContainerPoint([s.lat,s.lon]);return{s,x:p.x,y:p.y}}).filter(p=>p.x>-20&&p.y>-20&&p.x<z.x+20&&p.y<z.y+20);
+  sheet(x,z,pts,R,gap)}
+function sheet(x,z,pts,R,gap,at,lvl){const halo=css('--land'),ink=css('--ink'),G=new Map(),key=(a,b)=>(a>>5)+','+(b>>5),boxes=[];spots=[];
+  const pr=p=>(p.s.id===cur?1e6:0)+(val(p.s)||0);pts.sort((a,b)=>pr(b)-pr(a));
+  for(const p of pts){let ok=true;for(let i=-1;i<2&&ok;i++)for(let j=-1;j<2&&ok;j++)for(const q of G.get(key(p.x+i*32,p.y+j*32))||[])if((q.x-p.x)**2+(q.y-p.y)**2<gap*gap){ok=false;break}
+    p.big=ok;if(ok){const q=key(p.x,p.y);G.has(q)?G.get(q).push(p):G.set(q,[p])}spots.push(p)}
+  if(at){x.lineWidth=1.2;x.strokeStyle=ink;x.globalAlpha=.4;x.beginPath();for(const p of pts)if(p.b){x.moveTo(p.b[0],p.b[1]);x.lineTo(p.x,p.y)}x.stroke();x.globalAlpha=1}
+  x.strokeStyle=halo;x.lineWidth=1.6;const small=R*.68,dir=p=>at?p.dir:p.s.dir;for(const p of pts.filter(p=>!p.big).reverse())arrow(x,col(val(p.s)),p.x,p.y,dir(p),small);
+  x.lineWidth=2.5;for(const p of pts.filter(p=>p.big).reverse())arrow(x,col(val(p.s)),p.x,p.y,dir(p),R);
+  const big=pts.filter(p=>p.big);x.font=`700 ${z.x<600?13:14}px "Barlow Condensed","Arial Narrow",Arial,sans-serif`;x.textBaseline='middle';x.lineWidth=3.5;
+  const hit=(a,b,c,d)=>boxes.some(q=>a<q[2]&&c>q[0]&&b<q[3]&&d>q[1]);
+  for(const p of big)boxes.push([p.x-R*.7,p.y-R*.7,p.x+R*.7,p.y+R*.7]);
+  const F=x.font;names(x,z,boxes,halo,[1],at,lvl);x.font=F;x.textBaseline='middle';x.lineWidth=3.5;x.lineJoin='round';
+  for(const p of big){const t=fmt(val(p.s)),w=x.measureText(t).width;for(const[a,b]of[[p.x+R+1,p.y],[p.x-R-1-w,p.y],[p.x-w/2,p.y+R+7],[p.x-w/2,p.y-R-7]]){const B=[a,b-6,a+w,b+6];if(p.s.id!==cur&&hit(...B))continue;boxes.push(B);x.strokeStyle=halo;x.strokeText(t,a,b);x.fillStyle=ink;x.fillText(t,a,b);break}}
+  names(x,z,boxes,halo,[2,3,4],at,lvl);
+  const c=pts.find(p=>p.s.id===cur);if(c){x.strokeStyle=ink;x.lineWidth=2.5;x.beginPath();x.arc(c.x,c.y,R+6,0,7);x.stroke()}
+}
+function names(x,z,boxes,halo,ranks,at3,lvl3){const Z=map.getZoom(),lvl=lvl3??(Z<8.6?1:Z<10?2:Z<11?3:4);if(!at3&&OWN&&Z>=10&&tiles)return;const big=z.x<600?12:13,hit=(a,b,c,d)=>boxes.some(q=>a<q[2]&&c>q[0]&&b<q[3]&&d>q[1]);x.lineWidth=3;x.lineJoin='round';x.strokeStyle=halo;x.textBaseline='middle';
+  const at=at3||((n,la,lo)=>{const p=map.latLngToContainerPoint([la,lo]);return p.x<0||p.y<0||p.x>z.x||p.y>z.y?null:p});
+  const put=(t,p,o,col,dot)=>{const w=x.measureText(t).width,D=[p.x-3,p.y-3,p.x+3,p.y+3];if(dot&&hit(...D))return;for(const[a,b]of o(w)){const B=[p.x+a-1,p.y+b-7,p.x+a+w+1,p.y+b+7];if(B[0]<2||B[2]>z.x-2||hit(...B))continue;boxes.push(B);if(dot){boxes.push(D);x.fillStyle=col;x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.lineWidth=2;x.stroke();x.fill();x.lineWidth=3}x.strokeText(t,p.x+a,p.y+b);x.fillStyle=col;x.fillText(t,p.x+a,p.y+b);return}};
+  x.globalAlpha=.95;const T=css('--town'),A=css('--water');
+  for(const r of ranks)if(r<=lvl){x.font=`${r===1?600:500} ${r===1?big:12}px Barlow,Arial,sans-serif`;
+    for(const[n,la,lo,k]of TOWNS)if(k===r){const p=at(n,la,lo);if(p)put(n,p,w=>[[6,0],[-6-w,0],[-w/2,-12],[-w/2,12],[7,-10],[7,10],[-7-w,-10],[-7-w,10]],T,1)}
+    x.font=`italic 500 12px Barlow,Arial,sans-serif`;for(const[n,la,lo,k]of WATER)if(k===r&&(at3||Z>8)){const p=at(n,la,lo);if(p)put(n,p,w=>[[-w/2,0],[-w/2,-10],[-w/2,10]],A)}}
+  x.globalAlpha=1}
+const ask=()=>{raf||(raf=requestAnimationFrame(view==='surf'?plane:plot));if(view==='surf')dirty2=true};
+map.on('move zoomend resize viewreset',ask);map.on('zoomstart',()=>cv.style.opacity=0);map.on('zoomend',()=>cv.style.opacity=1);
+const near=(e,r)=>{let b=null,m=r*r;for(const p of spots){const d=(p.x-e.containerPoint.x)**2+(p.y-e.containerPoint.y)**2;if(d<m){m=d;b=p}}return b};
+map.on('click',e=>{const p=near(e,24);if(p)go(p.s.id)});
+function tipAt(p){const h=$('hover');{const s=p.s;h.textContent=view==='fcst'?`${s.name}: ${s.avg==null?'no value':`${fmt(s.avg)} ${un()} from ${card(s.dir)}`}${s.sw!=null?`, Swiss model alone ${fmt(s.sw)}`:''}${s.p!=null?`, ${pc(s.p)} chance of over ${T20()}`:''}`:`${s.name}: ${fmt(s.avg)}${s.max!=null?' to '+fmt(s.max):''} ${un()} from ${card(s.dir)}, ${ago(s.t)}`;const w=$('stage').clientWidth;h.style.left=Math.max(6,Math.min(p.x+14,w-240))+'px';h.style.top=(p.y>70?p.y-54:p.y+18)+'px'}}
+map.on('mousemove',e=>{const p=near(e,16),h=$('hover');map.getContainer().style.cursor=p?'pointer':'';h.hidden=!p;if(p)tipAt(p)});
+map.on('mouseout',()=>$('hover').hidden=true);
+new ResizeObserver(()=>{const c=map.getSize().x;map.invalidateSize({animate:false});if(!c)fit();ask()}).observe($('stage'));
+
+/* ---------- list ---------- */
+const svgNS='http://www.w3.org/2000/svg',sv=(t,a)=>{const e=document.createElementNS(svgNS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+function icon(s){const v=sv('svg',{viewBox:'-12 -12 24 24',width:26,height:26,'aria-hidden':'true'});v.append(s.dir==null?sv('circle',{r:5,fill:col(val(s))}):sv('path',{d:'M0-10L6.6 8.2L0 4.2L-6.6 8.2Z',fill:col(val(s)),transform:`rotate(${s.dir+180})`}));return v}
+let allRows=false;
+const nice=n=>NAMES[n]||n;
+function draw(){
+  const live=[...st.values()].filter(s=>fresh(s)&&inArea(s));kept=S.net?live.filter(s=>s.net===S.net):live;shown=view==='lake'?kept.filter(atLake):kept;ask();
+  const all=[...st.values()].filter(s=>inArea(s)&&Date.now()-s.t<=Math.max(90,S.age)*MIN).length,hid=all-kept.length;$('hid').hidden=!hid;if(hid)$('hidt').textContent=`${hid} more live stations are hidden, because ${[S.age<90?`only the last ${S.age} minutes are shown`:'',S.net?`only ${nice(S.net)} is selected`:''].filter(Boolean).join(' and ')}.`;
+  $('status').textContent=live.length?`${shown.length} live station${shown.length===1?'':'s'}${view==='lake'?' at the lakes':''}, updated ${T1.format(lastOk)}${fails.length?`. Not answering: ${fails.join(', ')}`:''}`:busy?'Loading stations':'No live readings yet';
+  const cnt={};for(const s of st.values()){if(!inArea(s))continue;const c=cnt[s.net]??={n:0,t:0};if(fresh(s))c.n++;c.t=Math.max(c.t,s.t)}
+  const ord=Object.keys(cnt).sort((a,b)=>cnt[b].n-cnt[a].n),sel=$('net');
+  sel.replaceChildren(el('option',{value:'',textContent:'All networks'}),...ord.filter(n=>cnt[n].n||n===S.net).map(n=>el('option',{value:n,textContent:`${nice(n)} (${cnt[n].n})`})));if(S.net&&!cnt[S.net])sel.append(el('option',{value:S.net,textContent:nice(S.net)}));sel.value=S.net;
+  $('nets').replaceChildren(...ord.map(n=>el('tr',{},el('td',{textContent:nice(n)}),el('td',{textContent:cnt[n].n}),el('td',{textContent:ago(cnt[n].t)}))));
+  const top=k=>shown.reduce((a,s)=>s[k]!=null&&(!a||s[k]>a[k])?s:a,null),a=top('avg'),g=top('max');
+  $('lead').replaceChildren(...[[a,'avg','Strongest mean'],[g,'max','Strongest gust']].filter(x=>x[0]).map(([s,k,t])=>el('button',{type:'button',onclick:()=>go(s.id)},el('small',{textContent:t}),el('span',{className:'num',textContent:`${fmt(s[k])} ${un()}`}),el('small',{textContent:s.name}))));
+  const q=$('q').value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),nm=s=>`${s.name} ${nice(s.net)}`.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const l=shown.filter(s=>!q||nm(s).includes(q)),o=$('sort').value;l.sort(o==='n'?(a,b)=>a.name.localeCompare(b.name):o==='h'?(a,b)=>(b.alt||0)-(a.alt||0):(a,b)=>(val(b)||0)-(val(a)||0));
+  const cut=allRows||q?l:l.slice(0,40);
+  $('list').replaceChildren(...cut.map(s=>el('li',{},el('button',{type:'button',onclick:()=>go(s.id)},icon(s),el('span',{},el('b',{textContent:s.name}),el('span',{className:'mut',textContent:`${s.alt?Math.round(s.alt)+' m, ':''}${nice(s.net)}`})),el('span',{className:'v'},el('span',{className:'num',textContent:fmt(s.avg)}),s.max!=null?` / ${fmt(s.max)}`:'',el('br'),ago(s.t))))));
+  if(!l.length&&st.size)$('list').append(el('li',{className:'mut',textContent:q?'No live station matches this name.':view==='lake'?'No live station here. Choose another lake or a wider range.':'No station has a reading this recent. Choose a longer time at the top.'}));
+  $('more').hidden=cut.length===l.length;$('more').textContent=`Show all ${l.length} stations`;
+  if(cur)head();if(view!=='map'){bar();if(model())prof()}
+}
+function key(){$('key').firstElementChild.replaceChildren(...EDGE.map((v,i)=>{const b=el('i');b.style.background=PAL()[i];return el('li',{},b,(i?'':'')+(U[S.unit][2]?conv(v).toFixed(0):Math.round(conv(v)))+(i===6?'+':''))}))}
+
+/* ---------- one station ---------- */
+const RANGES=[[1,'1 h'],[3,'3 h'],[12,'12 h'],[24,'24 h'],[72,'3 d'],[168,'7 d']];
+let hist=[],zoom=null,token=0,histAt=0,histId=null,histRange=0,srcUrl='',histNote='';
+function go(id){if(location.hash.slice(1)!==id)location.hash=id;else route()}
+function route(){const h=decodeURIComponent(location.hash.slice(1));const id=h!=='all'&&/^[\w-]+$/.test(h)?h:null;if(id===cur&&id)return;cur=id;$('one').hidden=!id;$('all').hidden=!!id;zoom=null;hist=[];srcUrl='';histNote='';ask();if(!id)return;
+  if(view==='fcst')bar();head();chart();lnOne();loadHist();const s=st.get(id);if(s){const p=map.latLngToContainerPoint([s.lat,s.lon]),z=map.getSize();if(p.x<40||p.y<40||p.x>z.x-40||p.y>z.y-40)map.panTo([s.lat,s.lon])}
+  if(innerWidth<=900)$('panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else $('panel').scrollTop=0;$('name').focus({preventScroll:true})}
+addEventListener('hashchange',route);$('back').onclick=()=>{location.hash='all';cur=null;route();draw();if(view==='fcst')bar()};
+function head(){const s=st.get(cur);if(!s){$('name').textContent=stopped||st.size&&!busy?`${src.LEARN[cur]?lab(cur)+': no':'No'} recent reading${src.LEARN[cur]?'':' from this station'}`:'Loading station';$('sub').textContent='';$('now').replaceChildren();$('links').replaceChildren();return}
+  $('name').textContent=s.name;$('sub').textContent=`${s.alt?Math.round(s.alt)+' m, ':''}${nice(s.net)}, measured ${T1.format(s.t)} (${ago(s.t)})`;
+  $('now').replaceChildren(...[['Mean',fmt(s.avg),un(),'--avg'],['Gust',fmt(s.max),s.max==null?'not reported':un(),'--gust'],['From',card(s.dir),s.dir==null?'not reported':Math.round(s.dir)+'°','--mut']].map(([a,b,c,d])=>el('div',{style:`--c:var(${d})`},el('small',{textContent:a}),el('span',{className:'num',textContent:b}),el('small',{textContent:c}))));
+  const la=s.lat.toFixed(4),lo=s.lon.toFixed(4),L=[[`https://www.windfinder.com/#11/${la}/${lo}`,'Windfinder map here'],['https://www.windguru.cz/map/station/','Windguru station map'],[`https://map.geo.admin.ch/#/map?lang=en&swisssearch=${la},${lo}`,'swisstopo map here']];if(/^https:\/\//.test(srcUrl))$('sub').append(' ',el('a',{href:srcUrl,target:'_blank',rel:'noopener',textContent:`Data: ${nice(s.net)}`}));
+  $('links').replaceChildren(...L.map(([h,t])=>el('a',{href:h,target:'_blank',rel:'noopener',textContent:t})))}
+$('ranges').append(...RANGES.map(([h,t])=>el('button',{type:'button',textContent:t,onclick(){S.range=h;save();zoom=null;marks();chart();loadHist()}})));
+const marks=()=>[...$('ranges').children].forEach((b,i)=>b.setAttribute('aria-pressed',RANGES[i][0]===S.range));marks();
+async function loadHist(again){const id=cur,my=++token,h=S.range,small=again&&histId===id&&histRange===h&&hist.length&&/^(holfuy|slf|metar|windline|windspots|windball|aletsch|ffvl|pgsonda|burnair|pdcs|yvbeach|thunerwetter|pioupiou|meteoswiss)-/.test(id);
+  if(!again)$('chart').classList.add('busy');if(!hist.length)$('res').textContent='Loading readings';
+  try{if(!OWN&&again&&id.startsWith('club-'))try{await src.fresh(id);draw()}catch{}const q=await pull(id,small?1:h,small),p=q.rows;if(my!==token)return;if(/^https:\/\//.test(q.src||''))srcUrl=q.src;histNote=q.note||(q.own?`The owner shares no past readings for this station, so the chart shows what ${HOSTED?'this website has recorded itself, up to 7 days':ONGIT?'GitHub has saved, up to 2 days':'this page has collected in this browser while it was open'}.`:'');const m=new Map((small?hist:[]).map(x=>[x.t,x]));for(const x of p)m.set(x.t,x);const f=Date.now()-h*H;hist=[...m.values()].filter(x=>x.t>=f).sort((a,b)=>a.t-b.t);histAt=Date.now();histId=id;histRange=h;
+    const l=hist[hist.length-1],c=st.get(id);if(l&&c&&l.t>c.t){st.set(id,{...c,...l});draw()}head();chart();note()}
+  catch(e){if(my===token){console.warn(e?.code||e);if(!hist.length)$('res').textContent='The readings for this station could not be loaded. Press Refresh to try again.'}}
+  if(my===token)$('chart').classList.remove('busy')}
+const mid=()=>{const g=hist.slice(1).map((p,i)=>p.t-hist[i].t).sort((a,b)=>a-b);return g[g.length>>1]||10*MIN};
+function note(){const n=hist.length;if(!n){$('res').textContent=histNote||'No readings in this period. Choose a longer one.';$('stuck').hidden=true;return}
+  if(n<3){$('res').textContent=`${n===1?'One reading':'Two readings'} so far. ${histNote}`;$('stuck').hidden=true;if($('tbl').open)table();return}
+  const m=mid()/MIN,peak=hist.reduce((a,p)=>(p.max??p.avg)>(a.max??a.avg)?p:a);$('res').textContent=`One reading about every ${m<1.5?'minute':Math.round(m)+' minutes'}, the finest step available here. ${n} readings, peak ${fmt(peak.max??peak.avg)} ${un()} on ${T2.format(peak.t)}. ${histNote?histNote+' ':''}${matchMedia('(hover:hover)').matches?'Drag across the chart to zoom in.':''}`;
+  const span=hist[n-1].t-hist[0].t,same=span>6*H&&hist.every(p=>p.avg===hist[0].avg&&p.dir===hist[0].dir);$('stuck').hidden=!same;if(same)$('stuck').textContent=`This sensor has sent exactly the same value for ${Math.round(span/H)} hours. It may be iced up or stuck.`;if($('tbl').open)table()}
+function table(){$('rows').replaceChildren(...hist.slice(-400).reverse().map(p=>el('tr',{},el('td',{textContent:T2.format(p.t)}),el('td',{textContent:fmt(p.avg)}),el('td',{textContent:fmt(p.max)}),el('td',{textContent:p.dir==null?'–':`${card(p.dir)} ${Math.round(p.dir)}°`}))))}
+$('tbl').ontoggle=()=>$('tbl').open&&table();
+$('copy').onclick=async()=>{const t=`time_utc,mean_${S.unit},gust_${S.unit},direction_deg\n`+hist.map(p=>[new Date(p.t).toISOString(),conv(p.avg).toFixed(2),p.max==null?'':conv(p.max).toFixed(2),p.dir??''].join()).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy was blocked'}setTimeout(()=>$('copy').textContent='Copy as CSV',2000)};
+
+let V=null;
+function chart(){const svg=$('svg'),w=svg.clientWidth;svg.replaceChildren();$('tip').hidden=true;if(!w)return;svg.setAttribute('viewBox',`0 0 ${w} 370`);
+  const x0=34,x1=w-8,y0=12,y1=232,d0=258,d1=338,end=zoom?zoom[1]:Math.max(Date.now(),hist.length?hist[hist.length-1].t:0),beg=zoom?zoom[0]:Date.now()-S.range*H,X=t=>x0+(t-beg)/(end-beg)*(x1-x0);
+  const P=hist.filter(p=>p.t>=beg&&p.t<=end),top=Math.max(conv(18),...P.map(p=>conv(p.max??p.avg)))*1.08,step=[1,2,5,10,20,50].find(s=>top/s<=6)||50,Y=v=>y1-conv(v)/top*(y1-y0),D=d=>d1-d/360*(d1-d0);
+  const add=(t,a,s)=>{const e=sv(t,a);if(s!=null)e.textContent=s;svg.append(e);return e};
+  for(let v=0;v<=top;v+=step){const y=y1-v/top*(y1-y0);add('line',{x1:x0,x2:x1,y1:y,y2:y,stroke:'var(--line)'});add('text',{x:x0-6,y:y+4,'text-anchor':'end'},v)}
+  for(const[d,n]of[[0,'N'],[90,'E'],[180,'S'],[270,'W'],[360,'N']]){add('line',{x1:x0,x2:x1,y1:D(d),y2:D(d),stroke:'var(--line)'});add('text',{x:x0-6,y:D(d)+4,'text-anchor':'end'},n)}
+  add('text',{x:x0,y:d0-7},'Direction the wind comes from');add('text',{x:x1,y:y0-1,'text-anchor':'end'},un());
+  const span=end-beg,ts=[5*MIN,10*MIN,15*MIN,30*MIN,H,2*H,3*H,6*H,12*H,DAY,2*DAY].find(s=>span/s<=Math.max(3,(x1-x0)/62))||2*DAY,off=(()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',hourCycle:'h23',day:'2-digit'}).formatToParts(beg),h=+p.find(a=>a.type==='hour').value;return((h-new Date(beg).getUTCHours()+24)%24)*H})();
+  for(let t=Math.ceil((beg+off)/ts)*ts-off;t<=end;t+=ts){const x=X(t),mdn=T1.format(t)==='00:00';add('line',{x1:x,x2:x,y1:y0,y2:d1,stroke:'var(--line)','stroke-width':mdn?1.6:.6});if(x>x0+12&&x<x1-14)add('text',{x,y:358,'text-anchor':'middle'},mdn||ts>=DAY?T4.format(t):T1.format(t))}
+  V={beg,end,x0,x1,P,X,Y,D,y0,d1};if(!P.length){$('unzoom').hidden=!zoom;return}
+  const g=mid()*3.2,line=k=>{let s='',l=null;for(const p of P){if(p[k]==null)continue;s+=(l&&p.t-l.t<=g?'L':'M')+X(p.t).toFixed(1)+' '+Y(p[k]).toFixed(1);l=p}return s};
+  if(P.length<3)for(const p of P)for(const[k,c]of[['max','--gust'],['avg','--avg']])if(p[k]!=null)add('circle',{cx:X(p.t),cy:Y(p[k]),r:4,fill:`var(${c})`});
+  const big=P.length>400;add('path',{d:line('max'),fill:'none',stroke:'var(--gust)','stroke-width':big?1.3:2,'stroke-linejoin':'round','stroke-linecap':'round'});add('path',{d:line('avg'),fill:'none',stroke:'var(--avg)','stroke-width':big?1.5:2.2,'stroke-linejoin':'round','stroke-linecap':'round'});
+  add('path',{d:P.filter(p=>p.dir!=null).map(p=>`M${X(p.t).toFixed(1)} ${D(p.dir).toFixed(1)}h.01`).join(''),stroke:'var(--mut)','stroke-width':P.length>400?2.6:4.5,'stroke-linecap':'round',fill:'none'});
+  V.sel=add('rect',{y:y0,height:d1-y0,width:0,x:0,fill:'var(--ink)',opacity:.14});V.cr=add('line',{y1:y0,y2:d1,stroke:'var(--ink)',visibility:'hidden'});V.a=add('circle',{r:4.5,fill:'var(--avg)',stroke:'var(--bg)','stroke-width':2,visibility:'hidden'});V.g=add('circle',{r:4.5,fill:'var(--gust)',stroke:'var(--bg)','stroke-width':2,visibility:'hidden'});
+  $('unzoom').hidden=!zoom}
+$('unzoom').onclick=()=>{zoom=null;chart()};
+let at=-1,drag=null;
+function point(i){if(!V?.P.length)return;at=Math.max(0,Math.min(V.P.length-1,i));const p=V.P[at],x=V.X(p.t),t=$('tip');V.cr.setAttribute('x1',x);V.cr.setAttribute('x2',x);V.cr.setAttribute('visibility','visible');
+  for(const[c,k]of[[V.a,'avg'],[V.g,'max']]){c.setAttribute('visibility',p[k]==null?'hidden':'visible');if(p[k]!=null){c.setAttribute('cx',x);c.setAttribute('cy',V.Y(p[k]))}}
+  const r=(c,v,n)=>{const i=el('i');i.style.background=c;return el('div',{},i,el('b',{textContent:v}),' '+n)};t.replaceChildren(el('div',{className:'mut',textContent:T2.format(p.t)}),r('var(--avg)',fmt(p.avg),un()+' mean'),...(p.max!=null?[r('var(--gust)',fmt(p.max),un()+' gust')]:[]),el('div',{textContent:p.dir==null?'Direction not reported':`From ${card(p.dir)}, ${Math.round(p.dir)}°`}));
+  t.hidden=false;const w=t.offsetWidth;t.style.left=(x+14+w>$('chart').clientWidth?Math.max(0,x-14-w):x+14)+'px'}
+const clear=()=>{at=-1;$('tip').hidden=true;for(const e of[V?.cr,V?.a,V?.g])e?.setAttribute('visibility','hidden')};
+const tAt=e=>{const b=$('svg').getBoundingClientRect(),x=Math.max(V.x0,Math.min(V.x1,e.clientX-b.left));return V.beg+(x-V.x0)/(V.x1-V.x0)*(V.end-V.beg)};
+const idx=t=>{let a=0,b=V.P.length-1;while(b-a>1){const m=(a+b)>>1;V.P[m].t<t?a=m:b=m}return Math.abs(V.P[a]?.t-t)<Math.abs(V.P[b]?.t-t)?a:b};
+$('svg').addEventListener('pointermove',e=>{if(!V?.P.length)return;const t=tAt(e);point(idx(t));if(drag!=null){const a=V.X(Math.min(drag,t)),b=V.X(Math.max(drag,t));V.sel.setAttribute('x',a);V.sel.setAttribute('width',b-a)}});
+$('svg').addEventListener('pointerdown',e=>{if(!V?.P.length)return;point(idx(tAt(e)));if(e.pointerType==='mouse'){drag=tAt(e);$('svg').setPointerCapture(e.pointerId)}});
+$('svg').addEventListener('pointerup',e=>{if(drag==null)return;const t=tAt(e),a=Math.min(drag,t),b=Math.max(drag,t);drag=null;if(V.X(b)-V.X(a)>12&&b-a>4*MIN){zoom=[a,b];chart()}else V.sel.setAttribute('width',0)});
+$('svg').addEventListener('pointercancel',()=>{drag=null});$('svg').addEventListener('pointerleave',()=>drag==null&&clear());$('svg').addEventListener('blur',clear);
+$('svg').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&V?.P.length){e.preventDefault();point(at<0?V.P.length-1:at+d*(e.shiftKey?10:1))}});
+new ResizeObserver(()=>cur&&chart()).observe($('chart'));
+
+/* ---------- controls and timers ---------- */
+$('hid').querySelector('button').onclick=()=>{S.net='';S.age='90';$('age').value='90';save();draw()};
+for(const k of['metric','unit','net','area','age']){const e=$(k);if(k!=='net')e.value=S[k];e.addEventListener('change',()=>{S[k]=e.value;save();key();draw();lnDraw();if(cur){chart();note()}})}
+$('q').oninput=()=>{draw();self.claude?.hot?.snapshot(()=>({q:$('q').value,sort:$('sort').value}))};$('sort').onchange=draw;$('more').onclick=()=>{allRows=true;draw()};
+self.claude?.hot?.ready?.(d=>{if(d?.q){$('q').value=d.q;$('sort').value=d.sort||'v';draw()}});
+const theme=()=>{isDark=dark();key();paint();draw();if(cur)chart()};new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
+/* ---------- the views: map, corrected forecast, stations at the lakes, Swiss model at the surface ---------- */
+const VNAMES=[['map','Map'],['fcst','Corrected forecast'],['lake','At the lakes'],['surf','Surface wind']],RM=matchMedia('(prefers-reduced-motion:reduce)');
+const LA0=46.8,LO0=8.2,KX=76.2,KZ=111.2,FOV=Math.tan(18*Math.PI/180),HB={w:5.6,s:45.6,e:10.8,n:48,nx:792,ny:534};
+let HG=null,hgWait=null,lastT=0;
+/* terrain heights: one value per 500 m, two metre steps, packed into the red and green of a picture */
+function heights(){return hgWait??=(async()=>{const b=await(await fetch('height.png')).blob(),i=await createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=el('canvas',{width:HB.nx,height:HB.ny}),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);
+  const d=x.getImageData(0,0,HB.nx,HB.ny).data,a=new Float32Array(HB.nx*HB.ny);for(let k=0;k<a.length;k++)a[k]=(d[k*4]*256+d[k*4+1])*2;return HG=a})().catch(e=>{hgWait=null;throw e})}
+const wx=lo=>(lo-LO0)*KX,wz=la=>(LA0-la)*KZ,lonOf=x=>x/KX+LO0,latOf=z=>LA0-z/KZ,merc=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360));
+const rgb=v=>{const c=el('canvas',{width:1,height:1}).getContext('2d');c.fillStyle=v;c.fillRect(0,0,1,1);return[...c.getImageData(0,0,1,1).data].slice(0,3).map(q=>q/255)};
+function terr(x,z){if(!HG)return 430;const i=Math.max(0,Math.min(HB.nx-1.001,(lonOf(x)-HB.w)/(HB.e-HB.w)*(HB.nx-1))),j=Math.max(0,Math.min(HB.ny-1.001,(HB.n-latOf(z))/(HB.n-HB.s)*(HB.ny-1))),a=i|0,b=j|0,u=i-a,v=j-b,k=b*HB.nx+a;return(HG[k]*(1-u)+HG[k+1]*u)*(1-v)+(HG[k+HB.nx]*(1-u)+HG[k+HB.nx+1]*u)*v}
+const altOf=s=>s.alt??(HG?terr(wx(s.lon),wz(s.lat)):null),model=()=>view==='surf';
+
+/* ---- stations at the lakes: close to a shore and close to the lake level ---- */
+const LKS={max:1,dh:50,pick:''};let lkPoly=null;const lkFor=new Map();
+function shores(){return lkPoly??=GEO?.lk?.map(([n,h,i,a])=>{const R=GEO.lakes[i].map(r=>r.map(p=>[wx(p[0]),wz(p[1])])),X=R[0].map(p=>p[0]),Z=R[0].map(p=>p[1]);return{n,h,a,R,b:[Math.min(...X),Math.min(...Z),Math.max(...X),Math.max(...Z)]}})}
+/* the nearest lake with the distance to its shore in km, 0 on the water; only lakes at a similar height count */
+function lakeOf(s){const k=s.id;if(lkFor.has(k))return lkFor.get(k);const P=shores();if(!P)return null;const x=wx(s.lon),z=wz(s.lat),h=altOf(s);if(h==null)return null;let best=null;
+  for(const l of P){const b=l.b;if(Math.abs(h-l.h)>150||x<b[0]-3||x>b[2]+3||z<b[1]-3||z>b[3]+3)continue;let m=1e9,inn=false;for(const r of l.R)for(let i=0,j=r.length-1;i<r.length;j=i++){const[ax,az]=r[j],[bx,bz]=r[i],dx=bx-ax,dz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1))),d=(x-ax-t*dx)**2+(z-az-t*dz)**2;if(d<m)m=d;if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)inn=!inn}
+    const d=inn?0:Math.sqrt(m);if(d<=3&&(!best||d<best.d))best={l:l.n,h:l.h,d,dh:h-l.h}}
+  lkFor.set(k,best);return best}
+const atLake=s=>{const q=lakeOf(s);return!!q&&q.d<=LKS.max&&Math.abs(q.dh)<=LKS.dh&&(!LKS.pick||q.l===LKS.pick)};
+function lakeList(){LKS.pick?$('more').after($('lkt')):$('lead').after($('lkt'));const m=new Map();for(const s of kept){const q=lakeOf(s);if(!q||q.d>LKS.max||Math.abs(q.dh)>LKS.dh)continue;if(!m.has(q.l))m.set(q.l,[]);m.get(q.l).push(s)}const A=[...m].map(([n,a])=>({n,k:a.length,avg:a.reduce((q,s)=>q+(val(s)||0),0)/a.length,top:a.reduce((x,s)=>(val(s)||0)>(val(x)||0)?s:x)})).sort((a,b)=>b.avg-a.avg);
+  const o=$('lkp');o.replaceChildren(el('option',{value:'',textContent:`All lakes (${A.length})`}),...[...A].sort((a,b)=>a.n.localeCompare(b.n)).map(l=>el('option',{value:l.n,textContent:`${l.n} (${l.k})`})));if(LKS.pick&&!m.has(LKS.pick))o.append(el('option',{value:LKS.pick,textContent:`${LKS.pick} (0)`}));o.value=LKS.pick;
+  $('lkb').replaceChildren(...A.map(l=>el('tr',{className:l.n===LKS.pick?'on':''},el('td',{},el('button',{type:'button',className:'lnk',textContent:l.n,onclick:()=>showLake(l.n===LKS.pick?'':l.n)})),el('td',{textContent:l.k}),el('td',{},el('b',{textContent:fmt(l.avg)})),el('td',{},el('button',{type:'button',className:'lnk r',onclick:()=>go(l.top.id)},el('small',{textContent:l.top.name}),el('b',{textContent:fmt(val(l.top))}))))))}
+function showLake(n){LKS.pick=n;const l=shores()?.find(q=>q.n===n);if(l)map.fitBounds([[latOf(l.b[3]),lonOf(l.b[0])],[latOf(l.b[1]),lonOf(l.b[2])]],{padding:[50,50],maxZoom:12,animate:!RM.matches});else fit();draw()}
+
+/* ---- corrected forecast on the map ---- */
+let fcAt=0;const fcBase=()=>Math.round(Date.now()/H)*H,fcTime=()=>fcBase()+fcAt*H;
+/* the forecast of one station for the hour that ends i hours from now */
+const fcH=(id,i)=>{const r=LN.res.get(id),T=fcBase()+i*H;if(!r?.all?.length)return null;const k=Math.round((T-r.t0)/H)-1,h=r.all[k];return h&&Math.abs(h.T-T)<=.6*H?h:null},FCH=()=>Math.max(1,...LIDS.map(id=>{const a=LN.res.get(id)?.all;return a?.length?Math.round((a[a.length-1].T-fcBase())/H):0}));
+/* value of one station at the chosen hour: 0 is the newest measurement, then hour by hour */
+function fcOne(id){const L=src.LEARN[id],r=LN.res.get(id),s=st.get(id),o={id,name:lab(id),lat:L[1],lon:L[2],dir:null,avg:null,max:null,p:null};
+  if(!fcAt){if(r?.live)o.avg=r.live.ow;else if(s&&fresh(s))o.avg=s.avg;if(o.avg!=null)o.dir=s?.dir??null;return o}const h=fcH(id,fcAt);if(!h)return o;o.avg=h.ml??h.sw;o.p=h.p;o.lo=h.lo;o.hi=h.hi;o.sw=h.sw;
+  for(const q of[LN.o,LN.o.d]){const D=q?.s?.[L[3]],u=D?lnAt(q,D.u,h.T-H/2):NaN,w=D?lnAt(q,D.v,h.T-H/2):NaN;if(u===u&&w===w){if(Math.hypot(u,w)>.7)o.dir=(Math.atan2(u,w)*180/Math.PI+540)%360;break}}return o}
+function fcPlot(x,z){const ink=css('--ink'),halo=css('--land'),R=z.x<600?13:16;spots=[];const P=LIDS.map(id=>{const s=fcOne(id),p=map.latLngToContainerPoint([s.lat,s.lon]);return{s,x:p.x,y:p.y}}),boxes=[...P.map(p=>[p.x-R,p.y-R,p.x+R,p.y+R]),[z.x-66,0,z.x,104],...(z.x>600?[[0,z.y-92,356,z.y]]:[])];x.lineJoin='round';x.textBaseline='middle';
+  for(const p of P){spots.push(p);const s=p.s;x.strokeStyle=halo;x.lineWidth=3.5;if(s.avg==null){x.fillStyle=css('--mut');x.beginPath();x.arc(p.x,p.y,R*.4,0,7);x.stroke();x.fill()}else arrow(x,col(s.avg),p.x,p.y,s.dir,R)}
+  for(const p of P){const s=p.s,big=`700 ${z.x<600?17:20}px "Barlow Condensed","Arial Narrow",Arial,sans-serif`,sm=`600 ${z.x<600?12:13}px Barlow,Arial,sans-serif`,a=s.avg==null?'–':fmt(s.avg)+(s.p>=.1?`  ${pc(s.p)}`:''),b=s.name;x.font=big;const wa=x.measureText(a).width;x.font=sm;const wb=x.measureText(b).width,w=Math.max(wa,wb);
+    const C=[[p.x+R+4,p.y],[p.x-R-4-w,p.y],[p.x-w/2,p.y-R-20],[p.x-w/2,p.y+R+20],[p.x+R*.6,p.y-R-14],[p.x+R*.6,p.y+R+14],[p.x-R*.6-w,p.y-R-14],[p.x-R*.6-w,p.y+R+14]],B=([q,y])=>[q-2,y-19,q+w+2,y+18],hit=c=>boxes.reduce((n,q)=>n+(c[0]<q[2]&&c[2]>q[0]&&c[1]<q[3]&&c[3]>q[1]?1:0),0)+(c[0]<2||c[2]>z.x-2?3:0),c=C.reduce((m,q)=>hit(B(q))<hit(B(m))?q:m);boxes.push(B(c));
+    x.lineWidth=4;x.strokeStyle=halo;x.fillStyle=ink;x.font=big;x.strokeText(a,c[0],c[1]-8);x.fillText(a,c[0],c[1]-8);x.font=sm;x.strokeText(b,c[0],c[1]+9);x.fillText(b,c[0],c[1]+9);if(s.id===cur){x.strokeStyle=ink;x.lineWidth=2.5;x.beginPath();x.arc(p.x,p.y,R+5,0,7);x.stroke()}}
+  names(x,z,boxes,halo,[1,2],null,map.getZoom()<8.6?1:2)}
+/* time line under the map: strongest corrected value of the eight stations, or of the opened one */
+function fcLine(){const c=$('hc'),W=c.parentNode.clientWidth,h=46,k=devicePixelRatio||1;if(!W)return;c.width=W*k;c.height=h*k;const x=c.getContext('2d');x.scale(k,k);const n=FCH(),ids=src.LEARN[cur]?[cur]:LIDS,V=Array.from({length:n},(_,i)=>Math.max(0,...ids.map(id=>{const q=fcH(id,i+1);return q?q.ml??q.sw:0}))),m=Math.max(25,...V),X=i=>10+i/n*(W-20),t0=fcBase();
+  V.forEach((v,i)=>{x.fillStyle=col(v);x.globalAlpha=i+1===fcAt?1:.8;const q=Math.max(2,v/m*(h-6));x.fillRect(X(i+.5),h-q,Math.max(1,(W-20)/n-1),q)});x.globalAlpha=1;const y=h-20/m*(h-6);x.strokeStyle=css('--ink');x.setLineDash([3,4]);x.lineWidth=1;x.beginPath();x.moveTo(10,y);x.lineTo(W-10,y);x.stroke();x.setLineDash([]);
+  const D=[];for(let i=0;i<=n;i++){const t=Math.round((t0+i*H)/H)*H;if(i===0||T1.format(t)==='00:00')D.push([i,t])}$('hs').replaceChildren(...D.map(([i,t],j)=>{const e=D[j+1]?.[0]??n;return e-i<(W<500?14:7)?null:el('span',{textContent:j?TD.format(t+6*H):'Today',style:`left:${X((i+e)/2)-10}px`})}).filter(Boolean))}
+
+function bar(){const b=$('bar');b.hidden=view==='map';document.body.dataset.v=view;if(b.hidden){legend();return}const f=view==='fcst',l=view==='lake',s=view==='surf';$('b1l').hidden=!l;$('b1s').hidden=$('disp').hidden=!s;$('hpart').hidden=!f;$('bt').classList.toggle('model',s);
+  for(const[g,k]of[['modes','mode'],['dc','colour'],['dm','motion']])for(const q of $(g).querySelectorAll('button'))q.setAttribute('aria-pressed',q.dataset.v===D3[k]);
+  if(l){lakeList();const n=shown.length,a=shown.reduce((q,x)=>q+(val(x)||0),0)/(n||1);$('bt').textContent=`${LKS.pick||'All lakes'}: ${n} station${n===1?'':'s'}${n?`, average ${fmt(a)} ${un()}`:''}`}
+  else if(f){const h=$('hz');h.max=FCH();if(fcAt>FCH())fcAt=0;h.value=fcAt;const ok=LIDS.some(i=>LN.res.get(i)?.all);$('bt').textContent=!ok?LN.err||'Loading the forecast':fcAt?`${T2.format(fcTime()-H)} to ${T1.format(fcTime())}: corrected forecast, ${un()}`:`Now: measured mean of the last hour, ${un()}. Move the slider to see the next days.`;h.setAttribute('aria-valuetext',$('bt').textContent);fcLine()}
+  else $('bt').textContent=SF?`10 m above ground, ${T1.format(now3(SF))}. ${D3.mode!=='model'?D3.mode==='diff'?'How far the live stations move the model':'Swiss model, adjusted with live stations':'Swiss model, not measured'}`:sfErr||'Loading the Swiss model';
+  if(f){$('chk').hidden=false;$('chk').textContent=`Bars: ${src.LEARN[cur]?lab(cur):'the strongest of the eight stations'}, hour by hour. Dotted line: ${T20()}. A percentage on the map is the chance of more than that.`}
+  else $('chk').hidden=!(s&&ADJ&&D3.mode!=='model');if(s&&!$('chk').hidden){const e=ADJ.err;$('chk').textContent=e?`Check: ${e[0]} stations with a neighbour within 5 km were hidden one by one. The model alone is off by ${conv(e[1]).toFixed(1)} ${un()} on average, adjusted by ${conv(e[2]).toFixed(1)}.${e[2]>=e[1]?' Right now the model alone fits better.':''}`:''}
+  legend()}
+
+/* ---- Swiss model ICON-CH1: surface wind, adjustment with the live stations ---- */
+const D3={mode:'model',colour:'smooth',motion:'streak',strength:55};try{Object.assign(D3,JSON.parse(localStorage.getItem('swisswind-look')||'{}'));localStorage.removeItem('swisswind-field')}catch{}
+const keepLook=()=>{try{localStorage.setItem('swisswind-look',JSON.stringify(D3))}catch{}};
+let SF=null,ADJ=null,sfErr='',modelAt=0,modelBusy=false,place3=null,placeName='',placeBy='',dirty2=true;
+const RB=[5.85,45.75,10.6,47.9],now3=F=>Math.max(F.t[0],Math.min(F.t[F.t.length-1],Date.now()));
+const rowsFor=(nx,b)=>Math.round(nx*(merc(b[3])-merc(b[1]))/((b[2]-b[0])*Math.PI/180)),latRow=(j,ny,b)=>{const y=merc(b[3])-(j+.5)/ny*(merc(b[3])-merc(b[1]));return(2*Math.atan(Math.exp(y))-Math.PI/2)*180/Math.PI};
+/* the few hundred model values become an even picture of 2 km squares; a square takes its value from points at a similar height, so a summit does not blow onto the lake below */
+function fromPoints(q){const b=RB,nx=181,ny=rowsFor(nx,b),n=nx*ny,K=8,idx=new Int16Array(n*K).fill(-1),wt=new Float32Array(n*K),P=q.p.map(p=>[wx(p[1]),wz(p[0]),p[2]]);
+  for(let j=0;j<ny;j++){const Z=wz(latRow(j,ny,b));for(let i=0;i<nx;i++){const X=wx(b[0]+(i+.5)/nx*(b[2]-b[0])),h=terr(X,Z),c=[];for(let m=0;m<P.length;m++){const dx=P[m][0]-X;if(dx>17||dx<-17)continue;const dz=P[m][1]-Z,d=dx*dx+dz*dz;if(d<289)c.push([d,m])}if(!c.length||c.reduce((a,e)=>Math.min(a,e[0]),1e9)>121)continue;
+    const l=c.map(([d,m])=>[(.02+Math.exp(-(((P[m][2]-h)/220)**2)))/(d+1.5),m]).sort((a,e)=>e[0]-a[0]).slice(0,K),s=l.reduce((a,e)=>a+e[0],0);l.forEach(([w,m],k)=>{idx[(j*nx+i)*K+k]=m;wt[(j*nx+i)*K+k]=w/s})}}
+  const U=[],V=[],PU=[];q.t.forEach((_,h)=>{const uv=q.p.map(p=>{const s=p[3][h*2],r=((p[3][h*2+1]??0)+180)*Math.PI/180;return s==null?null:[s*Math.sin(r),s*Math.cos(r)]}),u=new Float32Array(n).fill(NaN),v=new Float32Array(n).fill(NaN);for(let c=0;c<n;c++){let a=0,e=0,w=0;for(let k=0;k<K;k++){const m=idx[c*K+k];if(m<0)break;if(!uv[m])continue;const g=wt[c*K+k];a+=uv[m][0]*g;e+=uv[m][1]*g;w+=g}if(w>.01){u[c]=a/w;v[c]=e/w}}U.push(u);V.push(v);PU.push(uv)});return{kind:'points',t:q.t,nx,ny,box:b,u:U,v:V,P,PU}}
+const SK2='swisswind-surf',ends=F=>!F||Date.now()>F.t[2]+30*MIN;
+async function loadModel(){if(modelBusy||!model()||!ends(SF)||Date.now()-modelAt<90e3)return;modelBusy=true;modelAt=Date.now();sfErr='';bar();
+  try{await heights();let q=null;if(!HOSTED)try{q=JSON.parse(localStorage.getItem(SK2));if(!q||Date.now()>q.t[2]+30*MIN)q=null}catch{}if(!q){q=HOSTED?await api('api/surface'):ONGIT?await saved('surface',10).then(v=>ends(v)?Promise.reject():v).catch(()=>src.surface()):await src.surface();if(!HOSTED)try{localStorage.setItem(SK2,JSON.stringify(q))}catch{}}SF=fromPoints(q);ADJ=null;stamp++;spent()}
+  catch(e){console.warn('model',e);if(!SF)sfErr=e?.code==='daily_limit'?'Your free daily loads are used up, so the model is paused until 01:00.':'The Swiss model could not be loaded. The page tries again in two minutes.'}
+  modelBusy=false;bar();prof();ask()}
+
+/* one picture of the wind for this minute: {nx, ny, box, u, v} */
+let stamp=0;const cache3=new Map();const cached=(k,f)=>{const q=k+'|'+stamp+'|'+Math.floor(Date.now()/(4*MIN));if(cache3.has(q))return cache3.get(q);if(cache3.size>160)cache3.clear();const v=f();if(v)v.id=q;cache3.set(q,v);return v};
+const blend=(F,pickA)=>{const t=now3(F);let i=0;while(i<F.t.length-2&&t>F.t[i+1])i++;const f=F.t.length>1?(t-F.t[i])/(F.t[i+1]-F.t[i]):0,j=Math.min(i+1,F.t.length-1),mix=(A)=>{const a=pickA(A[i]),b=pickA(A[j]),o=new Float32Array(a.length);for(let k=0;k<o.length;k++)o[k]=a[k]!==a[k]?b[k]:b[k]!==b[k]?a[k]:a[k]*(1-f)+b[k]*f;return o};return{nx:F.nx,ny:F.ny,box:F.box,u:mix(F.u),v:mix(F.v)}};
+const mean3=s=>{let n=0,a=0;for(let k=0;k<s.u.length;k++)if(s.u[k]===s.u[k]){n++;a+=Math.hypot(s.u[k],s.v[k])}s.n=n;s.mean=n?a/n:0;return s};
+const base3=()=>SF&&cached('base',()=>mean3(blend(SF,a=>a)));
+function wind(s,x,z){const b=s.box,c=(lonOf(x)-b[0])/(b[2]-b[0])*s.nx-.5,r=(merc(b[3])-merc(latOf(z)))/(merc(b[3])-merc(b[1]))*s.ny-.5,i=Math.floor(c),j=Math.floor(r);if(i<0||j<0||i>=s.nx-1||j>=s.ny-1)return null;const k=j*s.nx+i,p=c-i,q=r-j,W4=[(1-p)*(1-q),p*(1-q),(1-p)*q,p*q],I=[k,k+1,k+s.nx,k+s.nx+1];let a=0,e=0,w=0;for(let m=0;m<4;m++){const g=s.u[I[m]];if(g===g){a+=g*W4[m];e+=s.v[I[m]]*W4[m];w+=W4[m]}}return w>.45?[a/w,e/w]:null}
+
+/* Adjustment. The difference between each station and the model is passed on to places close by and at a similar height (optimal interpolation, reach about 3.5 km and 150 m).
+   A station counts less the less exact its network is. Every station with a neighbour is also predicted without its own value; that gives the shown error. */
+const NOISE={'meteoswiss.ch':.3,club:.35,zh:.35,eawag:.35,'holfuy.com':.5,'windspots.org':.5,'windline.ch':.5,'slf.ch':.5,agro:.6,cwop:1.6,priv:1.6,osm:1.6,netatmo:1.6},LH=3.5,LV=150;
+function adjust(){const B=base3();if(!B||!HG)return null;const key=B.id+'|'+st.size+'|'+Math.floor(lastOk/6e4);if(ADJ?.key===key)return ADJ;const S1=[];
+  for(const s of st.values()){if(Date.now()-s.t>60*MIN||s.dir==null&&s.avg>1.5||s.avg==null)continue;const X=wx(s.lon),Z=wz(s.lat),h=altOf(s);if(h==null)continue;let m=null;if(SF.kind==='points'){let bd=1.3;const t=now3(SF);SF.P.forEach((p,i)=>{const d=Math.hypot(p[0]-X,p[1]-Z);if(d<bd&&Math.abs(p[2]-h)<150){bd=d;m=i}});if(m!=null){let i=0;while(i<SF.t.length-2&&t>SF.t[i+1])i++;const f=(t-SF.t[i])/(SF.t[i+1]-SF.t[i]),a=SF.PU[i][m],b=SF.PU[i+1][m];m=a&&b?[a[0]*(1-f)+b[0]*f,a[1]*(1-f)+b[1]*f]:null}}
+    m??=wind(B,X,Z);if(!m)continue;const r=((s.dir??0)+180)*Math.PI/180,o=[s.avg*Math.sin(r),s.avg*Math.cos(r)],c=v=>Math.max(-40,Math.min(40,v));S1.push({X,Z,h,m,o,du:c(o[0]-m[0]),dv:c(o[1]-m[1]),nv:(NOISE[s.net]??.7)*(s.net==='cwop'&&!s.avg?2.5:1)})}
+  const n=S1.length;if(!n)return ADJ={key,grid:B,err:null};const L=new Float64Array(n*n),cv=(a,b)=>{const d=(a.X-b.X)**2+(a.Z-b.Z)**2;return d>150?0:Math.exp(-.5*d/LH**2-.5*((a.h-b.h)/LV)**2)};
+  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let a=cv(S1[i],S1[j])+(i===j?S1[i].nv:0);const p=i*n,q=j*n;for(let k=0;k<j;k++)a-=L[p+k]*L[q+k];L[p+j]=i===j?Math.sqrt(Math.max(a,1e-9)):a/L[q+j]}
+  /* inverse of L, column by column, gives the weights and the leave-one-out errors */
+  const I=new Float64Array(n*n);for(let c=0;c<n;c++){I[c*n+c]=1/L[c*n+c];for(let i=c+1;i<n;i++){let a=0;const p=i*n;for(let k=c;k<i;k++)a+=L[p+k]*I[k*n+c];I[p+c]=-a/L[p+i]}}
+  const au=new Float64Array(n),av=new Float64Array(n),dg=new Float64Array(n),yu=new Float64Array(n),yv=new Float64Array(n);for(let i=0;i<n;i++)for(let k=0;k<=i;k++){yu[i]+=I[i*n+k]*S1[k].du;yv[i]+=I[i*n+k]*S1[k].dv}for(let c=0;c<n;c++)for(let i=c;i<n;i++){const g=I[i*n+c];au[c]+=g*yu[i];av[c]+=g*yv[i];dg[c]+=g*g}
+  let e0=0,e1=0,m=0;for(let i=0;i<n;i++){const a=S1[i];if(!S1.some((b,j)=>j!==i&&Math.abs(b.h-a.h)<200&&(b.X-a.X)**2+(b.Z-a.Z)**2<25))continue;const s=Math.hypot(...a.o),pu=a.m[0]+a.du-au[i]/dg[i],pv=a.m[1]+a.dv-av[i]/dg[i];e0+=Math.abs(Math.hypot(...a.m)-s);e1+=Math.abs(Math.hypot(pu,pv)-s);m++}
+  const u=B.u.slice(),v=B.v.slice(),near=new Float32Array(u.length),{nx,ny,box:b}=B,kx=(b[2]-b[0])*KX/nx,mN=merc(b[3]),mS=merc(b[1]);const gh2=GH?.key===nx?GH.h:(GH={key:nx,h:Float32Array.from({length:nx*ny},(_,k)=>terr(wx(b[0]+(k%nx+.5)/nx*(b[2]-b[0])),wz(latRow(k/nx|0,ny,b)))) }).h,rz=Array.from({length:ny},(_,j)=>wz(latRow(j,ny,b)));
+  S1.forEach((a,i)=>{const c0=(lonOf(a.X)-b[0])/(b[2]-b[0])*nx-.5,r0=(mN-merc(latOf(a.Z)))/(mN-mS)*ny-.5,R=Math.ceil(12/kx);for(let j=Math.max(0,Math.round(r0)-R);j<=Math.min(ny-1,Math.round(r0)+R);j++)for(let k=Math.max(0,Math.round(c0)-R);k<=Math.min(nx-1,Math.round(c0)+R);k++){const q=j*nx+k,w=cv({X:wx(b[0]+(k+.5)/nx*(b[2]-b[0])),Z:rz[j],h:gh2[q]},a);if(w<.004)continue;u[q]+=w*au[i];v[q]+=w*av[i];if(w>near[q])near[q]=w}});
+  return ADJ={key,err:m>4?[m,e0/m,e1/m]:null,grid:mean3({nx,ny,box:b,u,v,near,id:key+'adj'})}}
+let GH=null;
+const slice=()=>D3.mode==='model'?base3():adjust()?.grid;
+
+/* ---- colours ---- */
+const LUTS={};function lut(){return LUTS[+isDark]??=(()=>{const P=SOFT.map(rgb),A=[2,8,16,25,37,55,78],o=new Uint8Array(120*3);for(let v=0;v<120;v++){let i=0;while(i<5&&v>A[i+1])i++;const f=Math.max(0,Math.min(1,(v-A[i])/(A[i+1]-A[i])));for(let c=0;c<3;c++)o[v*3+c]=(P[i][c]*(1-f)+P[i+1][c]*f)*255}return o})()}
+let CV=null;const DC=()=>isDark?[[96,165,250],[251,146,60]]:[[29,99,190],[205,75,10]];
+/* the coloured picture of the current wind, one pixel per model square */
+function paintWind(){if(D3.colour==='none')return null;const s=slice();if(!s)return null;const diff=D3.mode==='diff',B=diff?base3():null,key=[s.id,D3.colour,D3.mode,isDark].join();if(CV?.key===key)return CV;const step=D3.colour==='step',m=step?3:1,nx=s.nx*m,ny=s.ny*m,c=el('canvas',{width:nx,height:ny}),x=c.getContext('2d'),im=x.createImageData(nx,ny),d=im.data,T=lut(),P=step?SOFT.map(rgb):null,Q=DC();
+  const at=(A,i,j)=>{if(m===1)return A[j*nx+i];const p=Math.max(0,Math.min(s.nx-1,(i+.5)/m-.5)),q=Math.max(0,Math.min(s.ny-1,(j+.5)/m-.5)),a=Math.floor(p),b=Math.floor(q),e=Math.min(a+1,s.nx-1),f=Math.min(b+1,s.ny-1),g=p-a,h=q-b;return(A[b*s.nx+a]*(1-g)+A[b*s.nx+e]*g)*(1-h)+(A[f*s.nx+a]*(1-g)+A[f*s.nx+e]*g)*h};
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const u=at(s.u,i,j),v=at(s.v,i,j),k=(j*nx+i)*4;if(u!==u||v!==v)continue;let w=Math.hypot(u,v);if(diff){w-=Math.hypot(at(B.u,i,j),at(B.v,i,j));if(step)w=Math.sign(w)*(Math.abs(w)<1?0:Math.abs(w)<5?3:Math.abs(w)<10?8:15);const q=Q[w<0?0:1];d[k]=q[0];d[k+1]=q[1];d[k+2]=q[2];d[k+3]=Math.min(230,Math.abs(w)*19)}
+    else{const a=s.near?120+Math.min(1,at(s.near,i,j)*1.5)*100:215;if(step){const q=P[bin(w)];d[k]=q[0]*255;d[k+1]=q[1]*255;d[k+2]=q[2]*255}else{const q=Math.min(119,Math.round(w))*3;d[k]=T[q];d[k+1]=T[q+1];d[k+2]=T[q+2]}d[k+3]=a}}
+  x.putImageData(im,0,0);return CV={cv:c,key,box:s.box}}
+function legend(){$('kt').textContent=model()&&D3.mode==='diff'?'Blue: calmer than the model. Orange: windier.':'Arrows point where the wind blows to';if(!(model()&&D3.mode==='diff')){key();return}const Q=DC();$('key').firstElementChild.replaceChildren(...[-15,-8,-3,0,3,8,15].map((v,i)=>{const b=el('i');b.style.background=v?`rgba(${Q[v<0?0:1]},${Math.min(.9,Math.abs(v)*.075)})`:'transparent';return el('li',{},b,(v>0?'+':'')+Math.round(conv(v)))}))}
+
+/* ---- movement: streaks, arrows, barbs or numbers. C describes the picture they go on: the flat map ---- */
+function cam2(){const z=map.getSize(),a=map.latLngToContainerPoint([47.9,5.85]),b=map.latLngToContainerPoint([45.75,10.6]),sx=(b.x-a.x)/(10.6-5.85),mN=merc(47.9),sy=(b.y-a.y)/(mN-merc(45.75)),d=z.y/(2*FOV*sx/KX),P=(x,Z)=>[a.x+(lonOf(x)-5.85)*sx,a.y+(mN-merc(latOf(Z)))*sy,1],inv=(px,py)=>{const y=mN-(py-a.y)/sy;return[wx(5.85+(px-a.x)/sx),wz((2*Math.atan(Math.exp(y))-Math.PI/2)*180/Math.PI)]},s=z.x<600?40:48;return{w:z.x,h:z.y,d,a,b,flat:1,proj:P,hid:()=>false,spawn:()=>inv(Math.random()*z.x,Math.random()*z.y),at:(i,j)=>inv(((a.x%s)+s)%s+i*s,((a.y%s)+s)%s+j*s),gi:Math.ceil(z.x/s),gj:Math.ceil(z.y/s)}}
+const TAIL=14;let FL=[],flowKey='',fc=0,fw=null;
+function birth(p,C){for(let i=0;i<10;i++){const[x,z]=C.spawn(),s=slice(),w=s&&wind(s,x,z);if(!w)continue;p.q=[[x,z]];p.v=Math.hypot(...w);p.age=0;p.max=1.6+Math.random()*2.6;for(let j=0;j<TAIL-1;j++)move(p,.05,C);return true}p.q=null;p.wait=.3+Math.random();return false}
+function move(p,dt,C){const l=p.q[p.q.length-1],s=slice(),w=s&&wind(s,l[0],l[1]);if(!w)return false;const k=C.d*.0016*dt/(1+Math.hypot(...w)/45);p.v=Math.hypot(...w);p.q.push([l[0]+w[0]*k,l[1]-w[1]*k]);if(p.q.length>TAIL)p.q.shift();return true}
+function motion(x,dt,C){if(!slice())return false;const M=D3.motion;if(M==='none')return false;const painted=D3.colour!=='none'&&D3.strength>=45;x.lineJoin=x.lineCap='round';if(M==='streak')return flow(x,dt,C,painted);
+  const s=slice(),h=null,R=C.w<600?8:10,kn=v=>v/1.852;x.font=`700 ${C.w<600?12:13}px "Barlow Condensed","Arial Narrow",Arial,sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  for(let j=C.flat?0:-C.gj;j<=C.gj;j++)for(let i=C.flat?0:-C.gi;i<=C.gi;i++){const[X,Z]=C.at(i,j),w=wind(s,X,Z);if(!w)continue;const p=C.proj(X,Z,h);if(!p||p[0]<0||p[1]<0||p[0]>C.w||p[1]>C.h||C.hid(X,Z,h))continue;const v=Math.hypot(...w),e=C.d*.02,q=C.proj(X+w[0]/(v||1)*e,Z-w[1]/(v||1)*e,h);if(!q)continue;const a=Math.atan2(q[0]-p[0],p[1]-q[1])*180/Math.PI,ink=painted?css('--ink'):col(v),halo=css('--land');
+    if(M==='num'){x.lineWidth=3;x.strokeStyle=halo;x.fillStyle=painted?css('--ink'):col(v);x.globalAlpha=painted?.75:1;x.strokeText(fmt(v),p[0],p[1]);x.globalAlpha=1;x.fillText(fmt(v),p[0],p[1])}
+    else if(M==='arrow'){x.lineWidth=2;x.strokeStyle=halo;x.globalAlpha=v<1?.4:.92;arrow(x,ink,p[0],p[1],a-180,R*(.62+Math.min(1,v/45)*.6));x.globalAlpha=1}
+    else barb(x,p[0],p[1],a,kn(v),R*1.9,ink,halo)}
+  x.textAlign='left';return false}
+/* wind barb: the staff points to where the wind comes from; half feather 5 knots, feather 10, flag 50 */
+function barb(x,px,py,to,k,L,ink,halo){k=Math.round(k/5)*5;x.save();x.translate(px,py);x.rotate((to+180)*Math.PI/180);const path=()=>{x.beginPath();if(k<5)x.arc(0,0,3,0,7);else{x.moveTo(0,0);x.lineTo(0,-L);let y=-L,r=k;while(r>=50){x.moveTo(0,y);x.lineTo(L*.45,y+L*.1);x.lineTo(0,y+L*.22);y+=L*.26;r-=50}while(r>=10){x.moveTo(0,y);x.lineTo(L*.45,y-L*.12);y+=L*.17;r-=10}if(r>=5){if(y===-L)y+=L*.17;x.moveTo(0,y);x.lineTo(L*.24,y-L*.07)}}};path();x.strokeStyle=halo;x.lineWidth=4;x.globalAlpha=.7;x.stroke();x.globalAlpha=1;path();x.strokeStyle=ink;x.lineWidth=1.6;x.stroke();x.restore()}
+function flow(x,dt,C,painted){if(fw&&(C.d/fw>1.35||C.d/fw<.6))FL=[];if(!FL.length)fw=C.d;const key=D3.mode,still=RM.matches,N=(still?700:C.w<600?700:1400)*1;if(key!==flowKey){flowKey=key;FL=[]}while(FL.length<N){const p={};birth(p,C);p.max=p.max||1;p.age=still?0:Math.random()*p.max*.9;FL.push(p)}fc++;
+  const mk=()=>Array.from({length:7},()=>new Path2D),A=mk(),B=mk(),E=mk(),halo=new Path2D,adv=fc%2===0;
+  FL.forEach((p,i)=>{if(!still){if(!p.q){p.wait-=dt;if(p.wait<0)birth(p,C);if(!p.q)return}p.age+=dt;if(p.age>p.max||(adv&&!move(p,dt*2,C))){birth(p,C);if(!p.q)return}}if(!p.q)return;
+    const b=painted?0:bin(p.v);let l=null;const n=p.q.length,m=n>>1;for(let j=0;j<n;j++){const s=C.proj(p.q[j][0],p.q[j][1],p.h);if(!s){if(C.flat)return;return}if(l){const t=j<=m?A[b]:B[b];t.moveTo(l[0],l[1]);t.lineTo(s[0],s[1]);if(j>m){halo.moveTo(l[0],l[1]);halo.lineTo(s[0],s[1])}}l=s}E[b].moveTo(l[0]+1.5,l[1]);E[b].arc(l[0],l[1],1.5,0,7)});
+  const P=SOFT;x.strokeStyle=painted?'#17303c':css('--land');x.globalAlpha=painted?.34:.55;x.lineWidth=3.6;x.stroke(halo);
+  for(let b=0;b<(painted?1:7);b++){x.strokeStyle=x.fillStyle=painted?'#fff':P[b];x.globalAlpha=painted?.45:.4;x.lineWidth=1.2;x.stroke(A[b]);x.globalAlpha=.95;x.lineWidth=1.8;x.stroke(B[b]);x.fill(E[b])}x.globalAlpha=1;return!still}
+
+/* ---- the surface view on the flat map ---- */
+map.createPane('wind').style.zIndex=235;map.createPane('move').style.zIndex=245;for(const p of['wind','move'])map.getPane(p).style.pointerEvents='none';
+const wmap=el('canvas'),mmap=el('canvas');map.getPane('wind').append(wmap);map.getPane('move').append(mmap);wmap.hidden=mmap.hidden=true;map.on('zoomstart',()=>wmap.style.opacity=mmap.style.opacity=0);map.on('zoomend',()=>wmap.style.opacity=mmap.style.opacity=1);
+/* the picture ends at the border and the shores of the border lakes */
+let edge=null;function coast(x,C){if(!GEO)return;edge??=[...GEO.country.map(p=>p[0]),...GEO.lk.filter(l=>['Lac Léman','Bodensee','Untersee','Lago Maggiore','Lago di Lugano'].includes(l[0])).map(l=>GEO.lakes[l[2]][0])].map(r=>{let a=0;r.forEach((p,i)=>{const q=r[(i+1)%r.length];a+=p[0]*q[1]-q[0]*p[1]});return(a<0?[...r].reverse():r).map(([lo,la])=>[wx(lo),wz(la)])});
+  x.beginPath();for(const r of edge)r.forEach((p,i)=>{const q=C.proj(p[0],p[1]);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.clip()}
+function plane(now=performance.now()){raf=0;if(view!=='surf')return;const z=map.getSize(),k=Math.min(2,devicePixelRatio||1);if(!z.x)return;const dt=Math.min(.06,(now-lastT)/1000||.016),C=cam2();lastT=now;
+  for(const c of[wmap,mmap])if(c.width!==Math.round(z.x*k)||c.height!==Math.round(z.y*k)){c.width=Math.round(z.x*k);c.height=Math.round(z.y*k);c.style.width=z.x+'px';c.style.height=z.y+'px';dirty2=true}
+  if(dirty2){dirty2=false;plot();raf=0;for(const c of[wmap,mmap])L.DomUtil.setPosition(c,map.containerPointToLayerPoint([0,0]));const x=wmap.getContext('2d');x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,z.x,z.y);const P=paintWind();if(P){const b=P.box,p=map.latLngToContainerPoint([b[3],b[0]]),q=map.latLngToContainerPoint([b[1],b[2]]);x.save();coast(x,C);x.globalAlpha=D3.strength/100;x.imageSmoothingEnabled=D3.colour!=='pix';x.imageSmoothingQuality='high';x.drawImage(P.cv,p.x,p.y,q.x-p.x,q.y-p.y);x.restore()}
+    if(place3){const p=map.latLngToContainerPoint(place3),y=cv.getContext('2d');y.strokeStyle=css('--land');y.fillStyle=css('--sock');y.lineWidth=2.5;y.beginPath();y.arc(p.x,p.y,6,0,7);y.fill();y.stroke()}}
+  const x=mmap.getContext('2d');x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,z.x,z.y);x.save();coast(x,C);const live=motion(x,dt,C);x.restore();if(live&&!document.hidden)raf=requestAnimationFrame(plane)}
+function tipWind(px,py,la,lo){const h=$('hover'),X=wx(lo),Z=wz(la),s=slice(),w=s&&wind(s,X,Z);if(!w){h.hidden=true;return}const v=Math.hypot(...w),d=(Math.atan2(w[0],w[1])*180/Math.PI+540)%360,b=D3.mode!=='model'?wind(base3(),X,Z):null;h.hidden=false;h.textContent=`${fmt(v)} ${un()} from ${card(d)}${b?`, model alone ${fmt(Math.hypot(...b))}`:', model'}`;const W=$('stage').clientWidth;h.style.left=Math.max(6,Math.min(px+14,W-240))+'px';h.style.top=(py>70?py-54:py+18)+'px'}
+
+/* ---- wind at one place ---- */
+function prof(){const b=$('prof');b.hidden=!model()||!SF;if(b.hidden)return;if(!place3)pick('Zürichsee');const[la,lo]=place3,X=wx(lo),Z=wz(la),W=WATER.find(w=>w[0]===placeName),g=W?W[4]:Math.round(terr(X,Z)),rows=[],ab=W?'above the water':'above ground';
+  const m=base3(),mw=m&&wind(m,X,Z),A=adjust(),aw=A&&wind(A.grid,X,Z);if(mw)rows.push([`10 m ${ab}`,mw,()=>{D3.mode='model';bar();ask()}]);if(aw)rows.push(['Adjusted, 10 m',aw,()=>{D3.mode='adj';bar();ask()}]);
+  const v=rows.map(r=>[r[0],Math.hypot(...r[1]),(Math.atan2(r[1][0],r[1][1])*180/Math.PI+540)%360,r[2]]),mx=Math.max(30,...v.map(r=>r[1])),near=[...st.values()].filter(fresh).map(s=>[s,Math.hypot((s.lat-la)*KZ,(s.lon-lo)*KX)]).filter(([s,d])=>{const a=altOf(s);return a!=null&&Math.abs(a-g)<130&&d<(W?.[3]===1?28:14)}).sort((a,c)=>a[1]-c[1]).slice(0,5);
+  b.replaceChildren(el('h2',{textContent:`Wind at ${placeName||placeBy||`${la.toFixed(2)}, ${lo.toFixed(2)}`}`}),el('p',{className:'mut',textContent:`Swiss model ICON-CH1 (MeteoSwiss) for ${T1.format(now3(SF))}. Click the map for another place.`}),
+    el('ol',{className:'pf'},...v.map(([t,s,d,f])=>el('li',{},el('button',{type:'button',onclick:f},el('span',{textContent:t}),icon({dir:d,avg:s,max:s}),el('i',{style:`width:${Math.max(1.5,s/mx*100)}%;background:${col(s)}`}),el('b',{className:'num',textContent:fmt(s)}))))),
+    el('p',{className:'mut',textContent:near.length?`Measured at about this height nearby (${un()}):`:'No measured station at this height nearby.'}),el('ul',{className:'nr'},...near.map(([s,d])=>el('li',{},el('button',{type:'button',onclick:()=>go(s.id)},icon(s),el('span',{textContent:`${s.name}, ${d.toFixed(0)} km away`}),el('b',{className:'num',textContent:fmt(val(s))}))))))}
+function pick(n){const w=WATER.find(q=>q[0]===n),t=TOWNS.find(q=>q[0]===n);placeName=n||'';placeBy='';place3=w?[w[5],w[6]]:t?[t[1],t[2]]:null}
+
+
+/* ---- switching and controls ---- */
+function choose(g){let near=null,m=64;for(const w of[...WATER.map(w=>[w[0],w[5],w[6]]),...TOWNS]){const d=((w[1]-g[0])*KZ)**2+((w[2]-g[1])*KX)**2;if(d<m){m=d;near=w[0]}}place3=g;placeName='';placeBy=near?`a place near ${near}`:'';prof();ask()}
+const FCB=()=>LIDS.map(i=>src.LEARN[i].slice(1,3));let mapBack=null;
+function setView(v){if(v===view)return;const whole=map.getBounds().contains(CHB),was=view;if(v==='fcst')mapBack=whole?'all':[map.getCenter(),map.getZoom()];view=v;for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===v);$('stage').classList.toggle('sf',v==='surf');wmap.hidden=mmap.hidden=v!=='surf';$('hover').hidden=true;paint();
+  if(v==='lake'||v==='surf')heights().then(()=>{lkFor.clear();if(view===v)draw()}).catch(()=>{});if(model())loadModel();if(v==='fcst'){lnTick();if(cur&&!src.LEARN[cur])location.hash='all'}draw();bar();prof();requestAnimationFrame(()=>{map.invalidateSize({animate:false});if(v==='fcst')map.fitBounds(FCB(),{paddingTopLeft:innerWidth<=900?[62,46]:[90,60],paddingBottomRight:innerWidth<=900?[62,40]:[110,80],animate:false});else if(was==='fcst'?mapBack==='all':whole)fit();else if(was==='fcst'&&mapBack)map.setView(...mapBack,{animate:false});ask()})}
+function goTo(n){const w=WATER.find(q=>q[0]===n),t=TOWNS.find(q=>q[0]===n);if(!w&&!t)return;map.setView(w?[w[5],w[6]]:[t[1],t[2]],w&&w[3]===1?9.25:10.25,{animate:!RM.matches});pick(n);prof();bar();ask()}
+{const tabs=$('views');tabs.append(...VNAMES.map(([v,t])=>el('button',{type:'button',textContent:t,onclick:()=>setView(v)})));[...tabs.children].forEach((b,i)=>{b.dataset.v=VNAMES[i][0];b.setAttribute('aria-pressed',i===0)});
+  $('hz').oninput=e=>{fcAt=+e.target.value;bar();ask()};$('lkp').onchange=e=>showLake(e.target.value);$('lkd').onchange=e=>{LKS.max=+e.target.value;draw()};$('lkh').onchange=e=>{LKS.dh=+e.target.value;draw()};$('fst').onchange=ask;
+  $('str').value=D3.strength;$('str').oninput=e=>{D3.strength=+e.target.value;keepLook();ask()};
+  for(const[g,k]of[['modes','mode'],['dc','colour'],['dm','motion']])$(g).onclick=e=>{const q=e.target.closest('button');if(!q)return;D3[k]=q.dataset.v;keepLook();bar();prof();ask()};
+  map.on('click',e=>{if(view!=='surf'||near(e,24))return;choose([e.latlng.lat,e.latlng.lng])});map.on('mousemove',e=>{if(view==='surf'&&!near(e,16))tipWind(e.containerPoint.x,e.containerPoint.y,e.latlng.lat,e.latlng.lng)});$('place').onchange=e=>{if(e.target.value)goTo(e.target.value)};
+  new ResizeObserver(()=>{if(view==='fcst')fcLine();ask()}).observe($('stage'));RM.addEventListener('change',()=>{FL=[];ask()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view!=='map')ask()})}
+function places(){const o=(l,a)=>el('optgroup',{label:l},...a.map(n=>el('option',{value:n,textContent:n})));$('place').replaceChildren(el('option',{value:'',textContent:'Go to a lake or town'}),o('Lakes',WATER.map(w=>w[0]).sort((a,b)=>a.localeCompare(b))),o('Towns',TOWNS.filter(t=>t[3]===1).map(t=>t[0]).sort((a,b)=>a.localeCompare(b))))}
+
+/* ---------- learned correction: decision trees trained on past hours, one set per hour ahead ---------- */
+const LN={m:null,o:null,oAt:0,rows:new Map(),got:new Map(),res:new Map(),busy:false,err:''},LK='swisswind-learn4';
+const LIDS=Object.keys(src.LEARN),lab=id=>src.LEARN[id][0];
+if(!HOSTED)try{const q=JSON.parse(localStorage.getItem(LK));if(q){if(Date.now()-q.oAt<3*H){LN.o=q.o;LN.oAt=q.oAt}for(const[k,a,g]of q.rows){LN.rows.set(k,a.map(([t,avg,max])=>({t,avg,max})));LN.got.set(k,g)}}}catch{}
+const keepLn=()=>{if(HOSTED)return;try{localStorage.setItem(LK,JSON.stringify({o:LN.o,oAt:LN.oAt,rows:[...LN.rows].map(([k,a])=>[k,a.map(p=>[p.t,Math.round(p.avg*10)/10,p.max==null?null:Math.round(p.max*10)/10]),LN.got.get(k)||0])}))}catch{}};
+/* o: {t:[hour times], s:{place:{ws,gu,sw,p,t,rh,cc,u,v}}, k:{cha,sae,pil:{w,u,v,t}}, q:{ge,ba,rh,lu,zh:{p,t,g}}, m:{station:{hour time:{...}}}}; rows: measurements */
+const HR=3600e3,lnAt=(o,a,t)=>{const i=(t-o.t[0])/HR,k=Math.floor(i+1e-9),f=Math.max(0,i-k);if(k<0||a?.[k]==null)return NaN;if(f<1e-6)return a[k];return a[k+1]==null?NaN:a[k]+(a[k+1]-a[k])*f};
+const lnRun=(M,name,x)=>{let s=0;for(let n of M.m[name]){while(typeof n!=='number'){const v=x[n[0]>>1];n=v!==v?(n[0]&1?n[2]:n[3]):v<=n[1]?n[2]:n[3]}s+=n}return s};
+/* the weather of one model at one place and time */
+function lnFeats(o,L,T,live){const D=o.s[L[3]],el=L[4],Q=o.q,at=(a,t)=>lnAt(o,a,t),dp=(a,b,t)=>at(Q[a].p,t)-at(Q[b].p,t);
+  const PK=[['chasseral','cha',1599],['saentis','sae',2500],['pilatus','pil',2106]];
+  const hr=T/HR%24,w=at(D.ws,T),t=at(D.t,T),b3=(a)=>at(a,T)-at(a,T-3*HR);let lo=Infinity,nt=0,s6=0,ns=0,r3=0,nr=0;for(let i=0;i<24;i++){const v=at(D.t,T-i*HR);if(v===v){lo=Math.min(lo,v);nt++}if(i<6){const q=at(D.sw,T-i*HR);if(q===q){s6+=q;ns++}}if(i<3){const q=at(D.pr,T-i*HR);if(q===q){r3+=q;nr++}}}
+    const F={ws:w,gu:at(D.gu,T),sw:at(D.sw,T),u:at(D.u,T),v:at(D.v,T),hs:Math.sin(hr/24*2*Math.PI),hc:Math.cos(hr/24*2*Math.PI),d3p:b3(D.p),d3ws:b3(D.ws),nx:at(D.ws,T+HR),pv:at(D.ws,T-HR),
+      p_we:dp('ge','rh',T),p_sn:dp('lu','zh',T),p_nw:dp('ba','zh',T),d3p_we:dp('ge','rh',T)-dp('ge','rh',T-3*HR),d3p_sn:dp('lu','zh',T)-dp('lu','zh',T-3*HR),
+      t,rh:at(D.rh,T),cc:at(D.cc,T),pre:at(D.pr,T),pre3:nr?r3:NaN,d3t:b3(D.t),warm:nt>=12?t-lo:NaN,sw6:ns>=3?s6:NaN,t_pl:t-at(Q.zh.t,T),t_sn:at(Q.lu.t,T)-at(Q.zh.t,T),d3ct:b3(o.k.cha.t),d3st:b3(o.k.sae.t),d3nw:b3(Q.ba.p),g_nw:at(Q.ba.g,T),g_w:at(Q.ge.g,T),g_nw3:b3(Q.ba.g),...(live||{})};
+    for(const[n,k,h]of PK){const q=o.k[k];F[n+'_w']=at(q.w,T);F[n+'_u']=at(q.u,T);F[n+'_v']=at(q.v,T);F['th_'+n]=at(q.t,T)+.0098*h-t-.0098*el}return F;}
+function lnPredict(M,o,L,rows,now){
+  const key=L[3],D=o.s[key],own=M.own.includes(key),el=L[4];if(!D)return null;
+  const at=(a,t)=>lnAt(o,a,t),n0=v=>v==null?NaN:v;
+  const mean=(b,e)=>{let s=0,n=0,g=null;for(const p of rows)if(p.t>b&&p.t<=e){s+=p.avg;n++;if(p.max!=null)g=Math.max(g??0,p.max)}return n?{v:s/n,g}:null};
+  const last=rows[rows.length-1],isLive=!!last&&now-last.t<=40*60e3&&last.t<=now+10*60e3,t0=isLive?last.t:now;
+  const Q=o.q,dp=(a,b,t)=>at(Q[a].p,t)-at(Q[b].p,t),errAt=t=>{const m=mean(t-HR,t);return m?m.v-at(D.ws,t):NaN};let live=null;
+  /* measured weather, whole hours, at most two hours old */
+  const h0=Math.floor(t0/HR)*HR,mh=(s)=>{const m=o.m?.[s];if(!m)return null;for(const h of[h0,h0-HR])if(m[h])return[m,h];return null},gv=(s,k,b=0)=>{const x=mh(s);return x?n0(x[0][x[1]-b*HR]?.[k]):NaN};
+  if(isLive){const a=mean(t0-HR,t0),b=mean(t0-2*HR,t0-HR),E=[];for(let i=0;i<24;i++)E.push(errAt(t0-i*HR));const av=(x,n)=>{const y=x.filter(v=>v===v);return y.length>=n?y.reduce((p,q)=>p+q,0)/y.length:NaN};
+    const s=key,hh=mh(s)?.[1],ot=gv(s,'t'),rr=[0,1,2].map(i=>gv(s,'rr',i)).filter(v=>v===v),uv=(q,c)=>{const w=gv(q,'w'),d=gv(q,'d')*Math.PI/180;return-w*(c?Math.cos(d):Math.sin(d))};
+    live={ow:a.v,og:a.g??NaN,oe:a.v-at(D.ws,t0),od:b?a.v-b.v:NaN,e24:av(E,6),e3:av(E.slice(0,3),1),
+      ot,oet:hh?ot-at(D.t,hh):NaN,ot3:ot-gv(s,'t',3),orh:gv(s,'rh'),osw:gv(s,'sw'),oesw:hh?gv(s,'sw')-at(D.sw,hh):NaN,osun:gv(s,'su'),orr:gv(s,'rr'),orr3:rr.length?rr.reduce((p,q)=>p+q,0):NaN,op1:gv(s,'p')-gv(s,'p',1),op3:gv(s,'p')-gv(s,'p',3),
+      cha_p1:gv('cha','p')-gv('cha','p',1),cha_p3:gv('cha','p')-gv('cha','p',3),cha_rh:gv('cha','rh'),cha_th:gv('cha','t')+.0098*1599-ot-.0098*el,sae_th:gv('sae','t')+.0098*2500-ot-.0098*el};
+    for(const q of['cha','sae'])Object.assign(live,{[q]:gv(q,'w'),[q+'_u']:uv(q,0),[q+'_v']:uv(q,1),[q+'_rr']:gv(q,'rr'),[q+'_t3']:gv(q,'t')-gv(q,'t',3)})}
+  const run=(n,x)=>lnRun(M,n,x);
+  const feats=T=>lnFeats(o,L,T,live);
+  const h=[];for(let i=1;i<=24;i++){const T=t0+i*HR,F=feats(T),w=F.ws;if(w!==w)break;
+    const k=live&&live.oe===live.oe?(own?(i<=3?i:i<=6?5:0):i<=2?i:null):own?0:null,r={T,sw:w,ml:null,p:null};
+    if(k!=null){const n=(own?'own':'new')+k,d=own?M.own.map(q=>q===key?1:0):[];let y=0,p=0;M.w.forEach((g,j)=>{const x=M.s[n+j].map(f=>F[M.f[f]]).concat(d);y+=g*run(n+j+'r',x);p+=g/(1+Math.exp(-run(n+j+'p',x)))});
+      y=Math.max(0,y);if(!own&&k>1)y=(y+Math.max(0,w+M.a[k]*live.oe))/2;r.ml=y;r.p=p}
+    h.push(r)}
+  const past=[];for(let i=5;i>=0;i--){const T=t0-i*HR,m=mean(T-HR,T);past.push({T,sw:at(D.ws,T),y:m?m.v:null})}
+  return{t0,live,h,feats,past:past.map(p=>({...p,sw:p.sw===p.sw?p.sw:null}))}}
+/* signs of each kind of wind, hour by hour: 0 none, 1 some, 2 strong. Limits for west wind, bise and foehn come from the 2026 measurements at Steckborn and Altdorf */
+function lnSigns(o,L,now,n=24){const at=(a,t)=>lnAt(o,a,t),D=o.s[L[3]],Q=o.q,out=[],Z=t=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',month:'numeric',hour:'2-digit',hourCycle:'h23'}).formatToParts(t);return[+p.find(x=>x.type==='month').value,+p.find(x=>x.type==='hour').value]};
+  const two=(v,a,b)=>v>=b?2:v>=a?1:0;
+  for(let i=0;i<=n;i++){const T=now+i*HR,sn=at(Q.lu.p,T)-at(Q.zh.p,T),we=at(Q.ge.p,T)-at(Q.rh.p,T);if(sn!==sn||we!==we)break;const[mo,hr]=Z(T);let s=0,n=0;for(let j=0;j<6;j++){const v=at(D.sw,T-j*HR);if(v===v){s+=v;n++}}s/=n||1;
+    const C=o.k.cha,ct=at(C.t,T)-at(C.t,T-3*HR),cw=at(C.w,T),cu=at(C.u,T),west=cu>0;
+    const summer=mo>=4&&mo<=9;out.push({at:T,sn,we,sun:s,ct,cw,F:two(sn,4,6),W:two(we,2,3),B:two(-we,2,4),T:summer&&hr>=11&&hr<=19&&Math.abs(sn)<4?two(s,500,700):0,J:Math.max(west&&cw>=25?two(-ct,3,5):0,mo>=6&&mo<=8&&hr>=18&&hr<=22&&s>=350&&at(D.cc,T)<50?1:0)})}
+  return out}
+
+/* the coming five days, from the Swiss 2 km model. M: trees per day ahead; returns the corrected value for one time */
+function lnDay(M,o,L,T){const D=o?.s[L[3]];if(!D)return null;const at=(a,t)=>lnAt(o,a,t);let e=D.ws.length-1;while(e>=0&&D.ws[e]==null)e--;if(e<0)return null;
+  const w=at(D.ws,T);if(w!==w)return null;const F=lnFeats(o,L,T),lead=(T-(o.t[e]-120*HR))/HR,d=new Date(T),doy=Math.floor((T-Date.UTC(d.getUTCFullYear(),0,1))/864e5)+1,near=(a,f)=>{const v=[-2,-1,0,1,2].map(i=>at(a,T+i*HR)).filter(v=>v===v);return v.length>=3?f(v):NaN};
+  Object.assign(F,{D:Math.min(4,Math.max(1,(lead-2.5)/24)),ws5:near(D.ws,v=>v.reduce((a,b)=>a+b,0)/v.length),wx5:near(D.ws,v=>Math.max(...v)),gx5:near(D.gu,v=>Math.max(...v)),ds:Math.sin(doy/365*2*Math.PI),dc:Math.cos(doy/365*2*Math.PI),pd1:at(D.p,T)-at(D.p,T-24*HR)});
+  const own=M.own.includes(L[3]),id=own?M.own.map(q=>q===L[3]?1:0):[],x=n=>M.s[n].map(i=>F[M.f[i]]).concat(id),ns=own?['b','g','a']:['b','g'],g=own?'own':'new';let y=0,p=0;
+  for(const n of ns){const v=x(n);y+=Math.max(0,lnRun(M,g+n+'r',v))/ns.length;p+=1/(1+Math.exp(-lnRun(M,g+n+'p',v)))/ns.length}
+  const r={T,sw:w,ml:y,p,lead,F};if(own){const v=x('g');r.lo=Math.min(y,Math.max(0,lnRun(M,'owngq10',v)));r.hi=Math.max(y,lnRun(M,'owngq90',v))}return r}
+/* joins the next hours (1 km model and live readings) with the five days: a slow change between hour 10 and hour 24 */
+function lnJoin(r,M,o,L){if(!r||!o)return r;const own=M.own.includes(L[3]);r.all=[];
+  for(let i=1;i<=125;i++){const n=r.h[i-1],T=r.t0+i*HR,d=lnDay(M,o,L,T);if(!n&&!d)break;if(!d){r.all.push(n);continue}
+    const w=own?Math.min(1,Math.max(0,(i-10)/14)):n?.ml!=null?0:1,k=!n||n.ml==null?1:w,z={T,sw:n?n.sw:d.sw,ml:k*d.ml+(1-k)*(n?.ml??0),p:k*d.p+(1-k)*(n?.p??0),lead:d.lead};
+    if(own&&i>=12){z.lo=Math.min(z.ml,d.lo);z.hi=Math.max(z.ml,d.hi)}r.all.push(z)}
+  return r}
+
+/* winds of each place: sign letter, name, direction, what drives it. Sources: the linked pages and the 2026 measurements */
+const FOE='Higher air pressure in Lugano than in Zurich, and south wind over the Alps. Warm, dry and gusty.',WES='Lows and fronts from the Atlantic: higher pressure in Geneva than in the Rhine valley.',BIS='High pressure in the north: higher pressure in the Rhine valley than in Geneva.';
+const WIND={
+ qui:[[['W','West wind','W to NW','Follows fronts, often right after a föhn ends. The mountains funnel it along the lake. In 2026 west wind and thermal together brought 58% of the hours over 20 km/h. The pressure signs say less about it here than elsewhere.'],['F','Föhn','E to SE','Comes from the Seez valley. '+FOE+' In 2026 it brought 42% of the hours over 20 km/h. The Swiss model was about 11 km/h too low on average then.'],['T','Thermal wind','W','Sunny days from spring to autumn, afternoon and evening.']],[['https://www.unhooked.ch/2008/spotguide/walenstadt/','Walensee guide'],['https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-smn/items/qui','Quinten measurements'],['https://www.esys.org/rev_info/Italien/walensee.html','Walensee for sailors']]],
+ alt:[[['F','Föhn','SE to S',FOE+' In 2026 it brought 36% of the hours over 20 km/h.'],['T','Valley wind','N to NW','Sunny days: the mountain valley warms faster than the lowland and draws air up from the lake.'],['N','North wind','N to NW','Bise, or cold air pushing in behind a front. North to north-west winds brought 64% of the hours over 20 km/h.']],[['https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/foehn-index.html','MeteoSwiss on föhn'],['https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-smn/items/alt','Altdorf measurements']]],
+ sis:[[['T','Thermal wind','N','Sunny days in spring and summer. Starts here between 11:00 and 14:00 and moves south towards Flüelen from about 15:00.'],['F','Föhn','S',FOE+' Often a storm on this lake.'],['B','Bise','N',BIS+' Steady here. Strongest with fog up to Brunnen and sun in Uri.']],[['https://www.unhooked.ch/2008/spotguide/isleten/','Urnersee guide'],['https://surfspot.de/surfspots/europa/schweiz/urnersee/','Urnersee winds']]],
+ stk:[[['W','West wind','SW to W',WES+' In 2026 it brought 81% of the hours over 20 km/h.'],['B','Bise','NE',BIS+' It brought almost all the other windy hours. The Swiss model was 8 km/h too low on average then.'],['T','Lake breeze','varies','Sunny days: land and lake warm differently. Usually light.']],[['https://www.shark24.ch/schweizer-regionalflotten/','Lake Constance for sailors'],['https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-smn/items/stk','Steckborn measurements']]],
+ zug:[[['W','West wind','W to SW',WES+' Often gusty.'],['B','Bise','NE',BIS+' Comes over the Lorze plain and is steady.'],['F','Föhn','S',FOE+' Needs a strong föhn to get this far.'],['T','Thermal breeze','varies','Sunny afternoons from May to September. Light.']],[['https://surfspot.de/surfspots/europa/schweiz/zugersee/','Zugersee winds'],['https://www.esys.org/rev_info/Schweiz/zugersee.html','Zugersee for sailors']]],
+ sem:[[['W','West wind','SW to NW',WES+' The main wind here, blowing along the lake.'],['B','Bise','N to NE',BIS+' Usually gusty here.'],['F','Föhn','S',FOE+' Reaches the lake only at times.']],[['https://sempachsailing.ch/wetter/','Sempachersee sailing school'],['https://www.windsurfclubeich.ch/verein/','Windsurf club Eich']]],
+ ips:[[['W','West wind','SW',WES+' Builds up in the afternoon, helped by the warm city.'],['B','Bise','E to NE',BIS+' Can last for days.'],['J','Joran','N to NW','Falls down from the Jura, suddenly and in strong gusts. Comes with a cold front, or on summer evenings when the slope cools.'],['F','Föhn','S','Rare: needs a pressure difference of more than 8 to 10 hPa.',8,10]],[['https://huracek.ch/Die%20Windsysteme%20auf%20dem%20Bielersee.html','Winds of Lake Biel'],['https://www.srf.ch/meteo/meteo-news/joran','SRF Meteo on the Joran']]]};
+WIND.twa=[WIND.ips[0].map(w=>w[0]==='J'?[...w.slice(0,3),w[3]+' At Twann it comes out of the Twann gorge.']:w[0]==='W'?[...w.slice(0,3),WES+' Builds up in the afternoon.']:w),WIND.ips[1]];
+
+/* newest measurements of one station, last 26 hours */
+function lnRows(id){const s=st.get(id);let a=LN.rows.get(id)||[];if(!HOSTED&&src.rec.has(id)){const m=new Map(a.map(p=>[p.t,p]));for(const p of src.rec.get(id))m.set(p.t,p);a=[...m.values()]}
+  if(s&&s.avg!=null&&!a.some(p=>p.t===s.t))a=[...a,{t:s.t,avg:s.avg,max:s.max}];a=a.filter(p=>p.avg!=null&&p.t>Date.now()-26*H).sort((x,y)=>x.t-y.t);LN.rows.set(id,a);return a}
+const lnFull=()=>`The free TinyFish loads for today are used up. The forecast comes back at ${T1.format(Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth(),new Date().getUTCDate()+1))}.`;
+const lnEvery=()=>HOSTED?H:pace()>1?2*H:H;
+async function lnLoad(){
+  if(LN.busy)return;LN.busy=true;try{
+    LN.m??=await(await fetch('learned.json',{cache:'no-cache'})).json();LN.d??=await(await fetch('days.json',{cache:'no-cache'})).json();
+    if(!LN.o||Date.now()-LN.oAt>lnEvery()){let o=HOSTED?await api('api/outlook'):await src.outlook().catch(e=>ONGIT?saved('outlook',10):Promise.reject(e));if(ONGIT&&!Object.values(o.m||{}).some(x=>Object.keys(x||{}).length))o={...o,m:(await saved('outlook',10).catch(()=>o)).m||{}};LN.o=o;LN.oAt=Date.now()}
+    LN.err='';lnCalc();
+    for(const id of LIDS){const every=HOSTED?10*MIN:/^meteoswiss/.test(id)?3*H:Infinity;if(Date.now()-(LN.got.get(id)||0)<every||(!HOSTED&&!/^meteoswiss/.test(id)))continue;
+      try{const q=await pull(id,24,!HOSTED);LN.rows.set(id,q.rows);LN.got.set(id,Date.now())}catch(e){LN.got.set(id,Date.now()-every+10*MIN);if(e?.code==='daily_limit')break}}
+  }catch(e){LN.err=e?.code==='daily_limit'?lnFull():'The Swiss model could not be loaded. The page tries again in a few minutes.';LN.fail=Date.now()}
+  LN.busy=false;lnCalc();keepLn()}
+function lnCalc(){if(LN.m&&LN.d&&LN.o)for(const id of LIDS){const L=src.LEARN[id],r=lnPredict(LN.m,LN.o,L,lnRows(id),Date.now()),k=r&&LN.oAt+'|'+r.t0+'|'+(r.live?1:0);if(!r)continue;const old=LN.res.get(id);if(r.live||!old||old.key?.split('|')[0]!==String(LN.oAt)||r.t0-old.t0>10*MIN||old.live){lnJoin(r,LN.d,LN.o.d,L);r.all??=r.h;r.key=k;LN.res.set(id,r)}}lnDraw()}
+const pc=p=>p==null?'–':p<.01?'<1%':p>.99?'>99%':Math.round(p*100)+'%',T20=()=>S.unit==='kmh'?'20 km/h':`20 km/h (${conv(20).toFixed(0)} ${un()})`;
+const TD=tf({weekday:'short',day:'numeric'}),TW=tf({weekday:'short'}),dayOf=t=>TD.format(t-H/2);LN.view=(()=>{try{return localStorage.getItem('swisswind-days')||'5'}catch{return'5'}})();
+/* strongest corrected hour of each day */
+const lnDays=r=>{const m=new Map();for(const h of r?.all||[]){const k=dayOf(h.T);if(!m.has(k))m.set(k,[]);m.get(k).push(h)}return[...m].filter(([,a],i)=>a.length>=6||i===0&&a.length>=2).slice(0,6).map(([k,a])=>{const v=h=>h.ml??h.sw,b=a.reduce((x,h)=>v(h)>v(x)?h:x),c=a.reduce((x,h)=>(h.p??0)>(x.p??0)?h:x);return{k,b,sw:Math.max(...a.map(h=>h.sw)),p:c.p,n:a.filter(h=>(h.p??0)>=.3).length}})};
+function lnDraw(){
+  const b=$('lnb'),any=[...LN.res.values()].some(r=>r?.h.length);$('lnm').textContent=LN.err||(any?`${un()}, mean wind for the hour after the newest reading.`:'Loading the forecast');
+  $('lnp').textContent='Over '+T20();
+  const link=id=>el('button',{type:'button',className:'lnk',textContent:lab(id),onclick:()=>go(id)});
+  b.replaceChildren(...LIDS.map(id=>{const r=LN.res.get(id),h=r?.h[0];return el('tr',{},el('td',{},link(id)),el('td',{textContent:r?.live?fmt(r.live.ow):'–'}),el('td',{textContent:h?fmt(h.sw):'–'}),el('td',{},el('b',{textContent:h?.ml!=null?fmt(h.ml):'–'})),el('td',{textContent:pc(h?.p)}))}));
+  const D=LIDS.map(id=>[id,lnDays(LN.res.get(id))]),K=(D.map(x=>x[1]).reduce((a,x)=>x.length>a.length?x:a,[])).map(d=>d.k);$('ld').hidden=K.length<2;
+  if(K.length>1){$('ldh').replaceChildren(el('tr',{},el('th',{textContent:'Station'}),...K.map((k,i)=>el('th',{textContent:i?k:'Today'}))));
+    $('ldb').replaceChildren(...D.map(([id,x])=>el('tr',{},el('td',{},link(id)),...K.map(k=>{const d=x.find(q=>q.k===k);return el('td',{className:d?.p>=.5?'l2':d?.p>=.3?'l1':''},el('b',{textContent:d?fmt(d.b.ml??d.b.sw):'–'}),el('small',{textContent:pc(d?.p)}))}))));
+    $('ldm').textContent=`Strongest hour of each day in ${un()}, corrected. Below it: highest chance in any hour of more than ${T20()}. Underlined from 30%, bold line from 50%. Quinten, Altdorf and Steckborn have their own correction. For the other five it is only slightly better than the Swiss model.`}
+  if(view==='fcst'){bar();ask()}lnOne()}
+function lnOne(){const box=$('fc'),L=src.LEARN[cur];box.hidden=!L;if(!L)return;const r=LN.res.get(cur),own=LN.m?.own.includes(L[3]),ok=r?.h.length,five=LN.view==='5'&&r?.all?.length>30;
+  for(const b of $('fcv').children)b.setAttribute('aria-pressed',b.value===(five?'5':'1'));
+  $('fcm').textContent=LN.err&&!ok?LN.err:ok?'':'Loading the forecast';$('fcg').hidden=$('fct').hidden=$('fcw').hidden=$('fcv').hidden=!ok;$('fcd').hidden=!ok||!five;if(!ok)return;
+  const E=LN.m.err,e1=E[own?`own1${L[3]}`:'new1x'],e2=E[own?`own0${L[3]}`:'new2x'],E5=LN.d.err,d1=E5['1'+(own?L[3]:'n')],d4=E5['4'+(own?L[3]:'n')],c1=v=>conv(v).toFixed(1);
+  const live=r.live?`It starts from the newest reading, ${T1.format(r.t0)}. `:'There is no fresh reading right now, so the next hours are less exact. ';
+  $('fcm').textContent=(five?(own?`Average error in hours over ${T20()}, tested on 2026: one day ahead, the Swiss model was off by ${c1(d1[2])} ${un()} and the corrected forecast by ${c1(d1[3])}. Four days ahead: ${c1(d4[2])} and ${c1(d4[3])}. The shaded area holds the measured wind in about 8 of 10 hours.`
+      :`This station has no long record yet, so it uses what 14 MeteoSwiss lake and valley stations taught it. In hours over ${T20()} at stations it had never seen, the Swiss model was off by ${c1(d1[2])} ${un()} one day ahead and the corrected forecast by ${c1(d1[3])}, so it is hardly better. Four days ahead: ${c1(d4[2])} and ${c1(d4[3])}.`)
+    :live+(own?`When the wind was over ${T20()} in the test, the Swiss model was off by ${c1(e1[2])} ${un()} on average. Corrected it was ${r.live?`${c1(e1[3])} for the next hour and ${c1(e2[3])} from the seventh hour on`:c1(e2[3])}. The test used fresh model values, so expect larger errors later in the day.`
+      :`This station has no long record yet, so it uses what other MeteoSwiss lake and valley stations taught it. When the wind was over ${T20()} at stations it had never seen, the Swiss model was off by ${c1(e1[2])} ${un()} on average. Corrected it was ${c1(e1[3])} for the next hour. Later it is hardly better than the Swiss model.`))+(five?' The dashed line is the Swiss 1 km model for the first day, then the 2 km model.':'');
+  $('fcp').textContent='Over '+T20();$('fcq').textContent='Over '+T20();
+  const A=five?r.all:r.all.slice(0,24),day=(h,i,a)=>i===0||dayOf(h.T)!==dayOf(a[i-1].T);
+  if(five)$('fce').replaceChildren(...lnDays(r).map((d,i)=>el('tr',{},el('td',{textContent:i?d.k:'Today'}),el('td',{},el('b',{textContent:fmt(d.b.ml??d.b.sw)}),el('small',{textContent:'around '+T1.format(Math.round((d.b.T-H/2)/H)*H)})),el('td',{textContent:d.b.lo!=null?`${fmt(d.b.lo)}–${fmt(d.b.hi)}`:'–'}),el('td',{textContent:fmt(d.sw)}),el('td',{textContent:pc(d.p)}))));
+  $('fcr').replaceChildren(...A.map((h,i,a)=>el('tr',{},el('td',{textContent:`${five&&(day(h,i,a))?TW.format(h.T-H/2)+' ':''}${T1.format(h.T-H)}–${T1.format(h.T)}`}),el('td',{textContent:fmt(h.sw)}),el('td',{},el('b',{textContent:h.ml==null?'–':fmt(h.ml)})),el('td',{textContent:pc(h.p)}))));
+  lnWinds(L,five);
+  const v=$('fs'),w=v.clientWidth;v.replaceChildren();if(!w)return;v.setAttribute('viewBox',`0 0 ${w} 210`);
+  const past=r.past,x0=30,x1=w-6,y0=16,y1=180,a=Math.min(r.t0-6*H),z=A[A.length-1].T-H/2,X=t=>x0+(t-a)/(z-a)*(x1-x0),top=Math.max(conv(24),...[...past.map(p=>p.y),...past.map(p=>p.sw),...A.flatMap(h=>[h.sw,h.ml||0,h.hi||0])].map(conv))*1.1,Y=q=>y1-conv(q)/top*(y1-y0),step=[1,2,5,10,20].find(s=>top/s<=5)||20;
+  const add=(t,at,s)=>{const n=sv(t,at);if(s!=null)n.textContent=s;v.append(n);return n};
+  const B=A.filter(h=>h.lo!=null);if(B.length>1)add('path',{d:'M'+B.map(h=>`${X(h.T-H/2).toFixed(1)} ${Y(h.hi).toFixed(1)}`).join('L')+'L'+B.slice().reverse().map(h=>`${X(h.T-H/2).toFixed(1)} ${Y(h.lo).toFixed(1)}`).join('L')+'Z',fill:'var(--avg)',opacity:.17});
+  for(let q=0;q<=top;q+=step){const y=y1-q/top*(y1-y0);add('line',{x1:x0,x2:x1,y1:y,y2:y,stroke:'var(--line)'});add('text',{x:x0-5,y:y+4,'text-anchor':'end'},q)}
+  add('line',{x1:x0,x2:x1,y1:Y(20),y2:Y(20),stroke:'var(--mut)','stroke-dasharray':'2 4'});
+  if(five){let q=null;const S0=[];for(let t=Math.ceil(a/H)*H;t<=z;t+=H)if(T1.format(t)==='00:00'){S0.push(t);add('line',{x1:X(t),x2:X(t),y1:y0,y2:y1,stroke:'var(--line)'})}
+    [a,...S0].forEach((t,i,b)=>{const e=b[i+1]??z;if(X(e)-X(t)>38)add('text',{x:(X(t)+X(e))/2,y:200,'text-anchor':'middle'},(X(e)-X(t)>60?TD:TW).format((t+e)/2))})}
+  else{const ev=(x1-x0)/((z-a)/H)<16?6:3;for(let t=Math.ceil(a/H)*H;t<=z;t+=H)if(+T1.format(t).slice(0,2)%ev===0)add('text',{x:X(t),y:200,'text-anchor':'middle'},T1.format(t))}
+  add('line',{x1:X(r.t0),x2:X(r.t0),y1:y0,y2:y1,stroke:'var(--mut)'});add('text',{x:X(r.t0)+4,y:y0-3},'now');
+  const path=(p,k,c,d,m=H/2)=>{let s='';let on=false;for(const q of p){if(q[k]==null){on=false;continue}s+=(on?'L':'M')+X(q.T-m).toFixed(1)+' '+Y(q[k]).toFixed(1);on=true}add('path',{d:s,fill:'none',stroke:c,'stroke-width':d?1.8:2.6,'stroke-linejoin':'round','stroke-linecap':'round',...(d?{'stroke-dasharray':d}:{})})};
+  const all=[...past,...A];path(all,'sw','var(--mut)','6 5');path(past,'y','var(--ink)');path([...(past.length&&r.live?[{T:past[past.length-1].T,ml:past[past.length-1].y}]:[]),...A],'ml','var(--avg)');
+  add('text',{x:x1,y:Y(20)-5,'text-anchor':'end',stroke:'var(--bg)','stroke-width':4,'paint-order':'stroke'},'20 km/h');
+  LN.pt={all,X}}
+for(const b of $('fcv').children)b.addEventListener('click',()=>{LN.view=b.value;try{localStorage.setItem('swisswind-days',b.value)}catch{}lnOne()});
+/* which wind could blow: signs in the pressure, sun and temperature of the Swiss model */
+function lnWinds(L,five){const o5=five&&LN.o.d,Z=lnSigns(o5||LN.o,L,Date.now(),o5?118:24),rd=t=>Math.round(t/H)*H,tm=o5?t=>T2.format(rd(t)):t=>T1.format(rd(t)),[W,Q]=WIND[L[3]],n1=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);if(!Z.length)return;
+  const span=f=>{const R=[];Z.forEach((z,i)=>{if(!f(z))return;const l=R[R.length-1];if(l&&l[1]===i-1)l[1]=i;else R.push([i,i])});if(!R.length)return'';const b=R.reduce((x,q)=>q[1]-q[0]>x[1]-x[0]?q:x),[i,j]=b,more=R.length-1;
+    return(i===0?(j<1?'now':`until ${tm(Z[j].at)}`):j===i?`around ${tm(Z[i].at)}`:`${tm(Z[i].at)} to ${tm(Z[j].at)}`)+(more?', and at other times':'')};
+  $('fwl').replaceChildren(...W.map(([k,n,d,by,a,b])=>{const v=z=>k==='F'&&a?(z.sn>=b?2:z.sn>=a?1:0):k==='N'?Math.max(z.B,z.J,z.sn<=-6?2:z.sn<=-4?1:0):z[k],m=Math.max(...Z.map(v)),t=['No signs','Some signs','Strong signs'][m]+(m?' '+span(z=>v(z)===m):'');
+    return el('li',{className:'s'+m},el('div',{},el('b',{textContent:n}),' ',el('span',{className:'mut',textContent:d})),el('span',{className:'sg',textContent:t}),el('p',{textContent:by}))}));
+  const z=Z[0],hi=f=>Z.reduce((x,q)=>Math.abs(f(q))>Math.abs(f(x))?q:x),A=hi(q=>q.sn),B=hi(q=>q.we);
+  $('fwv').textContent=`Lugano minus Zurich ${n1(z.sn)} hPa now, ${n1(A.sn)} at ${tm(A.at)}. Geneva minus Rhine valley ${n1(z.we)} hPa now, ${n1(B.we)} at ${tm(B.at)}. Signs come from the Swiss model for the next ${o5?'five days':'24 hours'}. The limits for föhn, west wind and bise come from the 2026 measurements at Altdorf and Steckborn, the others are rules of thumb.`;
+  $('fwq').replaceChildren(...Q.map(([u,t])=>el('a',{href:u,target:'_blank',rel:'noopener',textContent:t})))}
+$('fs').addEventListener('pointermove',e=>{const P=LN.pt;if(!P)return;const x=e.clientX-$('fs').getBoundingClientRect().left,q=P.all.reduce((a,b)=>Math.abs(P.X(b.T-H/2)-x)<Math.abs(P.X(a.T-H/2)-x)?b:a),t=$('fh');
+  t.textContent=`${T2.format(q.T-H)} to ${T1.format(q.T)}: ${q.y!=null?`measured ${fmt(q.y)}, `:''}Swiss model ${fmt(q.sw)}${q.ml!=null?`, corrected ${fmt(q.ml)}`:''} ${un()}${q.lo!=null?`, likely ${fmt(q.lo)} to ${fmt(q.hi)}`:''}${q.p!=null?`, ${pc(q.p)} chance of over ${T20()}`:''}`});
+$('fs').addEventListener('pointerleave',()=>{$('fh').textContent=''});
+new ResizeObserver(()=>cur&&lnOne()).observe($('fcg'));
+const lnTick=()=>{if(document.hidden)return;if(limited()&&!LN.o){LN.err=lnFull();return lnDraw()}if(!st.size)return;const due=!LN.o||Date.now()-LN.oAt>lnEvery()||HOSTED&&LIDS.some(i=>Date.now()-(LN.got.get(i)||0)>10*MIN);if(due&&!(LN.fail&&Date.now()-LN.fail<5*MIN))lnLoad();else if(LN.m)lnCalc();else lnLoad()};
+setInterval(lnTick,60e3);setTimeout(lnTick,HOSTED?2500:6000);
+
+document.fonts?.ready.then(ask);key();draw();route();refresh();
+const tick=()=>{if(document.hidden)return;if(stopped?.code==='daily_limit'&&!limited()){stopped=null;$('msg').hidden=true}if(!stopped)refresh();else draw();if(view!=='map'&&model())loadModel();if(cur&&!stopped&&Date.now()-histAt>(HOSTED?1:/^(oasi|zh|osm|eawag|agro|cwop|priv)-/.test(cur)?15:/^club-/.test(cur)?1:3)*pace()*MIN-2000&&!zoom)loadHist(true)};
+setInterval(tick,30e3);document.addEventListener('visibilitychange',()=>document.hidden||tick());
+}
+</script>
+</body></html>
