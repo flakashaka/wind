@@ -1,2 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>test</title><pre id="o">wait</pre><script>
-(async()=>{const o=[];for(const u of['https://twann.meteobase.ch/','https://wsa-ipsach.meteobase.ch/','https://data.geo.admin.ch/ch.meteoschweiz.messwerte-aktuell/VQHA80.csv','https://api.holfuy.com/?s=all']){try{const r=await fetch(u);const t=await r.text();o.push(u+' OK '+r.status+' '+t.length+' '+t.slice(0,200))}catch(e){o.push(u+' '+e)}document.getElementById('o').textContent=o.join('\n\n')+'\ndone '+o.length}})()</script>
