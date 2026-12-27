@@ -16,6 +16,8 @@ def tools():
     """only loaded when there is a new run"""
     global ec, np, cKDTree
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "numpy", "scipy", "eccodes==2.47.0", "eccodeslib==2.47.3.21"], check=True)
+    import importlib, site
+    site.addsitedir(site.getusersitepackages()); importlib.invalidate_caches()
     import eccodes as ec
     import numpy as np
     from scipy.spatial import cKDTree
