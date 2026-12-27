@@ -21,6 +21,13 @@ const lanes=new Map(),lane=(u,run)=>{const h=new URL(u).hostname.split('.').slic
 const get=async urls=>{const out={};await Promise.all(urls.map(u=>lane(u,async()=>{for(let k=0;k<2;k++)try{const t0=Date.now();out[u]=await text(u);if(/meteobase/.test(u))console.log('answer:',u,Date.now()-t0,'ms');delete problems[u];return}catch(e){problems[u]=why(e);if(k||(e?.status>=400&&e.status<500))return;await new Promise(f=>setTimeout(f,3000))}})));
   return out};
 const src=globalThis.windSources({get,MS,HF,often:true}),{st,rec,jobs}=src,r1=v=>v==null?null:Math.round(v*10)/10,row=p=>[p.t,r1(p.avg),r1(p.max),p.dir==null?null:Math.round(p.dir)];
+/* TEMP */
+{const O={origin:'https://flakashaka.github.io'};
+try{for(const h of ['https://twann.meteobase.ch/','https://wsa-ipsach.meteobase.ch/']){const t=await(await fetch(h)).text(),u=/src="([^"]*dataparser[^"]*)"/.exec(t)?.[1],r=await fetch(u,{headers:{referer:h}}),s=await r.text(),k=/jdata\.php\?k=(w[0-9a-f]+)/.exec(s)?.[1];console.log('DIAG',h,u,r.status,k);
+ for(const b of [h,'https://www.meteobase.ch/','https://www.meteobase.ch/versions/v73/']){const q=await fetch(b+'jdata.php?k='+k,{headers:{referer:h,...O}}),x=await q.text();console.log('DIAG jdata',b,q.status,q.url,'cors',q.headers.get('access-control-allow-origin'),x.length,x.slice(0,260),'...',x.slice(-160))}}}catch(e){console.log('DIAG',e)}
+for(const[i,c]of Object.entries(src.CLUB)){if(/meteobase|webcam|jpg|ecowitt|thunerw/.test(c[5]))continue;try{const q=await fetch(c[5],{headers:O});console.log('DIAG cors',i,q.status,q.headers.get('access-control-allow-origin'),q.headers.get('last-modified'))}catch(e){console.log('DIAG',i,e.message)}}
+for(const u of ['https://holfuy.com/en/weather/1020','https://api.datalakes-eawag.ch/files/recent/459','https://api.holfuy.com/?s=all','https://www.horus.ch/energie-solaire/meteo/','https://api.thingspeak.com/channels/3606506/feeds.json?minutes=60','https://www.oasi.ti.ch/web/rest/','https://tecdottir.metaodi.ch/measurements/mythenquai?limit=1','https://api.opensensemap.org/boxes/x'])try{const q=await fetch(u,{headers:O});console.log('DIAG cors',u,q.status,q.headers.get('access-control-allow-origin'))}catch(e){console.log('DIAG',u,e.message)}}
+
 await mkdir(OUT,{recursive:true});
 for(const[k,a]of Object.entries(await load('history')||{}))rec.set(k,a.map(([t,avg,max,dir])=>({t,avg,max,dir})));
 for(const[k,read]of[['thalwil',b=>readWebcam(b,368)],['cham',b=>readWebcam(b,8)],['agno',CAMERAS.agno],['gunten',CAMERAS.gunten],['hilterfingen',CAMERAS.hilterfingen]])jobs.push({label:'Webcam '+src.CLUB[k][0].split(/[ ,]/)[0],run:async()=>{
