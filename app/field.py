@@ -37,7 +37,7 @@ UTC = dt.timezone.utc
 def get(url, body=None, tries=4):
     for i in range(tries):
         try:
-            r = urllib.request.Request(url, json.dumps(body).encode() if body else None, {"Content-Type": "application/json", "User-Agent": "swiss-wind-live"})
+            r = urllib.request.Request(url, json.dumps(body).encode() if body else None, {"User-Agent": "swiss-wind-live", **({"Content-Type": "application/json"} if body else {})})
             with urllib.request.urlopen(r, timeout=120) as f:
                 return f.read()
         except Exception as e:
