@@ -20,9 +20,9 @@ jobs:
             git fetch -q --depth 1 origin data
             git archive FETCH_HEAD > ../data.tar && tar -xf ../data.tar -C ../data
             test -s ../data/live.json
-            # several schedules start this job; if the last collection is less than 5 minutes old, this one has nothing to do
+            # several schedules start this job; if the last collection is less than 3 minutes old, this one has nothing to do
             age=$(node -p "Math.round((Date.now()-JSON.parse(fs.readFileSync('../data/live.json')).at)/1000)")
-            if [ "${{ github.event_name }}" = schedule ] && [ "$age" -lt 300 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+            if [ "${{ github.event_name }}" != push ] && [ "$age" -lt 200 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
           elif [ "$code" != 2 ]; then exit 1; fi
       - name: Collect the readings
         if: steps.old.outputs.skip != '1'

@@ -1,6 +1,8 @@
 # GitHub starts scheduled jobs late or leaves some out. A few timers side by side make the gaps shorter.
-name: Timer 2
+name: Collect now
 on:
+  # can also be started from outside, for example by a clock every 5 or 10 minutes
+  workflow_dispatch:
   schedule:
     - cron: '1,11,21,31,41,51 * * * *'
 permissions:
