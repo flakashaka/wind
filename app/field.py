@@ -13,22 +13,17 @@ from concurrent.futures import ThreadPoolExecutor
 
 
 def tools():
-    """only loaded when there is a new run"""
+    """only loaded when there is a new run, in a separate place, so that nothing collides with the tools of the computer"""
     global ec, np, cKDTree
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "numpy", "scipy", "eccodes==2.47.0", "eccodeslib==2.47.3.21"], check=True)
-    import importlib, site
-    site.addsitedir(site.getusersitepackages()); importlib.invalidate_caches()
+    if not os.environ.get("FIELD_TOOLS"):
+        v = tempfile.mkdtemp()
+        subprocess.run([sys.executable, "-m", "venv", v], check=True)
+        subprocess.run([v + "/bin/pip", "install", "-q", "numpy", "scipy", "eccodes", "eccodeslib"], check=True)
+        sys.stdout.flush()
+        os.execve(v + "/bin/python", [v + "/bin/python", os.path.abspath(__file__), *sys.argv[1:]], {**os.environ, "FIELD_TOOLS": "1"})
     import eccodes as ec
     import numpy as np
     from scipy.spatial import cKDTree
-
-
-W, S, E, N = 4.9, 45.2, 11.5, 48.3
-OUT = sys.argv[1]
-API = "https://data.geo.admin.ch/api/stac/v1/"
-CID = "ch.meteoschweiz.ogd-forecasting-icon-ch%d"
-FINE, FAR, ALL, TILE, KX = 400, 200, 100, 20, 111.2 * math.cos(math.radians(46.8))
-UTC = dt.timezone.utc
 
 
 def get(url, body=None, tries=4):
