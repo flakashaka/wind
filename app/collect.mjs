@@ -9,6 +9,7 @@ import {readWebcam,CAMERAS} from './webcam.mjs';
 import {score} from './score.mjs';
 import {extra} from './extra.mjs';
 import {keepAll} from './archive.mjs';
+import {far} from './far.mjs';
 // GitHub's computers have no IPv6, and Node gives up on a connection after 250 ms when a site has several addresses. From America to a small Swiss server that is too short, so: IPv4 only, with the normal patience.
 dns.setDefaultResultOrder('ipv4first');net.setDefaultAutoSelectFamily(false);
 const HERE=path.dirname(fileURLToPath(import.meta.url)),OUT=path.resolve(process.argv[2]||'data'),MIN=60e3,H=3600e3,NOW=Date.now();
@@ -47,7 +48,9 @@ if(!(XO&&XO.n===xn&&XO.v===1&&NOW-XO.at<170*MIN))try{const dayNow=new Date(NOW).
   if(X.up||X.ground){const f=path.join(OUT,'upper',dayNow.slice(0,7)+'.jsonl');await mkdir(path.dirname(f),{recursive:true});await appendFile(f,JSON.stringify({at:NOW,up:X.up,ground:X.ground})+'\n');delete X.up;delete X.ground;up=dayNow}
   await save('extra',X);await save('extra-at',{at:NOW,n:xn,v:1,up});console.log('other weather models: loaded',upper?'(with upper air)':'')}catch(e){console.warn('other weather models:',e?.code||e?.message||e)}
 /* all loads together stay below the free limit of Open-Meteo, 10,000 places a day */
-const OLO=await load('outlook');await model('outlook',55*MIN,()=>src.outlook(null,null,OLO));for(const f of['surface','surface-at'])await rm(path.join(OUT,f+'.json'),{force:true});/* the wind map now comes from field.py */
+const OLO=await load('outlook');await model('outlook',55*MIN,()=>src.outlook(null,null,OLO));/* the days after the Swiss models */
+await model('far',5.5*H,async()=>{await new Promise(f=>setTimeout(f,62e3));return far({get,learn:src.LEARN,now:NOW,here:HERE})});
+for(const f of['surface','surface-at'])await rm(path.join(OUT,f+'.json'),{force:true});/* the wind map now comes from field.py */
 await rm(path.join(OUT,'app.json'),{force:true});
 /* how good the forecast is; readings that are fetched for it are kept too */
 const PULLED=new Map();
@@ -69,4 +72,4 @@ try{await mkdir(path.join(OUT,'past'),{recursive:true});let made=0;const csv={};
   await writeFile(f,JSON.stringify(o))}console.log('kept for the charts:',made)}catch(e){console.warn('charts:',why(e))}
 console.log('lake stations:',L.length,'new readings kept for learning:',n);
 /* everything for later training: all networks except MeteoSwiss, which keeps its own open archive */
-try{const rows=new Map(live.map(s=>[s.id,[s]]));for(const M of[rec,PULLED])for(const[id,R]of M)rows.set(id,(rows.get(id)||[]).concat(R));await keepAll({OUT,now:NOW,rows,info:live,snap:async()=>{const o=await load('outlook'),x=await load('extra');return o&&x&&NOW-o.at<3*H&&NOW-x.at<5*H?{outlook:o,extra:x,forecast:await load('fc')}:null}})}catch(e){console.warn('archive:',why(e))}
+try{const rows=new Map(live.map(s=>[s.id,[s]]));for(const M of[rec,PULLED])for(const[id,R]of M)rows.set(id,(rows.get(id)||[]).concat(R));await keepAll({OUT,now:NOW,rows,info:live,snap:async()=>{const o=await load('outlook'),x=await load('extra');return o&&x&&NOW-o.at<3*H&&NOW-x.at<5*H?{outlook:o,extra:x,forecast:await load('fc'),far:await load('far')}:null}})}catch(e){console.warn('archive:',why(e))}
