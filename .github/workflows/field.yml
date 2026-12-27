@@ -1,0 +1,33 @@
+name: Wind map from MeteoSwiss
+# Reads the newest run of the Swiss weather models into the branch "field", for the tab "Surface wind". Does nothing when there is no new run.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app/field.py', '.github/workflows/field.yml']
+  schedule:
+    - cron: '9,39 * * * *'
+permissions:
+  contents: write
+jobs:
+  field:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency: field
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read the model
+        id: f
+        run: |
+          mkdir ../field
+          if git fetch -q --depth 1 origin field; then git archive FETCH_HEAD | tar -x -C ../field; fi
+          python3 app/field.py ../field
+      - name: Save it in the branch "field"
+        if: steps.f.outputs.new == '1'
+        run: |
+          cd ../field
+          git init -q -b field
+          git config user.name "swiss wind"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Wind map"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" field
