@@ -1,0 +1,25 @@
+name: Best model for the days after the Swiss models
+# Compares world models with the measurements of the stations and saves the result in the branch "further"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app/further.mjs', '.github/workflows/further.yml']
+permissions:
+  contents: write
+jobs:
+  further:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency: further
+    steps:
+      - uses: actions/checkout@v7
+      - run: node app/further.mjs ../further
+      - name: Save it in the branch "further"
+        run: |
+          cd ../further
+          git init -q -b further
+          git config user.name "swiss wind"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "World models compared with the measurements"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" further
