@@ -10,7 +10,9 @@ Live wind of more than 600 stations in Switzerland, a corrected forecast for lak
 - branch `data`, folder `past`: one file per lake station with everything kept so far, for its chart (every reading for 60 days, then hourly values).
 - Strong wind means more than 14 knots (26 km/h) everywhere.
 - `app/site/factors.json`: every factor with its meaning, source and test result, and the waiting list.
-- `app/app.mjs`: loads the open forecast behind the MeteoSwiss app (CC BY, source: MeteoSwiss) and keeps the points at the lake stations (`app.json`). The folder `forecasts` in the branch `data` keeps measurement, Swiss model, MeteoSwiss app and corrected forecast side by side, for later training.
+- When the corrected forecast is shown (`verdict()` in `app/score.mjs`): at least 30 days checked, average error at least 5 % smaller and smaller in at least 95 % of 2000 random redraws, and on strong days hits minus false alarms better in at least 90 % of them. Days 1 to 2 and days 3 to 5 are judged separately, at every run.
+- branch `data`, folder `forecasts`: measurement, Swiss model and corrected forecast side by side, hour by hour.
+- branch `archive`, written by `app/archive.mjs` and `app/archive.sh`: the permanent record for training again later. Nothing in it is ever overwritten. `measurements/YYYY/`: every reading GitHub saw, of all networks except MeteoSwiss (which has its own open archive), one file per day. `forecasts/YYYY/`: one full set of forecasts per day. The files are compressed with xz. It grows by roughly 175 MB a year.
 - `.github/workflows/wind.yml`: the schedule
 - branch `data`: the saved readings. The folder `stations` keeps every reading of the places with a corrected forecast that share no past, for later training. `problems.json` says why a station is missing.
 

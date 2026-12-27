@@ -1,5 +1,5 @@
 // Collects the wind readings of all stations once and saves them as small files. GitHub runs this every few minutes.
-import {readFile,writeFile,mkdir,appendFile} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,appendFile,rm} from 'node:fs/promises';
 import path from 'node:path';
 import net from 'node:net';
 import dns from 'node:dns';
@@ -7,8 +7,8 @@ import {fileURLToPath} from 'node:url';
 import './site/sources.js';
 import {readWebcam,CAMERAS} from './webcam.mjs';
 import {score} from './score.mjs';
-import {appForecast} from './app.mjs';
 import {extra} from './extra.mjs';
+import {keepAll} from './archive.mjs';
 // GitHub's computers have no IPv6, and Node gives up on a connection after 250 ms when a site has several addresses. From America to a small Swiss server that is too short, so: IPv4 only, with the normal patience.
 dns.setDefaultResultOrder('ipv4first');net.setDefaultAutoSelectFamily(false);
 const HERE=path.dirname(fileURLToPath(import.meta.url)),OUT=path.resolve(process.argv[2]||'data'),MIN=60e3,H=3600e3,NOW=Date.now();
@@ -46,24 +46,26 @@ const OWN=Object.keys(JSON.parse(await readFile(path.join(HERE,'models.json'),'u
 if(!(XO&&XO.n===xn&&XO.v===1&&NOW-XO.at<170*MIN))try{const dayNow=new Date(NOW).toISOString().slice(0,10),upper=XO?.up!==dayNow,X=await extra({get,learn:src.LEARN,own:OWN,now:NOW,upper});let up=XO?.up;
   if(X.up||X.ground){const f=path.join(OUT,'upper',dayNow.slice(0,7)+'.jsonl');await mkdir(path.dirname(f),{recursive:true});await appendFile(f,JSON.stringify({at:NOW,up:X.up,ground:X.ground})+'\n');delete X.up;delete X.ground;up=dayNow}
   await save('extra',X);await save('extra-at',{at:NOW,n:xn,v:1,up});console.log('other weather models: loaded',upper?'(with upper air)':'')}catch(e){console.warn('other weather models:',e?.code||e?.message||e)}
-await model('outlook',55*MIN,()=>src.outlook());await model('surface',170*MIN,()=>src.surface());
-/* MeteoSwiss's own forecast for its app */
-let app=await load('app');try{app=await appForecast({points:JSON.parse(await readFile(path.join(HERE,'points.json'),'utf8')),agent:AGENT,now:NOW,old:app})}catch(e){console.warn('MeteoSwiss app forecast:',why(e))}
-/* how good the forecast is */
-try{const got=new Map();await score({extra:await load('extra'),app,note:async(f,lines)=>{const p=path.join(OUT,'forecasts',f+'.csv');await mkdir(path.dirname(p),{recursive:true});let t='';try{t=await readFile(p,'utf8')}catch{t='hour,station,measured,swiss_24h,app_24h,ours_24h,swiss_72h,app_72h,ours_72h\n'}await writeFile(p,t+lines.join(''))},here:HERE,load,save,src,now:NOW,outlook:await load('outlook'),rows:id=>{if(got.has(id))return got.get(id);const m=new Map((day[id]||[]).map(([t,avg,max])=>[t,{t,avg,max}]));for(const p of rec.get(id)||[])m.set(p.t,p);const s=st.get(id);if(s)m.set(s.t,s);const a=[...m.values()].filter(p=>p.avg!=null&&p.t>NOW-26*H).sort((x,y)=>x.t-y.t);got.set(id,a);return a},past:async(id,h=24)=>(await src.pull(id,h)).rows,back:L=>src.outlook(L,8)})}catch(e){console.warn('forecast check:',e)}
+await model('outlook',55*MIN,()=>src.outlook());const SFO=await load('surface');if(SFO&&!SFO.n)await rm(path.join(OUT,'surface-at.json'),{force:true});await model('surface',170*MIN,()=>src.surface(SFO));
+await rm(path.join(OUT,'app.json'),{force:true});
+/* how good the forecast is; readings that are fetched for it are kept too */
+const PULLED=new Map();
+try{const got=new Map();await score({extra:await load('extra'),note:async(f,lines)=>{const p=path.join(OUT,'forecasts',f+'.csv');await mkdir(path.dirname(p),{recursive:true});let t='';try{t=await readFile(p,'utf8');if(t.includes('app_24h'))t=t.split('\n').map(l=>{const x=l.split(',');return x.length>8?[0,1,2,3,5,6,8].map(i=>x[i]).join():l}).join('\n')}catch{t='hour,station,measured,swiss_24h,ours_24h,swiss_72h,ours_72h\n'}await writeFile(p,t+lines.join(''))},here:HERE,load,save,src,now:NOW,outlook:await load('outlook'),rows:id=>{if(got.has(id))return got.get(id);const m=new Map((day[id]||[]).map(([t,avg,max])=>[t,{t,avg,max}]));for(const p of rec.get(id)||[])m.set(p.t,p);const s=st.get(id);if(s)m.set(s.t,s);const a=[...m.values()].filter(p=>p.avg!=null&&p.t>NOW-26*H).sort((x,y)=>x.t-y.t);got.set(id,a);return a},past:async(id,h=24)=>{const r=(await src.pull(id,h)).rows;if(!/^meteoswiss-/.test(id))PULLED.set(id,r);return r},back:L=>src.outlook(L,8)})}catch(e){console.warn('forecast check:',e)}
 /* keeps every reading of the lake stations that share no past themselves, one file per month, for later learning */
 const GEO=JSON.parse(await readFile(path.join(HERE,'site','geo.json'),'utf8')),KX=76.2,KZ=111.2;
 const lake=s=>{const x=s.lon*KX,z=s.lat*KZ;return GEO.lk.some(([,h,i])=>{if(s.alt!=null&&Math.abs(s.alt-h)>100)return false;let near=1e9,inside=false;
   for(const r of GEO.lakes[i])for(let a=0,b=r.length-1;a<r.length;b=a++){const ax=r[b][0]*KX,az=r[b][1]*KZ,bx=r[a][0]*KX,bz=r[a][1]*KZ,dx=bx-ax,dz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1)));near=Math.min(near,Math.hypot(x-ax-t*dx,z-az-t*dz));if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)inside=!inside}
   return inside||near<=1.5})};
 await mkdir(path.join(OUT,'stations'),{recursive:true});let n=0;const files={},L=live.filter(s=>src.LEARN[s.id]?!/^meteoswiss/.test(s.id):!/^(meteoswiss|agro|oasi|zh|eawag|osm|arpa)-/.test(s.id)&&lake(s));
-for(const s of L){const t=new Date(s.t).toISOString(),f=path.join(OUT,'stations',t.slice(0,7)+'.csv');if(files[f]==null)try{files[f]=await readFile(f,'utf8')}catch{files[f]='time_utc,station,mean_kmh,gust_kmh,direction_deg\n'}
-  if(files[f].includes(`${t},${s.id},`))continue;const v=x=>x==null?'':r1(x);files[f]+=`${t},${s.id},${v(s.avg)},${v(s.max)},${v(s.dir)}\n`;n++}
+const seen={},v=x=>x==null?'':r1(x),fileOf=async t=>{const f=path.join(OUT,'stations',t.slice(0,7)+'.csv');if(files[f]==null){try{files[f]=await readFile(f,'utf8')}catch{files[f]='time_utc,station,mean_kmh,gust_kmh,direction_deg\n'}seen[f]=new Set(files[f].split('\n').map(l=>l.split(',',2).join()))}return f};
+for(const[id,R]of[...L.map(s=>[s.id,[s]]),...PULLED])for(const p of R){if(p.avg==null)continue;const t=new Date(p.t).toISOString(),f=await fileOf(t);if(seen[f].has(t+','+id))continue;seen[f].add(t+','+id);files[f]+=`${t},${id},${v(p.avg)},${v(p.max)},${v(p.dir)}\n`;n++}
 for(const f in files)await writeFile(f,files[f]);
 /* one file per station with everything kept so far, for its chart: [minutes since 1970, mean x10, gust x10, direction]. Every reading for 60 days, after that the mean and highest gust of each hour */
-try{await mkdir(path.join(OUT,'past'),{recursive:true});let made=0;const csv={};for(const s of L){const f=path.join(OUT,'past',s.id.replace(/[^\w-]/g,'')+'.json');let o=null;try{o=JSON.parse(await readFile(f,'utf8'))}catch{}
+try{await mkdir(path.join(OUT,'past'),{recursive:true});let made=0;const csv={};for(const s of[...L,...[...PULLED.keys()].filter(i=>!L.some(x=>x.id===i)).map(id=>({id}))]){const f=path.join(OUT,'past',s.id.replace(/[^\w-]/g,'')+'.json');let o=null;try{o=JSON.parse(await readFile(f,'utf8'))}catch{}
   if(!o){o={v:1,r:[],h:[]};for(const m of Object.keys(files)){csv[m]??=files[m].split('\n').slice(1).map(x=>x.split(','));for(const[t,i,a,g,d]of csv[m])if(i===s.id&&a!=='')o.r.push([Math.round(Date.parse(t)/6e4),Math.round(a*10),g===''?null:Math.round(g*10),d===''?null:+d])}}
-  const have=new Set(o.r.map(x=>x[0])),add=(rec.get(s.id)||[]).concat(s);for(const p of add){const t=Math.round(p.t/6e4);if(p.avg==null||have.has(t))continue;have.add(t);o.r.push([t,Math.round(p.avg*10),p.max==null?null:Math.round(p.max*10),p.dir==null?null:Math.round(p.dir)]);made++}
+  const have=new Set(o.r.map(x=>x[0])),add=(rec.get(s.id)||[]).concat(PULLED.get(s.id)||[],s.t?[s]:[]);for(const p of add){const t=Math.round(p.t/6e4);if(p.avg==null||have.has(t))continue;have.add(t);o.r.push([t,Math.round(p.avg*10),p.max==null?null:Math.round(p.max*10),p.dir==null?null:Math.round(p.dir)]);made++}
   o.r.sort((a,b)=>a[0]-b[0]);const lim=NOW/6e4-60*1440,old=o.r.filter(x=>x[0]<lim);if(old.length){const m=new Map();for(const x of old){const k=Math.floor(x[0]/60);(m.get(k)||m.set(k,[]).get(k)).push(x)}for(const[k,a]of m){const c=a.reduce((q,x)=>q+x[1],0)/a.length,g=a.map(x=>x[2]).filter(x=>x!=null),u=a.reduce((q,x)=>x[3]==null?q:[q[0]+Math.sin(x[3]*Math.PI/180)*x[1],q[1]+Math.cos(x[3]*Math.PI/180)*x[1]],[0,0]);o.h.push([k*60+30,Math.round(c),g.length?Math.max(...g):null,u[0]||u[1]?Math.round((Math.atan2(u[0],u[1])*180/Math.PI+360)%360):null])}o.r=o.r.filter(x=>x[0]>=lim)}
   await writeFile(f,JSON.stringify(o))}console.log('kept for the charts:',made)}catch(e){console.warn('charts:',why(e))}
 console.log('lake stations:',L.length,'new readings kept for learning:',n);
+/* everything for later training: all networks except MeteoSwiss, which keeps its own open archive */
+try{const rows=new Map(live.map(s=>[s.id,[s]]));for(const M of[rec,PULLED])for(const[id,R]of M)rows.set(id,(rows.get(id)||[]).concat(R));await keepAll({OUT,now:NOW,rows,info:live,snap:async()=>{const o=await load('outlook'),x=await load('extra');return o&&x&&NOW-o.at<3*H&&NOW-x.at<5*H?{outlook:o,extra:x,forecast:await load('fc')}:null}})}catch(e){console.warn('archive:',why(e))}

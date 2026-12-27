@@ -27,6 +27,10 @@ jobs:
       - name: Collect the readings
         if: steps.old.outputs.skip != '1'
         run: node app/collect.mjs ../data
+      # finished days go into the branch "archive" and stay there for good. If that fails, the files wait in the data branch for the next run
+      - name: Keep finished days for good
+        if: steps.old.outputs.skip != '1'
+        run: bash app/archive.sh ../data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" || echo "::warning::The archive could not be written, it is tried again in the next run"
       - name: Save them in the branch "data"
         if: steps.old.outputs.skip != '1'
         run: |
