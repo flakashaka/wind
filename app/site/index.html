@@ -672,7 +672,7 @@ function lnDays5(id,L){let c=lnC.get(id);if(c?.at!==LN.oAt){c={at:LN.oAt,h:new M
 let lnGo=false,lnMore=false;
 async function lnCalc(){if(!(LN.m&&LN.d&&LN.o))return lnDraw();if(lnGo){lnMore=true;return}lnGo=true;let t=performance.now();
   try{for(const id of[...LIDS].sort((a,b)=>(b===cur)-(a===cur))){const L=src.LEARN[id];let r=null;try{r=lnPredict(LN.m,LN.o,L,lnRows(id),Date.now())}catch(e){console.warn('forecast',id,e)}const k=r&&LN.oAt+'|'+r.t0+'|'+(r.live?1:0);if(!r)continue;const old=LN.res.get(id);
-    if(r.live||!old||old.key?.split('|')[0]!==String(LN.oAt)||r.t0-old.t0>10*MIN||old.live){if(LN.o.d)lnJoin(r,LN.d,LN.o.d,L,lnDays5(id,L));r.all??=r.h;r.key=k;LN.res.set(id,r)}
+    if(r.live||!old||old.key?.split('|')[0]!==String(LN.oAt)||r.t0-old.t0>10*MIN||old.live){if(LN.o.d)lnJoin(r,LN.d,LN.o.d,L,lnDays5(id,L));r.all??=r.h;r.key=k;LN.res.set(id,r);if(id===cur){lnOne();await new Promise(f=>setTimeout(f));t=performance.now()}}
     if(performance.now()-t>30){await new Promise(f=>setTimeout(f));t=performance.now()}}}finally{lnGo=false}
   lnDraw();if(lnMore){lnMore=false;lnCalc()}}
 const pc=p=>p==null?'–':p<.01?'<1%':p>.99?'>99%':Math.round(p*100)+'%',T20=()=>S.unit==='kmh'?'20 km/h':`20 km/h (${conv(20).toFixed(0)} ${un()})`;
