@@ -4,13 +4,16 @@ import path from 'node:path';
 const H=3600e3,AHEAD=[3,24,48,72,96],r1=v=>Math.round(v*10)/10;
 const dayNo=(()=>{const f=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich'});return T=>Date.parse(f.format(T-H/2)+'T00:00:00Z')/864e5})();
 /* one more hour in a list of days: [day, hours, sum of errors of the Swiss model, of the correction, hours over 20 km/h, both sums in those hours, highest measured, Swiss, corrected] */
-export function count(list,day,y,s,m,peak=1){let r=list.find(x=>x[0]===day);if(!r)list.push(r=[day,0,0,0,0,0,0,0,0,0]);const a=Math.abs(s-y),b=Math.abs(m-y);r[1]++;r[2]=r1(r[2]+a);r[3]=r1(r[3]+b);if(y>20){r[4]++;r[5]=r1(r[5]+a);r[6]=r1(r[6]+b)}r[7]=Math.max(r[7],r1(y));r[8]=Math.max(r[8],r1(s));r[9]=Math.max(r[9],r1(m*peak))}
+export function count(list,day,y,s,m,peak=1,ap=null,ow=null){let r=list.find(x=>x[0]===day);if(!r)list.push(r=[day,0,0,0,0,0,0,0,0,0]);const a=Math.abs(s-y),b=Math.abs(m-y);r[1]++;r[2]=r1(r[2]+a);r[3]=r1(r[3]+b);if(y>20){r[4]++;r[5]=r1(r[5]+a);r[6]=r1(r[6]+b)}r[7]=Math.max(r[7],r1(y));r[8]=Math.max(r[8],r1(s));r[9]=Math.max(r[9],r1(m*peak));
+  /* the same for hours with a forecast from the MeteoSwiss app: hours, its errors, ours without it, ours, its highest value */
+  if(ap!=null){while(r.length<15)r.push(0);r[10]++;r[11]=r1(r[11]+Math.abs(ap-y));r[12]=r1(r[12]+Math.abs((ow??m)-y));r[13]=r1(r[13]+b);r[14]=Math.max(r[14],r1(ap))}}
 /* hour by hour for a month: [hour, measured, then Swiss model and corrected for 3, 24, 48, 72 and 96 hours before] */
 const step=(a,T,y,raw)=>{a??=[0,0,0,0,T/1e3];const q=.5**(Math.max(0,T/1e3-a[4])/3600/240),h=Math.max(0,Math.min(1,(raw-10)/4));for(let i=0;i<4;i++)a[i]*=q;a[0]+=y*(1-h);a[1]+=raw*(1-h);a[2]+=y*h;a[3]+=raw*h;a[4]=Math.max(a[4],T/1e3);return a};
 const slot=b=>2+2*AHEAD.indexOf(+b);
-export async function score({here,load,save,src,rows,past,outlook,back,now}){
+export async function score({app,note,here,load,save,src,rows,past,outlook,back,now}){
   const js=f=>readFile(path.join(here,'site',f),'utf8').then(JSON.parse),core=await readFile(path.join(here,'learn.core.js'),'utf8');
-  const {lnPredict,lnDay,lnJoin}=new Function(core+';return{lnPredict,lnDay,lnJoin}')(),M=await js('learned.json'),D=await js('days.json'),ST=await js('hours.json').catch(()=>({}));
+  const {lnPredict,lnDay,lnJoin}=new Function(core+';return{lnPredict,lnDay,lnJoin}')(),M=await js('learned.json'),D=await js('days.json'),CK=(await js('check.json').catch(()=>null))?.s||{},ST=await js('hours.json').catch(()=>({}));
+  D.st=await js('station.json');if(app?.s&&now-app.run<12*H)D.app={...app,w:app.w||{}};
   let S=await load('scores'),P=await load('pending')||{};if(S?.v!==2){S={v:2,since:now,s:{},m:{},a:{}};P={}} /* version 2: new correction, so the count starts again */
   const A=S.a,own=k=>D.own.includes(k),learn=(k,T,y,raw)=>{A[k]=step(A[k],T,y,raw)};
   for(const k in D.a0)A[k]??=[...D.a0[k]];
@@ -25,13 +28,16 @@ export async function score({here,load,save,src,rows,past,outlook,back,now}){
     const need=[];for(let i=1;i<=96;i++){const T=f+i*H,d=(T-now)/H;for(const b of AHEAD)if(d<=b&&d>(b===3?.5:b-8)&&!p[T/H]?.[b])need.push([T,b])}if(!need.length)continue;
     let r=null;try{r=lnPredict(M,outlook,L,rows(id),now);if(r&&outlook.d)lnJoin(r,D,outlook.d,L,T=>lnDay(D,outlook.d,L,T,A[k]))}catch{}if(!r?.all?.length)continue;
     /* the page gives values for the hours after the newest reading; here they are moved to the full hour */
-    const at=T=>{const i=(T-r.t0)/H-1,a=r.all[Math.floor(i)],b=r.all[Math.floor(i)+1],w=i-Math.floor(i);if(i<0)return r.all[0]&&i>-1?r.all[0]:null;if(!a)return null;if(!b||w<.02)return a;return{sw:a.sw+(b.sw-a.sw)*w,ml:a.ml==null||b.ml==null?a.ml:a.ml+(b.ml-a.ml)*w,raw:a.raw==null||b.raw==null?a.raw:a.raw+(b.raw-a.raw)*w}};
-    for(const[T,b]of need){const v=at(T);if(v&&v.sw===v.sw&&v.sw!=null){(p[T/H]??={})[b]=[r1(v.sw),r1(v.ml??v.sw),...(b===24&&v.raw!=null&&!own(k)?[r1(v.raw)]:[])];made++}}}
+    const at=T=>{const i=(T-r.t0)/H-1,a=r.all[Math.floor(i)],b=r.all[Math.floor(i)+1],w=i-Math.floor(i);if(i<0)return r.all[0]&&i>-1?r.all[0]:null;if(!a)return null;if(!b||w<.02)return a;return{sw:a.sw+(b.sw-a.sw)*w,ml:a.ml==null||b.ml==null?a.ml:a.ml+(b.ml-a.ml)*w,raw:a.raw==null||b.raw==null?a.raw:a.raw+(b.raw-a.raw)*w,own:a.own==null||b.own==null?a.own:a.own+(b.own-a.own)*w}};
+    for(const[T,b]of need){const v=at(T);if(v&&v.sw===v.sw&&v.sw!=null){(p[T/H]??={})[b]=[r1(v.sw),r1(v.ml??v.sw),b===24&&v.raw!=null&&!own(k)?r1(v.raw):null,...(b>3&&(D.app?.s?.[k]?.[T/H-D.app.t0]??null)!=null?[D.app.s[k][T/H-D.app.t0],r1(v.own??v.ml)]:[])];made++}}}
   /* 2. hours that are over: compare with the measured mean of that hour */
+  const lines=[];
   for(const[id,L]of Object.entries(src.LEARN)){const k=L[3],p=P[k];if(!p)continue;const due=Object.keys(p).filter(t=>t*H<now-25*60e3);if(!due.length)continue;
     let R=rows(id);if(/^meteoswiss-/.test(id)){if(due.length<4)continue;try{R=await past(id)}catch{}}
     for(const t of due){const T=t*H,a=R.filter(x=>x.t>T-H&&x.t<=T&&x.avg!=null);if(!a.length){if(now-T>9*H){delete p[t];gone++}continue}
-      const y=a.reduce((s,x)=>s+x.avg,0)/a.length;for(const b in p[t]){const[s,m,raw]=p[t][b];count((S.s[k]??={})[b]??=[],dayNo(T),y,s,m,b>3?D.peak:1);await put(k,+t,y,b,s,m);if(raw!=null)learn(k,T,y,raw)}delete p[t];done++}}
+      const y=a.reduce((s,x)=>s+x.avg,0)/a.length;const q=p[t],l=b=>q[b]?[q[b][0],q[b][3]??'',q[b][1]].join(','):',,';if(q[24]||q[72])lines.push([t,k,r1(y),l(24),l(72)].join(',')+'\n');
+      for(const b in p[t]){const[s,m,raw,ap,ow]=p[t][b];count((S.s[k]??={})[b]??=[],dayNo(T),y,s,m,b>3?D.peak:1,ap,ow);await put(k,+t,y,b,s,m);if(raw!=null)learn(k,T,y,raw)}delete p[t];done++}}
+  if(lines.length&&note)await note(new Date(now).toISOString().slice(0,7),lines);
   /* 2b. twice a day: hours of the last week without a forecast from the day before are calculated again from the old model runs, using only what was known then */
   if(back&&now-(S.fill||0)>11*H)try{const all=Object.entries(src.LEARN).filter(([id])=>!id.startsWith('spot-')),o=await back(all.map(x=>x[1])),q=[...all];let n=0,pl=0;
     const until=k=>(ST[k]?.length?ST[k][ST[k].length-1][0]:0);if(o)await Promise.all([0,1].map(async()=>{for(let e;e=q.shift();){const[id,L]=e,k=L[3],h=await hf(k),z=until(k);let R=rows(id);if(!/^(club|cwop|priv)-/.test(id))try{const p=await past(id,168);if(p.length>R.length)R=p}catch{}
@@ -42,5 +48,12 @@ export async function score({here,load,save,src,rows,past,outlook,back,now}){
   for(const k in HF)if(HF[k].dirty)await save('hours/'+k,[...HF[k].values()].filter(x=>x[0]>now/H-745).sort((x,y)=>x[0]-y[0]));
   /* 3. days older than four months become months */
   const old=dayNo(now)-125;for(const k in S.s)for(const b in S.s[k]){const a=S.s[k][b],o=a.filter(r=>r[0]<old);if(!o.length)continue;S.s[k][b]=a.filter(r=>r[0]>=old);const m=(S.m[k]??={})[b]??=[];
-    for(const r of o){const n=+new Date(r[0]*864e5).toISOString().slice(0,7).replace('-','');let q=m.find(x=>x[0]===n);if(!q)m.push(q=[n,0,0,0,0,0,0,0,0,0,0,0]);for(let i=1;i<7;i++)q[i]=r1(q[i]+r[i]);const w=r[7]>20,s=r[8]>20,c=r[9]>20;q[7]+=w;q[8]+=w&&s;q[9]+=w&&c;q[10]+=!w&&s;q[11]+=!w&&c}}
+    for(const r of o){const n=+new Date(r[0]*864e5).toISOString().slice(0,7).replace('-','');let q=m.find(x=>x[0]===n);if(!q)m.push(q=[n,0,0,0,0,0,0,0,0,0,0,0]);for(let i=1;i<7;i++)q[i]=r1(q[i]+r[i]);const w=r[7]>20,s=r[8]>20,c=r[9]>20;q[7]+=w;q[8]+=w&&s;q[9]+=w&&c;q[10]+=!w&&s;q[11]+=!w&&c;if(r[10]){while(q.length<16)q.push(0);for(let i=0;i<4;i++)q[12+i]=r1(q[12+i]+r[10+i])}}}
+  /* 4. where has the corrected forecast earned its place? At least 7 days checked one day ahead, at least 5% closer than the Swiss model (or 15% closer in strong wind without being worse on average), days with strong wind announced about as well or better, and not worse than the MeteoSwiss app */
+  const ok=[],days={},w={};for(const[id,L]of Object.entries(src.LEARN)){const k=L[3];if(id.startsWith('spot-'))continue;const o=[0,0,0,0,0,0],a=[0,0,0,0],W={y:0,s:0,m:0,fs:0,fm:0},A1=CK[k]?.[24]||[],z=A1.length?A1[A1.length-1][0]:0,add=(r,mo)=>{for(let i=0;i<6;i++)o[i]+=r[i+1];if(mo){W.y+=r[7];W.s+=r[8];W.m+=r[9];W.fs+=r[10];W.fm+=r[11]}else if(r[1]>=18){const y=r[7]>20,s=r[8]>20,m=r[9]>20;W.y+=y;W.s+=y&&s;W.m+=y&&m;W.fs+=!y&&s;W.fm+=!y&&m}};
+    A1.forEach(r=>add(r));for(const r of S.s[k]?.[24]||[])if(r[0]>z){add(r);if(r[10])for(let i=0;i<4;i++)a[i]+=r[10+i]}for(const q of S.m[k]?.[24]||[]){if(!A1.length)add(q,1);if(q[12])for(let i=0;i<4;i++)a[i]+=q[12+i]}
+    const[n,es,em,nw,ws,wm]=o;days[k]=Math.floor(n/24);const hit=(h,f)=>h/((W.y+f)||1);if(n>=150&&(em<es*.95||em<=es&&nw>=30&&wm<ws*.85)&&(W.y<10||hit(W.m,W.fm)>=hit(W.s,W.fs)-.05)&&(a[0]<150||a[3]<=a[1]*1.03))ok.push(k);
+    /* how much the MeteoSwiss app counts: half at first, then more or less, depending on which was closer here */
+    const e0=a[2]/(a[0]||1),e1=a[1]/(a[0]||1),f=a[0]/(a[0]+240);w[k]=+Math.max(.2,Math.min(.8,.5+f*(e0+e1>0?(e0-e1)/(e0+e1):0)*2)).toFixed(2)}
+  if(app)await save('app',{...app,w,ok,days});console.log('corrected forecast shown at',ok.length,'stations; MeteoSwiss app forecast from',app?.run?new Date(app.run).toISOString():'none');
   S.at=now;await save('adapt',Object.fromEntries(Object.entries(A).map(([k,a])=>[k,a.map(r1)])));await save('pending',P);await save('scores',S);console.log('forecast check: noted',made,'compared',done,'without a measurement',gone)}

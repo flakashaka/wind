@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import './site/sources.js';
 import {readWebcam,CAMERAS} from './webcam.mjs';
 import {score} from './score.mjs';
+import {appForecast} from './app.mjs';
 // GitHub's computers have no IPv6, and Node gives up on a connection after 250 ms when a site has several addresses. From America to a small Swiss server that is too short, so: IPv4 only, with the normal patience.
 dns.setDefaultResultOrder('ipv4first');net.setDefaultAutoSelectFamily(false);
 const HERE=path.dirname(fileURLToPath(import.meta.url)),OUT=path.resolve(process.argv[2]||'data'),MIN=60e3,H=3600e3,NOW=Date.now();
@@ -40,8 +41,10 @@ for(const s of live){if(rec.has(s.id)||s.avg==null)continue;const a=day[s.id]??=
 /* Swiss model, in case a browser cannot load it itself */
 const model=async(f,every,run)=>{const o=await load(f+'-at'),n=Object.keys(src.LEARN).length;if(o&&o.n===n&&NOW-o.at<every)return;try{const v=await run();v.at=NOW;await save(f,v);await save(f+'-at',{at:NOW,n})}catch(e){console.warn('Swiss model:',f,e?.code||String(e).slice(0,120))}};
 await model('outlook',55*MIN,()=>src.outlook());await model('surface',170*MIN,()=>src.surface());
+/* MeteoSwiss's own forecast for its app */
+let app=await load('app');try{app=await appForecast({points:JSON.parse(await readFile(path.join(HERE,'points.json'),'utf8')),agent:AGENT,now:NOW,old:app})}catch(e){console.warn('MeteoSwiss app forecast:',why(e))}
 /* how good the forecast is */
-try{const got=new Map();await score({here:HERE,load,save,src,now:NOW,outlook:await load('outlook'),rows:id=>{if(got.has(id))return got.get(id);const m=new Map((day[id]||[]).map(([t,avg,max])=>[t,{t,avg,max}]));for(const p of rec.get(id)||[])m.set(p.t,p);const s=st.get(id);if(s)m.set(s.t,s);const a=[...m.values()].filter(p=>p.avg!=null&&p.t>NOW-26*H).sort((x,y)=>x.t-y.t);got.set(id,a);return a},past:async(id,h=24)=>(await src.pull(id,h)).rows,back:L=>src.outlook(L,8)})}catch(e){console.warn('forecast check:',e)}
+try{const got=new Map();await score({app,note:async(f,lines)=>{const p=path.join(OUT,'forecasts',f+'.csv');await mkdir(path.dirname(p),{recursive:true});let t='';try{t=await readFile(p,'utf8')}catch{t='hour,station,measured,swiss_24h,app_24h,ours_24h,swiss_72h,app_72h,ours_72h\n'}await writeFile(p,t+lines.join(''))},here:HERE,load,save,src,now:NOW,outlook:await load('outlook'),rows:id=>{if(got.has(id))return got.get(id);const m=new Map((day[id]||[]).map(([t,avg,max])=>[t,{t,avg,max}]));for(const p of rec.get(id)||[])m.set(p.t,p);const s=st.get(id);if(s)m.set(s.t,s);const a=[...m.values()].filter(p=>p.avg!=null&&p.t>NOW-26*H).sort((x,y)=>x.t-y.t);got.set(id,a);return a},past:async(id,h=24)=>(await src.pull(id,h)).rows,back:L=>src.outlook(L,8)})}catch(e){console.warn('forecast check:',e)}
 /* keeps every reading of the lake stations that share no past themselves, one file per month, for later learning */
 const GEO=JSON.parse(await readFile(path.join(HERE,'site','geo.json'),'utf8')),KX=76.2,KZ=111.2;
 const lake=s=>{const x=s.lon*KX,z=s.lat*KZ;return GEO.lk.some(([,h,i])=>{if(s.alt!=null&&Math.abs(s.alt-h)>100)return false;let near=1e9,inside=false;

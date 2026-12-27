@@ -44,18 +44,27 @@ function lnSigns(o,L,now,n=24){const at=(a,t)=>lnAt(o,a,t),D=o.s[L[3]],Q=o.q,out
 function lnNet(N,x){const n=N.mu.length,z=Float64Array.from(x,(v,i)=>i<n?(v===v?Math.max(-5,Math.min(5,(v-N.mu[i])/N.sd[i])):0):v*2);let s=0;for(const net of N.l){let a=z;for(let j=0;j<net.length;j++){const l=net[j],W=l.f??=Float64Array.from(l.w.flat()),m=a.length,c=l.b.length,o=new Float64Array(c),last=j===net.length-1;for(let i=0;i<m;i++){const v=a[i];if(v)for(let k=0,q=i;k<c;k++,q+=m)o[k]+=W[q]*v}for(let k=0;k<c;k++){o[k]+=l.b[k];if(!last&&o[k]<0)o[k]=0}a=o}s+=Math.max(0,a[0])}return s/N.l.length}
 /* what a station without its own record taught in the last days: factors for light and for stronger wind, from sums of measured and forecast wind [y light, f light, y strong, f strong] */
 const lnRatio=(a,m,K=48)=>{if(!a)return 1;const h=Math.max(0,Math.min(1,(m-10)/4));return(a[0]+K*5)/(a[1]+K*5)*(1-h)+(a[2]+K*16)/(a[3]+K*16)*h};
+/* the wind pattern of the whole country at one time, as 12 numbers (main components of the forecast at 27 places) */
+const lnPcs=new WeakMap();
+function lnPc(o,T,P){let c=lnPcs.get(o);if(!c)lnPcs.set(o,c=new Map());if(c.has(T))return c.get(T);const at=(a,t)=>lnAt(o,a,t),X={w:'ws',u:'u',v:'v',g:'gu'},z=P.c.map((n,i)=>{const[k,f]=n.split('.'),a=o.s[k]?o.s[k][X[f]]:f==='g'?o.q[k]?.g:o.k[k]?.[f],v=a?at(a,T):NaN;return(v===v?(v-P.mu[i])/P.sd[i]:0)-P.m[i]}),r=P.w.map(w=>{let s=0;for(let i=0;i<z.length;i++)s+=w[i]*z[i];return s});c.set(T,r);return r}
+/* MeteoSwiss's own forecast for its app, mixed in. In strong wind it counts less, because it is made to be right on average and seldom says strong wind */
+const lnApp=(A,key,T)=>{const a=A?.s?.[key],i=Math.round(T/HR)-(A?.t0??0),v=a?.[i];return i>=0&&v!=null?v:null},
+  lnMix=(A,key,T,y)=>{const v=lnApp(A,key,T);if(v==null)return y;let w=A.w?.[key]??.5;if(y>v)w*=1-.5*Math.max(0,Math.min(1,(y-12)/8));return y*(1-w)+v*w};
 /* the coming five days, from the Swiss 2 km model. M: trees and nets; a: what was learned in the last days; returns the corrected value for one time */
 function lnDay(M,o,L,T,a,ahead){const D=o?.s[L[3]];if(!D)return null;const at=(a,t)=>lnAt(o,a,t);let e=D.ws.length-1;while(e>=0&&D.ws[e]==null)e--;if(e<0)return null;
   const w=at(D.ws,T);if(w!==w)return null;const F=lnFeats(o,L,T),lead=(T-(o.t[e]-120*HR))/HR,d=new Date(T),doy=Math.floor((T-Date.UTC(d.getUTCFullYear(),0,1))/864e5)+1,near=(a,f)=>{const v=[-2,-1,0,1,2].map(i=>at(a,T+i*HR)).filter(v=>v===v);return v.length>=3?f(v):NaN};
   Object.assign(F,{D:ahead||Math.min(4,Math.max(1,(lead-2.5)/24)),ws5:near(D.ws,v=>v.reduce((a,b)=>a+b,0)/v.length),wx5:near(D.ws,v=>Math.max(...v)),gx5:near(D.gu,v=>Math.max(...v)),ds:Math.sin(doy/365*2*Math.PI),dc:Math.cos(doy/365*2*Math.PI),pd1:at(D.p,T)-at(D.p,T-24*HR)});
   const own=M.own.includes(L[3]),x=M.f.map(f=>F[f]);if(own)for(const q of M.own)x.push(q===L[3]?1:0);const g=own?'own':'new',run=n=>Math.max(0,lnRun(M,g+n,x)),net=n=>lnNet(M.n[g+n],x);
-  let p=1/(1+Math.exp(-lnRun(M,g+'p',x)));const k=Math.min(1,p/M.cut),raw=((run(0)+net(0))*(1-k)+(run(3)+net(3))*k)/2,f=own?1:lnRatio(a,raw,M.K),y=raw*f;if(f!==1){p=Math.max(1e-4,Math.min(1-1e-4,p));p=1/(1+Math.exp(-Math.log(p/(1-p))-3*(f-1)))}
-  const r={T,sw:w,ml:y,raw,p,lead,F};if(own){r.lo=Math.min(y,Math.max(0,lnRun(M,'owngq10',x)));r.hi=Math.max(y,lnRun(M,'owngq90',x))}return r}
+  let p=1/(1+Math.exp(-lnRun(M,g+'p',x)));const k=Math.min(1,p/M.cut),sh=((run(0)+net(0))*(1-k)+(run(3)+net(3))*k)/2;let raw=sh;
+  /* half of it comes from the station's own model, which only uses the factors that matter there */
+  const N=own&&M.st?.m[L[3]];if(N){lnPc(o,T,M.st.pc).forEach((v,i)=>F['pc'+i]=v);const z=M.st.f.map(f=>F[f]),R={m:N},v=n=>lnRun(R,n,z),q=1/(1+Math.exp(-v('p'))),j=Math.min(1,q/M.cut);raw=(sh+Math.max(0,v('0'))*(1-j)+Math.max(0,v('3'))*j)/2;p=(p+q)/2}
+  const f=own?1:lnRatio(a,raw,M.K),y0=raw*f,y=ahead?y0:lnMix(M.app,L[3],T,y0);if(f!==1){p=Math.max(1e-4,Math.min(1-1e-4,p));p=1/(1+Math.exp(-Math.log(p/(1-p))-3*(f-1)))}
+  const r={T,sw:w,ml:y,own:y0,raw,p,lead,F};if(!ahead){const v=lnApp(M.app,L[3],T);if(v!=null)r.ap=v};if(own){r.lo=Math.min(y,Math.max(0,lnRun(M,'owngq10',x)));r.hi=Math.max(y,lnRun(M,'owngq90',x))}return r}
 /* chance that a day has an hour over 20 km/h, and its strongest hour: the highest value of a forecast is always a little lower than the real peak */
 const lnDayP=(M,ps,mx)=>1/(1+Math.exp(-(M.day[0]*Math.log(ps+.02)+M.day[1]*mx+M.day[2])));
 /* joins the next hours (1 km model and live readings) with the five days: a slow change between hour 10 and hour 24 */
 function lnJoin(r,M,o,L,day=T=>lnDay(M,o,L,T)){if(!r||!o)return r;const own=M.own.includes(L[3]);r.all=[];
   for(let i=1;i<=125;i++){const n=r.h[i-1],T=r.t0+i*HR,d=day(T);if(!n&&!d)break;if(!d){r.all.push(n);continue}
-    const w=r.own?Math.min(1,Math.max(0,(i-3)/6)):i<2?0:.5,k=!n||n.ml==null?1:w,z={T,sw:n?n.sw:d.sw,ml:k*d.ml+(1-k)*(n?.ml??0),raw:d.raw,p:k*d.p+(1-k)*(n?.p??0),lead:d.lead};
+    const w=r.own?Math.min(1,Math.max(0,(i-3)/6)):i<2?0:.5,k=!n||n.ml==null?1:w,z={T,sw:n?n.sw:d.sw,ml:k*d.ml+(1-k)*(n?.ml??0),raw:d.raw,ap:d.ap,own:k*d.own+(1-k)*(n?.ml??0),p:k*d.p+(1-k)*(n?.p??0),lead:d.lead};
     if(own&&i>=9){z.lo=Math.min(z.ml,d.lo);z.hi=Math.max(z.ml,d.hi)}r.all.push(z)}
   return r}
