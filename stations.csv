@@ -4,8 +4,20 @@ agro-176,"Seengen, Lake Hallwil",agro,47.3155,8.2137,455,2026-12-27,2026-12-27
 agro-20,"Saxon",agro,46.1488,7.152,465,2026-12-27,2026-12-27
 agro-207,"Obfelden",agro,47.2687,8.4139,418,2026-12-27,2026-12-27
 agro-209,"Therwil",agro,47.5026,7.5393,307,2026-12-27,2026-12-27
+agro-216,"Ins",agro,46.9982,7.1212,450,2026-12-27,2026-12-27
 agro-220,"Wädenswil Sandhof",agro,47.2204,8.6672,490,2026-12-27,2026-12-27
 agro-23,"Leytron",agro,46.1855,7.2211,505,2026-12-27,2026-12-27
+agro-342,"Martigny Maître Ambroise",agro,46.1461,7.0357,,2026-12-27,2026-12-27
+agro-343,"Saxon Les Charbonnets",agro,46.1485,7.2023,695,2026-12-27,2026-12-27
+agro-344,"Fully Lettaz",agro,46.1275,7.112,459,2026-12-27,2026-12-27
+agro-345,"Saxon Marais neuf",agro,46.1457,7.1571,468,2026-12-27,2026-12-27
+agro-347,"Ardon Grande Brêche",agro,46.1933,7.2585,475,2026-12-27,2026-12-27
+agro-350,"Constantine, Lake Murten",agro,46.9176,7.0145,,2026-12-27,2026-12-27
+agro-351,"Vully Fichillien",agro,46.9455,7.0729,,2026-12-27,2026-12-27
+agro-352,"Praz, Lake Murten",agro,46.9533,7.0933,,2026-12-27,2026-12-27
+agro-353,"Vallamand, Lake Murten",agro,46.9296,7.0361,,2026-12-27,2026-12-27
+agro-354,"Vully Vau de Nant",agro,46.9611,7.1041,,2026-12-27,2026-12-27
+agro-361,"Cavigliano",agro,46.1815,8.7247,244,2026-12-27,2026-12-27
 agro-40,"Delley, Lake Neuchâtel",agro,46.9168,6.9677,500,2026-12-27,2026-12-27
 agro-56,"Fougères, Conthey",agro,46.2104,7.3046,480,2026-12-27,2026-12-27
 agro-78,"Amburnex, Vaud Jura",agro,46.5369,6.2158,1321,2026-12-27,2026-12-27
@@ -170,7 +182,7 @@ holfuy-1325,"Tête de Roselette",holfuy.com,45.77782,6.68264,2115,2026-12-27,202
 holfuy-1335,"Alpe Giumello",holfuy.com,46.04896,9.36183,1688,2026-12-27,2026-12-27
 holfuy-1340,"Tschenten",holfuy.com,46.49783,7.54069,2031,2026-12-27,2026-12-27
 holfuy-1372,"PREO",holfuy.com,46.2502,8.9829,1510,2026-12-27,2026-12-27
-holfuy-1388,"Wispile",holfuy.com,46.43714,7.29305,1939,2026-12-27,2026-12-27
+holfuy-1388,"Wispile",holfuy.com,46.4371,7.2931,1939,2026-12-27,2026-12-27
 holfuy-1389,"Schnifis Ried",holfuy.com,47.209713,9.725665,600,2026-12-27,2026-12-27
 holfuy-1399,"Isleten Bachdelta",holfuy.com,46.9187,8.5961,436,2026-12-27,2026-12-27
 holfuy-1402,"Vieux Chateau",holfuy.com,46.4427,6.15906,1130,2026-12-27,2026-12-27
@@ -199,7 +211,7 @@ holfuy-1681,"Brunni",holfuy.com,46.84248,8.41005,1863,2026-12-27,2026-12-27
 holfuy-1690,"Pfunds Startpl Kobl",holfuy.com,46.97166,10.49355,2100,2026-12-27,2026-12-27
 holfuy-1698,"Grabs Landeplatz",holfuy.com,47.17655,9.45543,446,2026-12-27,2026-12-27
 holfuy-1700,"Bargella",holfuy.com,47.141226,9.549284,1680,2026-12-27,2026-12-27
-holfuy-1707,"Falkenflue",holfuy.com,46.8241,7.6367,1000,2026-12-27,2026-12-27
+holfuy-1707,"Falkenflue",holfuy.com,46.82407,7.6367,1000,2026-12-27,2026-12-27
 holfuy-172,"Hohwacht",holfuy.com,47.375987,7.673607,1060,2026-12-27,2026-12-27
 holfuy-1769,"Lommiswil",holfuy.com,47.22327,7.46697,582,2026-12-27,2026-12-27
 holfuy-1771,"Stierenberg DC-Falk",holfuy.com,47.33171,7.64538,1038,2026-12-27,2026-12-27
@@ -244,7 +256,7 @@ holfuy-2027,"Bazora",holfuy.com,47.18885,9.6246,1390,2026-12-27,2026-12-27
 holfuy-2045,"Fronalpstock, SZ",holfuy.com,46.96952,8.63721,1920,2026-12-27,2026-12-27
 holfuy-2090,"Pléiades1 Restaurant",holfuy.com,46.48241,6.90849,1362,2026-12-27,2026-12-27
 holfuy-2123,"Graitery",holfuy.com,47.25613,7.37443,1200,2026-12-27,2026-12-27
-holfuy-235,"Laubberg",holfuy.com,47.5429,8.1492,640,2026-12-27,2026-12-27
+holfuy-235,"Laubberg",holfuy.com,47.54285,8.149191,640,2026-12-27,2026-12-27
 holfuy-244,"Gschwänd / Galgenen",holfuy.com,47.156081,8.871947,1080,2026-12-27,2026-12-27
 holfuy-281,"Flugschule Jura Thal",holfuy.com,47.298456,7.568319,1030,2026-12-27,2026-12-27
 holfuy-324,"Ob Lucken",holfuy.com,47.76292,8.5559,890,2026-12-27,2026-12-27
@@ -563,6 +575,7 @@ priv-sempach,"Sempach, Lake Sempach",priv,47.1348,8.1916,512,2026-12-27,2026-12-
 slf-ADE2,"Engstligenalp",slf.ch,46.434365,7.582633,2304,2026-12-27,2026-12-27
 slf-ADE3,"Lavey-Sattligrat",slf.ch,46.475527,7.490138,2355,2026-12-27,2026-12-27
 slf-ALB2,"Teststation Albula",slf.ch,46.580945,9.836224,2322,2026-12-27,2026-12-27
+slf-ALI1,"Vanil des Artses",slf.ch,46.482248,6.987282,1989,2026-12-27,2026-12-27
 slf-ALI2,"Chenau",slf.ch,46.488632,6.993298,1708,2026-12-27,2026-12-27
 slf-AMD1,"Mattstock",slf.ch,47.169691,9.135592,1932,2026-12-27,2026-12-27
 slf-AMD2,"Bärenfall",slf.ch,47.170837,9.146883,1610,2026-12-27,2026-12-27
