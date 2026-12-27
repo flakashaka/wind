@@ -1,0 +1,12 @@
+name: Outside clock
+# Has no timer of its own. A clock outside GitHub starts it, for example every 10 minutes:
+# POST https://api.github.com/repos/flakashaka/wind/actions/workflows/clock.yml/dispatches with the body {"ref":"main"}
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  readings:
+    uses: ./.github/workflows/readings.yml
+  field:
+    uses: ./.github/workflows/map.yml

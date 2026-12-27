@@ -1,0 +1,32 @@
+name: Read the wind map
+on:
+  workflow_call:
+permissions:
+  contents: write
+jobs:
+  field:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency: field
+    steps:
+      - uses: actions/checkout@v7
+      # the outside clock starts this often; twice an hour is enough to look for a new run
+      - name: Is it time to look?
+        id: due
+        run: if [ "${{ github.event_name }}" != workflow_dispatch ] || [ $(( 10#$(date +%M) % 30 )) -lt 10 ]; then echo "yes=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Read the model
+        id: f
+        if: steps.due.outputs.yes == '1'
+        run: |
+          mkdir ../field
+          if git fetch -q --depth 1 origin field; then git archive FETCH_HEAD | tar -x -C ../field; fi
+          python3 app/field.py ../field
+      - name: Save it in the branch "field"
+        if: steps.f.outputs.new == '1'
+        run: |
+          cd ../field
+          git init -q -b field
+          git config user.name "swiss wind"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Wind map"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" field
