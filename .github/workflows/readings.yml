@@ -6,7 +6,7 @@ permissions:
 jobs:
   readings:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     concurrency: readings
     steps:
       - uses: actions/checkout@v7

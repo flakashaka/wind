@@ -16,4 +16,6 @@ Live wind of more than 600 stations in Switzerland, a corrected forecast for lak
 - `.github/workflows/wind.yml`: the schedule
 - branch `data`: the saved readings. The folder `stations` keeps every reading of the places with a corrected forecast that share no past, for later training. `problems.json` says why a station is missing.
 
+All loads from Open-Meteo.com together stay below its free limit of 10,000 places a day and 600 a minute.
+
 Readings are unchecked raw data: do not rely on them alone for flying or going out on the water. The credits of all sources are at the bottom of the page.
