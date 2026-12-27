@@ -1,0 +1,38 @@
+name: Collect readings
+on:
+  workflow_call:
+permissions:
+  contents: write
+jobs:
+  readings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency: readings
+    steps:
+      - uses: actions/checkout@v7
+      # The branch "data" holds the saved measurements. If it exists but cannot be loaded, the run stops here, so that nothing is overwritten.
+      - name: Load what is already saved
+        id: old
+        run: |
+          mkdir ../data
+          code=0; git ls-remote --exit-code origin refs/heads/data || code=$?
+          if [ "$code" = 0 ]; then
+            git fetch -q --depth 1 origin data
+            git archive FETCH_HEAD > ../data.tar && tar -xf ../data.tar -C ../data
+            test -s ../data/live.json
+            # several schedules start this job; if the last collection is less than 5 minutes old, this one has nothing to do
+            age=$(node -p "Math.round((Date.now()-JSON.parse(fs.readFileSync('../data/live.json')).at)/1000)")
+            if [ "${{ github.event_name }}" = schedule ] && [ "$age" -lt 300 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          elif [ "$code" != 2 ]; then exit 1; fi
+      - name: Collect the readings
+        if: steps.old.outputs.skip != '1'
+        run: node app/collect.mjs ../data
+      - name: Save them in the branch "data"
+        if: steps.old.outputs.skip != '1'
+        run: |
+          cd ../data
+          git init -q -b data
+          git config user.name "swiss wind"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Readings"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data

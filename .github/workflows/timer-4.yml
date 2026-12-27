@@ -1,0 +1,10 @@
+# GitHub starts scheduled jobs late or leaves some out. A few timers side by side make the gaps shorter.
+name: Timer 4
+on:
+  schedule:
+    - cron: '9,19,29,39,49,59 * * * *'
+permissions:
+  contents: write
+jobs:
+  readings:
+    uses: ./.github/workflows/readings.yml
