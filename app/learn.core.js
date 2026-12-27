@@ -9,6 +9,8 @@ function lnFeats(o,L,T,live){const D=o.s[L[3]],el=L[4],Q=o.q,at=(a,t)=>lnAt(o,a,
       p_we:dp('ge','rh',T),p_sn:dp('lu','zh',T),p_nw:dp('ba','zh',T),d3p_we:dp('ge','rh',T)-dp('ge','rh',T-3*HR),d3p_sn:dp('lu','zh',T)-dp('lu','zh',T-3*HR),
       t,rh:at(D.rh,T),cc:at(D.cc,T),pre:at(D.pr,T),pre3:nr?r3:NaN,d3t:b3(D.t),warm:nt>=12?t-lo:NaN,sw6:ns>=3?s6:NaN,t_pl:t-at(Q.zh.t,T),t_sn:at(Q.lu.t,T)-at(Q.zh.t,T),d3ct:b3(o.k.cha.t),d3st:b3(o.k.sae.t),d3nw:b3(Q.ba.p),g_nw:at(Q.ba.g,T),g_w:at(Q.ge.g,T),g_nw3:b3(Q.ba.g),...(live||{})};
     for(const[n,k,h]of PK){const q=o.k[k];F[n+'_w']=at(q.w,T);F[n+'_u']=at(q.u,T);F[n+'_v']=at(q.v,T);F['th_'+n]=at(q.t,T)+.0098*h-t-.0098*el}return F;}
+/* chance of more than 14 knots in the next hours, from the corrected value and its usual error */
+const lnNear=v=>v==null?0:1/(1+Math.exp((25.93-v)/2.5));
 function lnPredict(M,o,L,rows,now){
   const key=L[3],D=o.s[key],own=M.own.includes(key),el=L[4];if(!D)return null;
   const at=(a,t)=>lnAt(o,a,t),n0=v=>v==null?NaN:v;
@@ -28,7 +30,7 @@ function lnPredict(M,o,L,rows,now){
   const h=[];for(let i=1;i<=24;i++){const T=t0+i*HR,F=feats(T),w=F.ws;if(w!==w)break;
     const k=live&&live.oe===live.oe?(own?(i<=3?i:i<=6?5:0):i<=2?i:null):own?0:null,r={T,sw:w,ml:null,p:null};
     if(k!=null){const n=(own?'own':'new')+k,d=own?M.own.map(q=>q===key?1:0):[];let y=0,p=0;M.w.forEach((g,j)=>{const x=M.s[n+j].map(f=>F[M.f[f]]).concat(d);y+=g*run(n+j+'r',x);p+=g/(1+Math.exp(-run(n+j+'p',x)))});
-      y=Math.max(0,y);if(!own&&k>1)y=(y+Math.max(0,w+M.a[k]*live.oe))/2;r.ml=y;r.p=p}
+      y=Math.max(0,y);if(!own&&k>1)y=(y+Math.max(0,w+M.a[k]*live.oe))/2;r.ml=y;r.p=lnNear(y)}
     h.push(r)}
   const past=[];for(let i=5;i>=0;i--){const T=t0-i*HR,m=mean(T-HR,T);past.push({T,sw:at(D.ws,T),y:m?m.v:null})}
   return{t0,live,own,h,feats,past:past.map(p=>({...p,sw:p.sw===p.sw?p.sw:null}))}}
@@ -65,6 +67,6 @@ const lnDayP=(M,ps,mx)=>1/(1+Math.exp(-(M.day[0]*Math.log(ps+.02)+M.day[1]*mx+M.
 /* joins the next hours (1 km model and live readings) with the five days: a slow change between hour 10 and hour 24 */
 function lnJoin(r,M,o,L,day=T=>lnDay(M,o,L,T)){if(!r||!o)return r;const own=M.own.includes(L[3]);r.all=[];
   for(let i=1;i<=125;i++){const n=r.h[i-1],T=r.t0+i*HR,d=day(T);if(!n&&!d)break;if(!d){r.all.push(n);continue}
-    const w=r.own?Math.min(1,Math.max(0,(i-3)/6)):i<2?0:.5,k=!n||n.ml==null?1:w,z={T,sw:n?n.sw:d.sw,ml:k*d.ml+(1-k)*(n?.ml??0),raw:d.raw,ap:d.ap,own:k*d.own+(1-k)*(n?.ml??0),p:k*d.p+(1-k)*(n?.p??0),lead:d.lead};
+    const w=r.own?Math.min(1,Math.max(0,(i-3)/6)):i<2?0:.5,k=!n||n.ml==null?1:w,z={T,sw:n?n.sw:d.sw,ml:k*d.ml+(1-k)*(n?.ml??0),raw:d.raw,ap:d.ap,g:d.g,own:k*d.own+(1-k)*(n?.ml??0),p:d.p==null&&k===1?null:k*(d.p??0)+(1-k)*lnNear(n?.ml),lead:d.lead};
     if(own&&i>=9){z.lo=Math.min(z.ml,d.lo);z.hi=Math.max(z.ml,d.hi)}r.all.push(z)}
   return r}
