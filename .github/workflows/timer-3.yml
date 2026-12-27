@@ -1,8 +1,8 @@
-# GitHub starts scheduled jobs late or leaves some out. A few timers side by side make the gaps shorter.
+# GitHub starts scheduled jobs late or leaves some out. Six timers, each with its own ten minutes of the hour, keep the gaps short.
 name: Timer 3
 on:
   schedule:
-    - cron: '7,17,27,37,47,57 * * * *'
+    - cron: '23,28 * * * *'
 permissions:
   contents: write
 jobs:

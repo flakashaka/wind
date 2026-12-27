@@ -1,10 +1,10 @@
-# GitHub starts scheduled jobs late or leaves some out. A few timers side by side make the gaps shorter.
+# GitHub starts scheduled jobs late or leaves some out. Six timers, each with its own ten minutes of the hour, keep the gaps short.
 name: Collect now
 on:
   # can also be started from outside, for example by a clock every 5 or 10 minutes
   workflow_dispatch:
   schedule:
-    - cron: '1,11,21,31,41,51 * * * *'
+    - cron: '13,18 * * * *'
 permissions:
   contents: write
 jobs:

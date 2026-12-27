@@ -1,0 +1,10 @@
+# GitHub starts scheduled jobs late or leaves some out. Six timers, each with its own ten minutes of the hour, keep the gaps short.
+name: Timer 5
+on:
+  schedule:
+    - cron: '43,48 * * * *'
+permissions:
+  contents: write
+jobs:
+  readings:
+    uses: ./.github/workflows/readings.yml
