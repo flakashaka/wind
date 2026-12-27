@@ -47,7 +47,7 @@ if(!(XO&&XO.n===xn&&XO.v===1&&NOW-XO.at<170*MIN))try{const dayNow=new Date(NOW).
   if(X.up||X.ground){const f=path.join(OUT,'upper',dayNow.slice(0,7)+'.jsonl');await mkdir(path.dirname(f),{recursive:true});await appendFile(f,JSON.stringify({at:NOW,up:X.up,ground:X.ground})+'\n');delete X.up;delete X.ground;up=dayNow}
   await save('extra',X);await save('extra-at',{at:NOW,n:xn,v:1,up});console.log('other weather models: loaded',upper?'(with upper air)':'')}catch(e){console.warn('other weather models:',e?.code||e?.message||e)}
 /* all loads together stay below the free limit of Open-Meteo, 10,000 places a day */
-const OLO=await load('outlook');await model('outlook',85*MIN,()=>src.outlook(null,null,OLO));const SFO=await load('surface');if(SFO&&(!SFO.n||SFO.p.length<590&&NOW-SFO.at>20*MIN))await rm(path.join(OUT,'surface-at.json'),{force:true});await model('surface',230*MIN,()=>src.surface(SFO,true));
+const OLO=await load('outlook');await model('outlook',55*MIN,()=>src.outlook(null,null,OLO));for(const f of['surface','surface-at'])await rm(path.join(OUT,f+'.json'),{force:true});/* the wind map now comes from field.py */
 await rm(path.join(OUT,'app.json'),{force:true});
 /* how good the forecast is; readings that are fetched for it are kept too */
 const PULLED=new Map();

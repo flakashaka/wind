@@ -30,7 +30,7 @@ W, S, E, N = 4.9, 45.2, 11.5, 48.3
 OUT = sys.argv[1]
 API = "https://data.geo.admin.ch/api/stac/v1/"
 CID = "ch.meteoschweiz.ogd-forecasting-icon-ch%d"
-FINE, FAR, ALL, TILE, KX = 400, 200, 100, 20, 111.2 * math.cos(math.radians(46.8))
+FINE, FAR, ALL, TILE, KX = 400, 200, 88, 20, 111.2 * math.cos(math.radians(46.8))
 UTC = dt.timezone.utc
 
 
