@@ -1,0 +1,5 @@
+// Reads candidate pages once, to see whether a station really shows a current wind value. Usage: look.mjs <folder>
+import {readFile,writeFile,mkdir} from 'node:fs/promises';import path from 'node:path';
+const OUT=process.argv[2],L=JSON.parse(await readFile(new URL('./list.json',import.meta.url),'utf8'));await mkdir(OUT,{recursive:true});const log=[];
+const one=async(u,i)=>{const f=String(i).padStart(3,'0');try{const r=await fetch(u,{headers:{'user-agent':'Mozilla/5.0 (compatible; swiss-wind-live; hobby wind map)'},signal:AbortSignal.timeout(25e3),redirect:'follow'}),b=Buffer.from(await r.arrayBuffer());await writeFile(path.join(OUT,f),b.subarray(0,3e6));log[i]=[f,u,r.status,r.headers.get('content-type'),b.length,r.headers.get('last-modified'),r.url!==u?r.url:'']}catch(e){log[i]=[f,u,'failed',String(e.cause?.code||e.message)]}};
+const q=L.map((u,i)=>[u,i]);await Promise.all(Array.from({length:12},async()=>{for(let x;x=q.shift();)await one(...x)}));await writeFile(path.join(OUT,'log.json'),JSON.stringify(log,null,0).replaceAll('],[','],\n['));console.log(log.map(l=>l.join(' ')).join('\n'));process.exit(0)
