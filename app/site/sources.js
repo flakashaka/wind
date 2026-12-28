@@ -22,6 +22,9 @@ const CLUB={zug:['Yacht Club Zug',417,47.1723,8.5049,'https://www.yczug.ch/ycz_s
   lugano:['Lugano sailing club',272,46.0028,8.9621,'https://cvll.ch/','https://www.weatherlink.com/embeddablePage/summaryData/c4b0d9118a044dfda0019ca43d3ae7dd'],
   sisikon:['Sisikon harbour',436,46.9521,8.6206,'https://www.segelschule-schweiz.ch/wetter/','https://www.weatherlink.com/embeddablePage/summaryData/fbe3c37e513c4d309ca1d8a056d44608'],
   horgen:['Horgen lake rescue, Lake Zurich',415,47.2677,8.5903,'https://srdhorgen.ch/informationen/wetter/','https://www.weatherlink.com/embeddablePage/summaryData/5f4b5ba5c5ca489cb37dfbd0f1d56ecd'],
+  radolfzell:['Yacht club Radolfzell, harbour entrance, Untersee (DE)',396,47.7363,8.9628,'https://www.ycra.de/aktuelles/wetterstation/','https://www.weatherlink.com/embeddablePage/summaryData/4ade0c2e13384c5b9c676a2657cf3108'],
+  frutt:['Melchsee-Frutt, Melchsee',1920,46.7741,8.2695,'https://www.melchsee-frutt.com/webcam','https://www.weatherlink.com/embeddablePage/summaryData/5e79df4ce1ed44bf99a3f386906fb26e'],
+  bonistock:['Bonistock above Melchsee',2160,46.7779,8.2904,'https://www.melchsee-frutt.com/webcam','https://www.weatherlink.com/embeddablePage/summaryData/246b6e84853943fd81717c48aa40d71c'],
   sscl:['Tiefenwinkel, surf club Liechtenstein, Walensee',420,47.1157,9.1867,'https://sscl.li/wetter-webcam/','https://sscl.li/wetter-webcam/'],
   moerigen:['Mörigen harbour',435,47.0875,7.205,'https://moerigen-hafen.meteobase.ch/','https://moerigen-hafen.meteobase.ch/'],
   twann:['Twann',433,47.0935,7.1565,'https://twann.meteobase.ch/','https://twann.meteobase.ch/'],
@@ -63,7 +66,15 @@ const PRIV={sempach:['Sempach, Lake Sempach',512,47.1348,8.1916,'https://www.mar
   bregenz:['Bregenz sports harbour (AT)',396,47.5064,9.726,'https://www.bregenz.gv.at/segelwetter','','bregenz'],
   domaso:['Domaso marina, Lake Como (IT)',202,46.1548,9.3383,'https://www.nauticadomaso.it/it/Meteo-Webcam','','domaso'],
   colico:['Colico harbour, Lake Como (IT)',196,46.138,9.371,'https://nesw.it/stazione-meteo-nesw-di-colico/','https://stazioni.meteoproject.it/dati/colico/index-vuoto.php','colico'],
+  aegeri:['Unterägeri, Lake Ägeri',736,47.1314,8.5842,'https://www.aegeriwetter.ch/','https://www.aegeriwetter.ch/wswin/html/current.html','wswin'],
+  staad:['Sailing club Staad, Lake Constance (DE)',397,47.6814,9.2131,'https://segler-verein-staad.de/wetterstation/','https://segler-verein-staad.de/wetter/clientraw.txt','clientraw'],
+  silvaplana:['Kitesailing, Lake Silvaplana',1791,46.4566,9.7953,'https://kitesailing.ch/en/spot/weather-watersports','','kitesailing'],
+  livigno:['Livigno biathlon stadium (IT)',1900,46.487,10.111,'https://stazioni.meteoproject.it/dati/livigno-biathlon/','','colico'],
+  meteolecco:['Lecco centre, Lake Como (IT)',238,45.8525,9.3922,'http://www.meteolecco.it/attuale.php','','meteolecco'],
+  abbadia:['Abbadia Lariana above the lake (IT)',340,45.911,9.3349,'https://meteopassione.com/stazione/abbadia-lariana','https://meteopassione.com/stazioni/abbadia-lariana','meteopassione'],
   /* from here on only readable in a browser; the server does that */
+  valmadrera:['Valmadrera near Lecco (IT)',null,45.8456,9.3517,'https://www.meteovalmadrera.it/','','','valmadrera','https://www.meteovalmadrera.it/wind_c_block.php?lang=it-it&units=metric'],
+  pfaeffikersee:['Lake rescue Pfäffikersee',538,47.364,8.7785,'https://www.retti.ch/weather','','','retti','https://www.retti.ch/weather','frame'],
   sihlsee:['Sailing club Sihlsee',889,47.1428,8.7608,'https://wetter.segelclub-sihlsee.ch/scsws/wetter/wetter.html','','','sihlsee','https://wetter.segelclub-sihlsee.ch/scsws/wetter/wetter.html'],
   kreuzlingen:['Kreuzlingen harbour, Lake Constance',396,47.648,9.194,'https://weatherdata.ch/kreuzlingen/anzeige-neu.html','','','meteoplug',PLUG+'838582818b889cd5d9dad0d6acbbb7a6b6ae99a3ba61a7a5a3b3adaf9da0a199d0d8dbd5d3d5c2c2d3c7df'],
   hoernlibuck:['Hörnlibuck harbour, Lake Constance',396,47.4802,9.5263,'https://www.hoernlibuck.ch/wetter','','','meteoplug',PLUG+'18161f08061440405b535a4d4b4e485269635e4c5054685754125b51505443414a'],
@@ -92,9 +103,9 @@ const PIOU={2172:['Schiberenegg, Lake Lucerne',453,46.9593,8.6147],2213:['Lunger
 const piouUrl=k=>'https://api.pioupiou.fr/v1/live/'+k;
 function readPiou(k,t){const d=parse(t)?.data,m=d?.measurements,T=Date.parse(m?.date),c=PIOU[k]||(l=>l&&[l[0],l[4],l[1],l[2]])(LEARN['pioupiou-'+k]);if(!c||!T||m.wind_speed_avg==null||d.status?.state!=='on')return 0;put('pioupiou-'+k,{name:c[0],net:'openwindmap.org',alt:c[1],lat:c[2],lon:c[3],...(/\(DE\)/.test(c[0])?{f:1}:{}),t:T,avg:m.wind_speed_avg,max:num(m.wind_speed_max),dir:num(m.wind_heading)});return 1}
 /* Italian stations at the lakes: Italian weather agency, MeteoHub; every 10 minutes, time in UTC, m/s */
-const MHUB={'Colico':['arpa-573','Colico',229],'Como Villa Gallia':['arpa-646','Como Villa Gallia',201],'Lecco':['arpa-706','Lecco',272],'Dervio':['mhub-dervio','Dervio, Lake Como (IT)',200],'Porlezza':['mhub-porlezza','Porlezza, Lake Lugano (IT)',291],'Luino':['mhub-luino','Luino, Lake Maggiore (IT)',205],'Pallanza':['mhub-pallanza','Verbania Pallanza, Lake Maggiore (IT)',200]};
-const mhubUrl=now=>{const f=t=>new Date(t).toISOString().slice(0,16).replace('T',' ');return'https://meteohub.agenziaitaliameteo.it/api/observations?q='+encodeURIComponent(`reftime:>=${f(now-3*H)},<=${f(now)};product:B11001 or B11002;license:CCBY_COMPLIANT`)+'&lonmin=8.5&latmin=45.8&lonmax=9.42&latmax=46.2'};
-function readMhub(t){let n=0;for(const q of parse(t)?.data||[]){if(!/^dpcn-/.test(q.stat?.net||''))continue;const nm=q.stat.details?.find(d=>d.var==='B01019')?.val||'',k=Object.keys(MHUB).find(k=>nm===k||nm.startsWith(k+' v.')||nm.startsWith(k+' torrente'));if(!k)continue;const[id,name,alt]=MHUB[k],g=v=>q.prod?.find(p=>p.var===v&&p.trange==='254,0,0')?.val||[],D=new Map(g('B11001').map(v=>[v.ref,num(v.val)]));
+const MHUB={'Colico':['arpa-573','Colico',229],'Como Villa Gallia':['arpa-646','Como Villa Gallia',201],'Lecco':['arpa-706','Lecco',272],'Dervio':['mhub-dervio','Dervio, Lake Como (IT)',200],'Porlezza':['mhub-porlezza','Porlezza, Lake Lugano (IT)',291],'Luino':['mhub-luino','Luino, Lake Maggiore (IT)',205],'Pallanza':['mhub-pallanza','Verbania Pallanza, Lake Maggiore (IT)',200],'Porto Ceresio campo sportivo':['mhub-ceresio','Porto Ceresio, Lake Lugano (IT)',279],'Ispra Torre':['mhub-ispra','Ispra, Lake Maggiore (IT)',null],'S.Valentino alla Muta':['mhub-stvalentin','St. Valentin, Haidersee and Reschensee (IT)',1499],'Curon Belpiano':['mhub-belpiano','Schöneben above Reschensee (IT)',null],lmb531:['mhub-lecco','Lecco, hillside (IT)',null]};
+const mhubUrl=now=>{const f=t=>new Date(t).toISOString().slice(0,16).replace('T',' ');return'https://meteohub.agenziaitaliameteo.it/api/observations?q='+encodeURIComponent(`reftime:>=${f(now-3*H)},<=${f(now)};product:B11001 or B11002;license:CCBY_COMPLIANT`)+'&lonmin=8.5&latmin=45.8&lonmax=10.54&latmax=46.8'};
+function readMhub(t){let n=0;for(const q of parse(t)?.data||[]){const nm=q.stat?.details?.find(d=>d.var==='B01019')?.val||'';if(!/^dpcn-/.test(q.stat?.net||'')&&nm!=='lmb531')continue;const k=Object.keys(MHUB).find(k=>nm===k||nm.startsWith(k+' v.')||nm.startsWith(k+' torrente'));if(!k)continue;const[id,name,alt]=MHUB[k],g=v=>q.prod?.find(p=>p.var===v&&p.trange==='254,0,0')?.val||[],D=new Map(g('B11001').map(v=>[v.ref,num(v.val)]));
   for(const v of g('B11002')){const T=Date.parse(v.ref+'Z'),a=num(v.val);if(!T||a==null||a<0||T>Date.now()+10*MIN)continue;const x={name,net:id.split('-')[0],alt,lat:q.stat.lat,lon:q.stat.lon,...(/IT/.test(name)?{f:1}:{}),t:T,avg:a*3.6,max:null,dir:D.get(v.ref)??null};put(id,x);keep(id,x);n++}}return n}
 function readWinds(t){const a=parse(t);if(!Array.isArray(a))return;for(const x of a){const l=x.last,c=x.loc?.coordinates;if(x.status==='red'||!l||!c||l['w-avg']==null)continue;inWinds.add(x._id);
   const m=x._id.startsWith('meteoswiss-')&&MS[x._id.slice(11)];
@@ -164,6 +175,16 @@ const LOCAL={
   sihlsee:x=>{const d=x.match(/vom: ?(\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)/),w=x.match(/ Wind: ([\d.,]+) ?km\/h (?:([NSOEW]{1,3})(?![A-Za-z\/])|(\d{1,3}) ?°)?/);if(!d||!w)return;return{t:swiss(+d[3],+d[2],+d[1],+d[4],+d[5]),avg:km(w[1]),max:null,dir:w[3]?+w[3]:cardDir(w[2])}},
   /* Meteoplug board: the page starts with every needle at zero, so a value only counts once temperature or pressure have arrived. The clock on the board is the time of the page, not of the station: see boards in collect.mjs */
   meteoplug:x=>{const d=x.match(/(?:last update|Letztes Update um:?) ?(\d\d):(\d\d):\d\d/i),w=x.match(/([\d.]+) ?km\/h/),q=[...x.matchAll(/-?\d+\.\d ?°C|\d,\d{3}\.\d|\b9\d\d\.\d|\b[1-9]\d? ?%/g)].map(m=>m[0]);if(!d||!w||!q.some(v=>!v.includes('%')))return;const y=ymd(Date.now()).split('-').map(Number);let T=swiss(...y,+d[1],+d[2]);if(T>Date.now()+10*MIN)T-=DAY;return{t:T,avg:km(w[1]),max:null,dir:null,sign:[w[1],...q].join()}},
+  /* Weather Display file: time and date of the station, mean and gust in knots, direction */
+  clientraw:x=>{const w=x.trim().split(/\s+/),d=x.match(/-(\d\d):(\d\d):\d\d .*? (\d{1,2})\/(\d{1,2})\/(\d{4}) /);if(w[0]!=='12345'||!d||!/^[\d.]+$/.test(w[1]))return;const a=w[1]*1.852;return{t:swiss(+d[5],+d[4],+d[3],+d[1],+d[2]),avg:a,max:gust(a,num(w[2])==null?null:w[2]*1.852),dir:num(w[3])}},
+  /* the clock on this page runs one hour ahead */
+  kitesailing:x=>{const d=x.match(/(\d\d)\.(\d\d)\.(\d{4}) \((\d\d):(\d\d):\d\d\)/),w=x.match(/Mittelwind: ?([\d.,]+) ?km\/h/),g=x.match(/Windspitzen ([\d.,]+) ?km\/h/),r=x.match(/Windrichtung: ?[NSOWE]{1,3} ?\(([\d.]+) ?°/);if(!d||!w)return;const T=swiss(+d[3],+d[2],+d[1],+d[4],+d[5]),a=km(w[1]);return{t:T&&T-H,avg:a,max:gust(a,km(g?.[1])),dir:num(r?.[1])}},
+  meteolecco:x=>{const d=x.match(/alle ore (\d{1,2}):(\d\d) del (\d\d)\/(\d\d)\/(\d\d)/),w=x.match(/Ultimi 10 min\.: media ([\d.,]+) ?Km\/h - max ([\d.,]+) ?Km\/h/i);if(!d||!w)return;const a=km(w[1]);return{t:swiss(2000+ +d[5],+d[4],+d[3],+d[1],+d[2]),avg:a,max:gust(a,km(w[2])),dir:null}},
+  meteopassione:x=>{const d=x.match(/AGGIORNATO IL: ?(\d\d)-(\d\d)-(\d{4}) (\d\d):(\d\d)/i),w=x.match(/ Vento ([\d.,]+) ?Km\/h ([NSEWO]{1,3})?(?![A-Za-z])/i);if(!d||!w)return;const a=km(w[1]);return{t:swiss(+d[3],+d[2],+d[1],+d[4],+d[5]),avg:a,max:null,dir:a>0?cardDir(w[2]):null}},
+  /* only a time without a date, so an unchanged page counts as stopped: see boards in collect.mjs */
+  valmadrera:x=>{const d=x.match(/(\d\d):(\d\d):\d\d/),w=x.match(/Vento ([\d.,]+) ?km\/h ?=/),g=x.match(/ (\d+) (\d+) Vento Raffica (\d{1,3}) ?°/);if(!d||!w)return;const y=ymd(Date.now()).split('-').map(Number);let T=swiss(...y,+d[1],+d[2]);if(T>Date.now()+10*MIN)T-=DAY;const a=km(w[1]);return{t:T,avg:a,max:gust(a,num(g?.[2])),dir:num(g?.[3]),sign:d[0]}},
+  /* no time on the page at all: the reading counts as of now, and as stopped once nothing changes any more */
+  retti:x=>{const w=x.match(/Wind \[km\/h\] ?([\d.]+) ?([NSOEW]{1,3})?(?![A-Za-z])/),i=x.indexOf('Aktuell Heute Gestern');if(i<0||!w)return;return{t:Date.now(),avg:km(w[1]),max:null,dir:km(w[1])>0?cardDir(w[2]):null,sign:x.slice(i,i+420)}},
   stedi:x=>{const w=x.match(/ Wind ([\d.,]+) ?km\/h Böen ([\d.,]+) ?km\/h/),y=w?x.slice(w.index,w.index+400):'',r=y.match(/· ?(\d{1,3}) ?°/),d=y.match(/(\d\d)\.(\d\d)\., (\d\d):(\d\d) Uhr/);if(!d)return;const n=+ymd(Date.now()).slice(0,4);let T=swiss(n,+d[2],+d[1],+d[3],+d[4]);if(T>Date.now()+DAY)T=swiss(n-1,+d[2],+d[1],+d[3],+d[4]);const a=km(w[1]);return{t:T,avg:a,max:gust(a,km(w[2])),dir:num(r?.[1])}},
   /* Segel Surfing Club Liechtenstein, as a browser shows it */
   sscl:x=>{const d=x.match(/Aktualisiert: ?(\d\d)\.(\d\d)\.(\d{4}),? (\d\d):(\d\d)/),w=x.match(/Wind aktuell ([\d.,]+) ?(kn|km\/h)/),g=x.match(/Böen ([\d.,]+) ?(kn|km\/h)/),r=x.match(/kommt aus [NSOEW]{1,3} ?· ?(\d{1,3}) ?°/);if(!d||!w)return;const a=km(w[1])*SPEED[w[2]];return{t:swiss(+d[3],+d[2],+d[1],+d[4],+d[5]),avg:a,max:gust(a,g?km(g[1])*SPEED[g[2]]:null),dir:num(r?.[1])}}};
@@ -229,7 +250,7 @@ const arpaUrl=(ids,from)=>`https://www.dati.lombardia.it/resource/647i-nhxk.json
 function arpaRows(t,c){const m=new Map();for(const x of parse(t)||[]){if(x.idsensore!=c[4]&&x.idsensore!=c[5])continue;const T=Date.parse(x.data+'Z')-H,v=num(x.valore);if(!T||v==null||v<0||v>400)continue;const e=m.get(T)||{t:T,avg:null,max:null,dir:null};if(x.idsensore==c[5]){if(x.idoperatore!=='3')e.dir=v}else if(x.idoperatore==='3')e.max=v*3.6;else e.avg=v*3.6;m.set(T,e)}return[...m.values()].filter(p=>p.avg!=null).sort((a,b)=>a.t-b.t)}
 const jobs=[
   {every:(often?20:60)*MIN,max:60*MIN,label:'Lake Como (ARPA Lombardia)',run:async()=>{const u=arpaUrl(Object.values(ARPA).flatMap(c=>[c[4],c[5]]),Date.now()-12*H),r=await get([u]);if(!r[u])throw{code:'empty'};for(const[k,c]of Object.entries(ARPA)){const l=arpaRows(r[u],c).pop();if(l)put('arpa-'+k,{name:c[0],net:'arpa',alt:c[1],lat:c[2],lon:c[3],...l})}}},
-  {every:(often?1:5)*MIN,label:'Sailing club stations',run:()=>clubs(['zug','horgen','estavayer','bottighofen','auvernier','lugano','sisikon'])},
+  {every:(often?1:5)*MIN,label:'Sailing club stations',run:()=>clubs(['zug','horgen','estavayer','bottighofen','auvernier','lugano','sisikon','radolfzell','frutt','bonistock'])},
   {every:(often?5:10)*MIN,label:'Lake Biel, Lake Murten and Thun harbours',run:()=>clubs(['ipsach','vingelz','erlach','moerigen','twann','petersinsel','ipsachdorf','faoug','thun'])},
   ...(often?[]:[{every:10*MIN,label:'Davos and Ascona',run:()=>clubs(['davos','ascona','sscl'])}]),
   ...AREAS.map(u=>({every:(often?3:5)*MIN,max:10*MIN,label:'winds.mobi',run:async()=>{const r=await get([u]);if(!r[u])throw{code:'empty'};readWinds(r[u])}})),
@@ -284,6 +305,6 @@ async function pull(id,hours,again){
   const q=parse(r[m])?.url,src=own||(typeof q==='string'?q:q?.en||q?.default||''),pd=parse(r[p])?.data;
   if(pd?.length)return{src,rows:pd.map(x=>({t:Date.parse(x[0]),avg:num(x[4]),max:num(x[5]),dir:num(x[6])})).filter(x=>x.avg!=null)};
   const a=parse(r[w]);if(!Array.isArray(a))throw{code:'empty'};return{src,rows:a.map(x=>({t:x._id*1000,avg:num(x['w-avg']),max:num(x['w-max']),dir:num(x['w-dir'])})).filter(x=>x.avg!=null)}}
-return{st,rec,jobs,surface,outlook,LEARN,pull,fresh,put,keep,parse,num,NAMES,CLUB,putClub,PRIV,LOCAL,words,readLocal,readDwd,readGeo,readMhub,readPiou,putPriv};
+return{st,rec,jobs,surface,outlook,LEARN,pull,fresh,put,keep,parse,num,NAMES,CLUB,putClub,PRIV,LOCAL,words,readLocal,readDwd,readGeo,readMhub,readPiou,readEcowitt,putPriv};
 }
 globalThis.windSources=windSources;

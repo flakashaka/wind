@@ -33,9 +33,11 @@ let queue=Promise.resolve();
 const opened=u=>queue=queue.catch(()=>{}).then(async()=>{const {execFile}=await import('node:child_process');let e0;
   for(const b of['google-chrome','chromium','chromium-browser'])try{return await new Promise((ok,no)=>execFile(b,['--headless=new','--disable-gpu','--no-first-run','--mute-audio','--virtual-time-budget=15000','--timeout=25000','--dump-dom',u],{timeout:45e3,maxBuffer:3e7},(e,t)=>e?no(e):ok(t)))}catch(e){e0??=e;if(e?.code!=='ENOENT')break}throw e0});
 const boards=await load('boards')||{};
-for(const k of['sscl',...Object.keys(src.PRIV).filter(k=>src.PRIV[k][7])]){const club=k==='sscl',c=club?src.CLUB.sscl:src.PRIV[k],u=club?c[5]:c[8],give=o=>club?src.putClub(k,o):src.putPriv(k,o);
+for(const k of['sscl','davos','ascona',...Object.keys(src.PRIV).filter(k=>src.PRIV[k][7])]){const club=!src.PRIV[k],c=club?src.CLUB[k]:src.PRIV[k],u=club?c[5]:c[8],give=o=>club?src.putClub(k,o):src.putPriv(k,o);
   jobs.push({label:c[0],run:async()=>{const b=boards[k]??={},last=rec.get((club?'club-':'priv-')+k)?.at(-1);if(NOW-(b.at||0)<9*MIN){if(last)give(last);return}
-    b.at=NOW;let o=null;try{o=src.LOCAL[club?'sscl':c[7]](src.words(await opened(u)))}catch(e){problems[u]=why(e);throw{code:'empty'}}
+    b.at=NOW;let o=null;try{const t=await opened(u);if(!club&&c[9]){/* the values are on a page inside this one */
+        for(const m of[...t.matchAll(/<iframe[^>]*\ssrc="((?:https?:)?\/\/[^"]+)"/g)].slice(0,4)){const v=m[1].replace(/&amp;/g,"&").replace(/^\/\//,"https://");o=src.LOCAL[c[7]](src.words(await opened(v)));console.log('page inside',k,v.slice(0,90),!!o);if(o)break}}
+      else o=club&&k!=='sscl'?src.readEcowitt(t):src.LOCAL[club?k:c[7]](src.words(t))}catch(e){problems[u]=why(e);throw{code:'empty'}}
     if(!o){problems[u]='no values on the page';throw{code:'empty'}}
     /* a board shows the time of the page; when nothing at all on it changes for two hours, the station has stopped */
     if(o.sign){if(b.sign!==o.sign){b.sign=o.sign;b.since=NOW}if(NOW-b.since>2*H){problems[u]='no change for two hours';throw{code:'stopped'}}delete o.sign}
