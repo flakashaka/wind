@@ -48,6 +48,8 @@ for(const k of['sscl','davos','ascona',...Object.keys(src.PRIV).filter(k=>src.PR
     give(o)}})}
 const fails=new Set(),go=j=>j.run().catch(e=>{fails.add(j.label);console.warn('no answer:',j.label,e?.code||String(e).slice(0,120))}),first=jobs.filter(j=>j.label==='winds.mobi');
 await Promise.all(first.map(go));await Promise.all(jobs.filter(j=>!first.includes(j)).map(go)); // winds.mobi first: it knows which stations share their past
+/* a page that did not answer this once: its last reading stays, with its own time, for up to 40 minutes */
+let kept=0;for(const s of(await load('live'))?.stations||[])if(!st.has(s.id)&&NOW-s.t<40*MIN){st.set(s.id,s);kept++}if(kept)console.log('kept from the run before:',kept);
 const live=[...st.values()].filter(s=>NOW-s.t<3*H);console.log('stations:',live.length);
 if(!live.length){console.error('No source answered.');process.exit(1)}
 await save('problems',{at:Date.now(),problems});await save('boards',boards);for(const u in problems)console.warn('no answer:',u,problems[u]);
