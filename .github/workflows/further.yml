@@ -17,7 +17,7 @@ jobs:
       - run: |
           mkdir ../further
           if git fetch -q --depth 1 origin further; then git archive FETCH_HEAD | tar -x -C ../further; fi
-          node app/further.mjs ../further 1,2,4
+          node app/further.mjs ../further 1,2,4 agro176,pioupiou1230,pioupiou1307,pioupiou1723,pioupiou2172,zhmythenquai,zhtiefenbrunnen
       - name: Save it in the branch "further"
         run: |
           cd ../further
