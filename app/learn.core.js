@@ -64,6 +64,6 @@ const lnDayP=(M,ps,mx)=>1/(1+Math.exp(-(M.day[0]*Math.log(ps+.02)+M.day[1]*mx+M.
 /* joins the next hours (1 km model and live readings) with the five days: a slow change between hour 10 and hour 24 */
 function lnJoin(r,M,o,L,day=T=>lnDay(M,o,L,T)){if(!r||!o)return r;const own=M.own.includes(L[3]);r.all=[];
   for(let i=1;i<=125;i++){const n=r.h[i-1],T=r.t0+i*HR,d=day(T);if(!n&&!d)break;if(!d){r.all.push(n);continue}
-    const w=r.own?Math.min(1,Math.max(0,(i-3)/6)):i<2?0:.5,k=!n||n.ml==null?1:w,z={T,sw:n?n.sw:d.sw,ml:k*d.ml+(1-k)*(n?.ml??0),raw:d.raw,g:d.g,own:k*d.own+(1-k)*(n?.ml??0),p:d.p==null&&k===1?null:k*(d.p??0)+(1-k)*lnNear(n?.ml),lead:d.lead};
+    const w=r.own?Math.min(1,Math.max(0,(i-3)/6)):i<2?0:.5,k=!n||n.ml==null?1:w,z={T,sw:n?n.sw:d.sw,ml:k*d.ml+(1-k)*(n?.ml??0),raw:d.raw,g:d.g,own:k*d.own+(1-k)*(n?.ml??0),p:d.p==null&&k===1?null:k*(d.p??0)+(1-k)*lnNear(n?.ml),lead:d.lead,...(d.dr!=null?{dr:d.dr}:{})};
     if(own&&i>=9){z.lo=Math.min(z.ml,d.lo);z.hi=Math.max(z.ml,d.hi)}r.all.push(z)}
   return r}
