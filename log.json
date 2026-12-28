@@ -1,0 +1,10 @@
+[["000","https://data.bs.ch/api/explore/v2.1/catalog/datasets/100294/records?order_by=datum_zeit%20desc&limit=1",400,"application/json",146,null,""],
+["001","https://data.bs.ch/api/explore/v2.1/catalog/datasets/100294/records?limit=1",200,"application/json; charset=utf-8",236,null,""],
+["002","https://data.bl.ch/api/explore/v2.1/catalog/datasets/12700/records?limit=1",200,"application/json; charset=utf-8",173,null,""],
+["003","https://data.bl.ch/api/explore/v2.1/catalog/datasets/12670/records?limit=1",200,"application/json; charset=utf-8",184,null,""],
+["004","https://daten.stadt.sg.ch/api/explore/v2.1/catalog/datasets/windmessung-bahnhofplatz-stadt-stgallen/records?limit=1",200,"application/json; charset=utf-8",827,null,""],
+["005","https://data.tg.ch/api/explore/v2.1/catalog/datasets/dbu-afu-18/records?limit=2",200,"application/json; charset=utf-8",507,null,""],
+["006","https://data.tg.ch/api/explore/v2.1/catalog/datasets/dbu-gs-8/records?limit=1",200,"application/json; charset=utf-8",570,null,""],
+["007","https://data.bs.ch/api/explore/v2.1/catalog/datasets/100227/records?limit=1",200,"application/json; charset=utf-8",379,null,""],
+["008","https://api.brightsky.dev/current_weather?lat=47.68&lon=9.19",200,"application/json",944,null,""],
+["009","https://dataset.api.hub.geosphere.at/v1/station/current/tawes-v1-10min?parameters=FF,FFX,DD&station_ids=11101,11105,11104",200,"application/json",1099,null,""]]
