@@ -44,9 +44,9 @@ for(const s of live){if(rec.has(s.id)||s.avg==null)continue;const a=day[s.id]??=
 const model=async(f,every,run)=>{const o=await load(f+'-at'),n=Object.keys(src.LEARN).length;if(o&&o.n===n&&NOW-o.at<every)return;try{const v=await run();v.at=NOW;await save(f,v);await save(f+'-at',{at:NOW,n})}catch(e){console.warn('Swiss model:',f,e?.code||String(e).slice(0,120))}};
 /* values of other weather models, mountains and inner valleys for the station models; once a day also the wind high up, snow and soil, kept for later training */
 const OWN=Object.keys(JSON.parse(await readFile(path.join(HERE,'models.json'),'utf8')).m).filter(k=>k!=='*'),XO=await load('extra-at'),xn=Object.keys(src.LEARN).length;
-if(!(XO&&XO.n===xn&&XO.v===1&&NOW-XO.at<170*MIN))try{const dayNow=new Date(NOW).toISOString().slice(0,10),upper=XO?.up!==dayNow,X=await extra({get,learn:src.LEARN,own:OWN,now:NOW,upper});let up=XO?.up;
+if(!(XO&&XO.n===xn&&XO.o===OWN.length&&XO.v===1&&NOW-XO.at<170*MIN))try{const dayNow=new Date(NOW).toISOString().slice(0,10),upper=XO?.up!==dayNow,X=await extra({get,learn:src.LEARN,own:OWN,now:NOW,upper});let up=XO?.up;
   if(X.up||X.ground){const f=path.join(OUT,'upper',dayNow.slice(0,7)+'.jsonl');await mkdir(path.dirname(f),{recursive:true});await appendFile(f,JSON.stringify({at:NOW,up:X.up,ground:X.ground})+'\n');delete X.up;delete X.ground;up=dayNow}
-  await save('extra',X);await save('extra-at',{at:NOW,n:xn,v:1,up});console.log('other weather models: loaded',upper?'(with upper air)':'')}catch(e){console.warn('other weather models:',e?.code||e?.message||e)}
+  await save('extra',X);await save('extra-at',{at:NOW,n:xn,o:OWN.length,v:1,up});console.log('other weather models: loaded',upper?'(with upper air)':'')}catch(e){console.warn('other weather models:',e?.code||e?.message||e)}
 /* all loads together stay below the free limit of Open-Meteo, 10,000 places a day */
 const OLO=await load('outlook');await model('outlook',55*MIN,()=>src.outlook(null,null,OLO));/* the days after the Swiss models */
 if((await load('far'))?.tn==null)await rm(path.join(OUT,'far-at.json'),{force:true});

@@ -25,13 +25,15 @@ export async function score({extra,note,here,load,save,src,rows,past,outlook,bac
   const C=new Function(core+';return{lnPredict,lnDay,lnJoin,lnPc,lnRatio}')(),{lnPredict,lnDay,lnJoin}=C,M=await js('learned.json'),D=await js('days.json'),CK=(await js('check.json').catch(()=>null))?.s||{},FO=JSON.parse(await readFile(path.join(here,'follow.json'),'utf8').catch(()=>'{}')),ST=await js('hours.json').catch(()=>({}));
   D.st=await js('station.json');
   /* the station models with their own factors; without the extra values the older models step in */
-  const M3=JSON.parse(await readFile(path.join(here,'models.json'),'utf8'));D.peak=M3.peak;D.day=M3.day;D.err=M3.err;const best=outlook?.d&&usable(outlook,extra),days5=best?maker({M:M3,D,core:C,o:outlook,X:extra}):(L,T,a)=>lnDay(D,outlook.d,L,T,a);
+  const M3=JSON.parse(await readFile(path.join(here,'models.json'),'utf8'));D.peak=M3.peak;D.day=M3.day;D.err=M3.err;D.mine=M3.mine||[];const best=outlook?.d&&usable(outlook,extra),days5=best?maker({M:M3,D,core:C,o:outlook,X:extra}):(L,T,a)=>lnDay(D,outlook.d,L,T,a);
   if(!best)console.warn('station models: extra values missing or too old, older models used');
   let S=await load('scores'),P=await load('pending')||{};/* version 5: with the sums for the match; version 4: strong wind counts from 14 knots and strong days are announced less boldly, so the days are added up again from the saved hours */
   if(S?.v>=2&&S.v<5){const n={...S,v:5,s:{},m:{}};for(const k in S.s)for(const x of await load('hours/'+k)||[])AHEAD.forEach((b,i)=>{const s=x[2+2*i],m=x[3+2*i];if(s!=null&&m!=null)count((n.s[k]??={})[b]??=[],dayNo(x[0]*H),x[1],s,m,b>3?D.peak:1)});S=n}
   if(S?.v!==5){S={v:5,since:now,s:{},m:{},a:{}};P={}}
   const A=S.a,own=k=>D.own.includes(k),learn=(k,T,y,raw)=>{A[k]=step(A[k],T,y,raw)};
   for(const k in D.a0)A[k]??=[...D.a0[k]];
+  /* a station that just got its own model starts a new check, because the older values came from the general model */
+  for(const k of D.mine)if(!(S.mine||=[]).includes(k)){S.mine.push(k);delete S.s[k];delete S.m[k];delete P[k]}
   const HF={},hf=async k=>HF[k]??=new Map((await load('hours/'+k)||[]).map(x=>[x[0],x])),put=async(k,t,y,b,s,m)=>{const h=await hf(k);let x=h.get(t);if(!x)h.set(t,x=[t,r1(y)]);const i=slot(b);while(x.length<i+2)x.push(null);x[i]=r1(s);x[i+1]=r1(m);h.dirty=true};
   /* a new place starts with the last seven days, if its owner shares them */
   const fresh=Object.entries(src.LEARN).filter(([id,L])=>!own(L[3])&&!A[L[3]]&&!id.startsWith('spot-')&&/^(pioupiou|holfuy|windspots|ffvl|windball|eawag|agro|oasi|zh|yvbeach|metar|arpa)-/.test(id)&&!(S.no||=[]).includes(id));
@@ -56,7 +58,7 @@ export async function score({extra,note,here,load,save,src,rows,past,outlook,bac
       for(const b in p[t]){const[s,m,raw]=p[t][b];count((S.s[k]??={})[b]??=[],dayNo(T),y,s,m,b>3?D.peak:1);await put(k,+t,y,b,s,m);if(raw!=null)learn(k,T,y,raw)}delete p[t];done++}}
   if(lines.length&&note)await note(new Date(now).toISOString().slice(0,7),lines);
   /* 2b. twice a day: hours of the last week without a forecast from the day before are calculated again from the old model runs, using only what was known then */
-  if(back&&now-(S.fill||0)>11*H)try{const all=Object.entries(src.LEARN).filter(([id,L])=>!id.startsWith('spot-')&&!own(L[3])),o=await back(all.map(x=>x[1])),q=[...all];let n=0,pl=0;
+  if(back&&now-(S.fill||0)>11*H)try{const all=Object.entries(src.LEARN).filter(([id,L])=>!id.startsWith('spot-')&&!own(L[3])&&!D.mine.includes(L[3])),o=await back(all.map(x=>x[1])),q=[...all];let n=0,pl=0;
     const until=k=>(ST[k]?.length?ST[k][ST[k].length-1][0]:0);if(o)await Promise.all([0,1].map(async()=>{for(let e;e=q.shift();){const[id,L]=e,k=L[3],h=await hf(k),z=until(k);let R=rows(id);if(!/^(club|cwop|priv)-/.test(id))try{const p=await past(id,168);if(p.length>R.length)R=p}catch{}
       const got=[];let a=D.a0[k]?[...D.a0[k]]:null,had=n;for(const T of o.t){const t=T/H;if(T>now-25*60e3)break;const y=R.filter(x=>x.t>T-H&&x.t<=T&&x.avg!=null);if(!y.length)continue;const m=y.reduce((s,x)=>s+x.avg,0)/y.length;
         while(got.length&&got[0][0]<=T-25*H){const g=got.shift();if(!D.a0[k])a=step(a,...g)}
@@ -70,7 +72,7 @@ export async function score({extra,note,here,load,save,src,rows,past,outlook,bac
   const ok={},why={};for(const[id,L]of Object.entries(src.LEARN)){const k=L[3];if(id.startsWith('spot-'))continue;const all=b=>{const A=(CK[k]?.[b]||[]).map(r=>FO[k]?.[b]?.[r[0]]?[...r,...FO[k][b][r[0]]]:r),z=A.length?A[A.length-1][0]:0;return[...A,...(S.s[k]?.[b]||[]).filter(r=>r[0]>z)]},v=verdict([24,48].map(all)),w=verdict([72,96].map(all));why[k]={a:v,b:w};if(v.ok)ok[k]=w.ok?5:2}
   console.log('corrected forecast shown at',Object.keys(ok).length,'stations, for all five days at',Object.values(ok).filter(x=>x===5).length);
   /* 5. the finished five days of every place, so that the page only has to draw them. Values times ten, chances in percent */
-  if(outlook?.d&&now-outlook.at<3*H){const t0=Math.floor(now/H)-1,fc={v:2,at:now,run:outlook.at,best,t0,peak:M3.peak,day:M3.day,err:M3.err,own:D.own,g:M3.g,dv:M3.dv,ok,why,s:{}},r10=v=>v==null||v!==v?null:Math.round(v*10);let bad=0;
+  if(outlook?.d&&now-outlook.at<3*H){const t0=Math.floor(now/H)-1,fc={v:2,at:now,run:outlook.at,best,t0,peak:M3.peak,day:M3.day,err:M3.err,own:D.own,mine:D.mine,g:M3.g,dv:M3.dv,ok,why,s:{}},r10=v=>v==null||v!==v?null:Math.round(v*10);let bad=0;
     for(const L of Object.values(src.LEARN)){const k=L[3],a=A[k],e={sw:[],ml:[],p:[],lo:[],hi:[],g:[],dr:[]};try{for(let i=0;i<128;i++){const d=days5(L,(t0+i)*H,a);if(!d){if(i>2)break;for(const c in e)e[c].push(null);continue}for(const c in e)e[c].push(c==='p'?best&&d.p!=null?Math.round(d.p*1000)/10:null:c==='dr'?d.dr==null?null:Math.round(d.dr/5)%72:r10(d[c]))}}catch(x){bad++;if(bad<3)console.warn('five days:',k,x)}for(const c of['lo','hi','g','dr'])if(!e[c].some(v=>v!=null))delete e[c];if(e.sw.some(v=>v!=null))fc.s[k]=e}
     /* the last hours: what the Swiss model and ours had said one day before */
     const b0=Math.floor(now/H)-7;fc.back={t0:b0,s:{}};for(const k in fc.s){const h=await hf(k),i=slot(24),z=[[],[]];for(let t=b0;t<b0+12;t++){const v=P[k]?.[t]?.[24]||(x=>x?[x[i],x[i+1]]:null)(h.get(t));z[0].push(r10(v?.[0]));z[1].push(r10(v?.[1]))}if(z[0].some(v=>v!=null))fc.back.s[k]=z}

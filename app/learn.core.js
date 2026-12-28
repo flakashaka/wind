@@ -62,8 +62,11 @@ function lnDay(M,o,L,T,a,ahead){const D=o?.s[L[3]];if(!D)return null;const at=(a
 /* chance that a day has an hour over 20 km/h, and its strongest hour: the highest value of a forecast is always a little lower than the real peak */
 const lnDayP=(M,ps,mx)=>1/(1+Math.exp(-(M.day[0]*Math.log(ps+.02)+M.day[1]*mx+M.day[2])));
 /* joins the next hours (1 km model and live readings) with the five days: a slow change between hour 10 and hour 24 */
-function lnJoin(r,M,o,L,day=T=>lnDay(M,o,L,T)){if(!r||!o)return r;const own=M.own.includes(L[3]);r.all=[];
+function lnJoin(r,M,o,L,day=T=>lnDay(M,o,L,T)){if(!r||!o)return r;const own=M.own.includes(L[3]),mine=!own&&!!M.mine?.includes(L[3]);r.all=[];
+  /* stations with a model for the days only: the newest reading moves the first hours, less and less. Shares measured in months the model had not seen */
+  const d0=mine&&r.live?.ow!=null?(day(r.t0)||day(r.t0+HR))?.ml:null,off=d0==null?null:r.live.ow-d0;
   for(let i=1;i<=125;i++){const n=r.h[i-1],T=r.t0+i*HR,d=day(T);if(!n&&!d)break;if(!d){r.all.push(n);continue}
     const w=r.own?Math.min(1,Math.max(0,(i-3)/6)):i<2?0:.5,k=!n||n.ml==null?1:w,z={T,sw:n?n.sw:d.sw,ml:k*d.ml+(1-k)*(n?.ml??0),raw:d.raw,g:d.g,own:k*d.own+(1-k)*(n?.ml??0),p:d.p==null&&k===1?null:k*(d.p??0)+(1-k)*lnNear(n?.ml),lead:d.lead,...(d.dr!=null?{dr:d.dr}:{})};
-    if(own&&i>=9){z.lo=Math.min(z.ml,d.lo);z.hi=Math.max(z.ml,d.hi)}r.all.push(z)}
+    if(own&&i>=9){z.lo=Math.min(z.ml,d.lo);z.hi=Math.max(z.ml,d.hi)}
+    if(mine){const s=off==null||off!==off||i>12?0:.73*i**-.6,m=v=>Math.max(0,v+s*off);z.ml=m(d.ml);z.own=z.ml;z.p=d.p==null?null:(1-s)*d.p+s*lnNear(z.ml);if(d.lo!=null&&d.hi!=null){z.lo=Math.min(z.ml,m(d.lo));z.hi=Math.max(z.ml,m(d.hi))}}r.all.push(z)}
   return r}
