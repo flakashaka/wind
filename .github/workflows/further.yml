@@ -14,7 +14,10 @@ jobs:
     concurrency: further
     steps:
       - uses: actions/checkout@v7
-      - run: node app/further.mjs ../further
+      - run: |
+          mkdir ../further
+          if git fetch -q --depth 1 origin further; then git archive FETCH_HEAD | tar -x -C ../further; fi
+          node app/further.mjs ../further 1,2,4
       - name: Save it in the branch "further"
         run: |
           cd ../further
