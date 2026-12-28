@@ -28,6 +28,10 @@ await mkdir(OUT,{recursive:true});
 for(const[k,a]of Object.entries(await load('history')||{}))rec.set(k,a.map(([t,avg,max,dir])=>({t,avg,max,dir})));
 for(const[k,read]of[['thalwil',b=>readWebcam(b,368)],['cham',b=>readWebcam(b,8)],['agno',CAMERAS.agno],['gunten',CAMERAS.gunten],['hilterfingen',CAMERAS.hilterfingen]])jobs.push({label:'Webcam '+src.CLUB[k][0].split(/[ ,]/)[0],run:async()=>{
   const r=await fetch(src.CLUB[k][5],{headers:{'user-agent':AGENT},signal:AbortSignal.timeout(20e3)});if(!r.ok)throw{code:'empty'};const b=Buffer.from(await r.arrayBuffer());if(b.length>3e6)throw{code:'webcam_changed'};const o=read(b);if(o&&o.t<Date.now()+10*MIN)src.putClub(k,o)}});
+/* the surf club at Lake Walen fills in its values with a script, so the page is opened in the browser that GitHub's computers already have */
+jobs.push({label:'Tiefenwinkel, Walensee',run:async()=>{const {execFile}=await import('node:child_process'),u=src.CLUB.sscl[5];let o=null,e0='';
+  for(const b of['google-chrome','chromium','chromium-browser']){try{const h=await new Promise((ok,no)=>execFile(b,['--headless=new','--disable-gpu','--no-first-run','--virtual-time-budget=15000','--timeout=25000','--dump-dom',u],{timeout:45e3,maxBuffer:3e7},(e,t)=>e?no(e):ok(t)));o=src.LOCAL.sscl(src.words(h));e0='no values on the page';break}catch(e){e0=why(e)}}
+  if(o)src.putClub('sscl',o);else{problems[u]=e0;throw{code:'empty'}}}});
 const fails=new Set(),go=j=>j.run().catch(e=>{fails.add(j.label);console.warn('no answer:',j.label,e?.code||String(e).slice(0,120))}),first=jobs.filter(j=>j.label==='winds.mobi');
 await Promise.all(first.map(go));await Promise.all(jobs.filter(j=>!first.includes(j)).map(go)); // winds.mobi first: it knows which stations share their past
 const live=[...st.values()].filter(s=>NOW-s.t<3*H);console.log('stations:',live.length);
