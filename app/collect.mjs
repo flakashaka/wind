@@ -49,6 +49,7 @@ if(!(XO&&XO.n===xn&&XO.v===1&&NOW-XO.at<170*MIN))try{const dayNow=new Date(NOW).
   await save('extra',X);await save('extra-at',{at:NOW,n:xn,v:1,up});console.log('other weather models: loaded',upper?'(with upper air)':'')}catch(e){console.warn('other weather models:',e?.code||e?.message||e)}
 /* all loads together stay below the free limit of Open-Meteo, 10,000 places a day */
 const OLO=await load('outlook');await model('outlook',55*MIN,()=>src.outlook(null,null,OLO));/* the days after the Swiss models */
+if((await load('far'))?.tn==null)await rm(path.join(OUT,'far-at.json'),{force:true});
 await model('far',5.5*H,async()=>{await new Promise(f=>setTimeout(f,62e3));return far({get,learn:src.LEARN,now:NOW,here:HERE})});
 for(const f of['surface','surface-at'])await rm(path.join(OUT,f+'.json'),{force:true});/* the wind map now comes from field.py */
 await rm(path.join(OUT,'app.json'),{force:true});
