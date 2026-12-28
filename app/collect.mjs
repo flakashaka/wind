@@ -35,7 +35,7 @@ const opened=u=>queue=queue.catch(()=>{}).then(async()=>{const {execFile}=await 
 const boards=await load('boards')||{};
 for(const k of['sscl','davos','ascona',...Object.keys(src.PRIV).filter(k=>src.PRIV[k][7])]){const club=!src.PRIV[k],c=club?src.CLUB[k]:src.PRIV[k],u=club?c[5]:c[8],give=o=>club?src.putClub(k,o):src.putPriv(k,o);
   jobs.push({label:c[0],run:async()=>{const b=boards[k]??={},last=rec.get((club?'club-':'priv-')+k)?.at(-1);if(NOW-(b.at||0)<9*MIN){if(last)give(last);return}
-    b.at=NOW;let o=null,seen='';try{const t=await opened(u);{const x=src.words(t),i=x.search(/wind/i);seen=t.length+' '+[...t.matchAll(/<iframe[^>]*>/g)].map(m=>m[0].match(/src="([^"]{0,90})/)?.[1]).join(' ')+' '+x.slice(Math.max(0,i-60),Math.max(0,i-60)+260)}if(!club&&c[9]){/* the values are on a page inside this one */
+    b.at=NOW;let o=null,seen='';try{const t=await(!club&&c[9]==='plain'?text:opened)(u);{const x=src.words(t),i=x.search(/wind/i);seen=t.length+' '+[...t.matchAll(/<iframe[^>]*>/g)].map(m=>m[0].match(/src="([^"]{0,90})/)?.[1]).join(' ')+' '+x.slice(Math.max(0,i-60),Math.max(0,i-60)+260)}if(!club&&c[9]==='frame'){/* the values are on a page inside this one */
         for(const m of[...t.matchAll(/<iframe[^>]*\ssrc="((?:https?:)?\/\/[^"]+)"/g)].slice(0,4)){const v=m[1].replace(/&amp;/g,"&").replace(/^\/\//,"https://");o=src.LOCAL[c[7]](src.words(await opened(v)));console.log('page inside',k,v.slice(0,90),!!o);if(o)break}}
       else o=club&&k!=='sscl'?src.readEcowitt(t):src.LOCAL[club?k:c[7]](src.words(t))}catch(e){problems[u]=why(e);throw{code:'empty'}}
     if(!o){problems[u]='no values on the page: '+seen.slice(0,600);throw{code:'empty'}}

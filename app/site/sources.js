@@ -73,7 +73,7 @@ const PRIV={sempach:['Sempach, Lake Sempach',512,47.1348,8.1916,'https://www.mar
   meteolecco:['Lecco centre, Lake Como (IT)',238,45.8525,9.3922,'http://www.meteolecco.it/attuale.php','','meteolecco'],
   abbadia:['Abbadia Lariana above the lake (IT)',340,45.911,9.3349,'https://meteopassione.com/stazione/abbadia-lariana','https://meteopassione.com/stazioni/abbadia-lariana','meteopassione'],
   /* from here on only readable in a browser; the server does that */
-  valmadrera:['Valmadrera near Lecco (IT)',null,45.8456,9.3517,'https://www.meteovalmadrera.it/','','','valmadrera','https://www.meteovalmadrera.it/wind_c_block.php?lang=it-it&units=metric'],
+  valmadrera:['Valmadrera near Lecco (IT)',null,45.8456,9.3517,'https://www.meteovalmadrera.it/','','','valmadrera','https://www.meteovalmadrera.it/wind_c_block.php?lang=it-it&units=metric','plain'],
   pfaeffikersee:['Lake rescue Pfäffikersee',538,47.364,8.7785,'https://www.retti.ch/weather','','','retti','https://www.retti.ch/weather','frame'],
   sihlsee:['Sailing club Sihlsee',889,47.1428,8.7608,'https://wetter.segelclub-sihlsee.ch/scsws/wetter/wetter.html','','','sihlsee','https://wetter.segelclub-sihlsee.ch/scsws/wetter/wetter.html'],
   kreuzlingen:['Kreuzlingen harbour, Lake Constance',396,47.648,9.194,'https://weatherdata.ch/kreuzlingen/anzeige-neu.html','','','meteoplug',PLUG+'838582818b889cd5d9dad0d6acbbb7a6b6ae99a3ba61a7a5a3b3adaf9da0a199d0d8dbd5d3d5c2c2d3c7df'],
