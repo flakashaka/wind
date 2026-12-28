@@ -206,7 +206,7 @@ const jobs=[
   {every:(often?20:60)*MIN,max:60*MIN,label:'Lake Como (ARPA Lombardia)',run:async()=>{const u=arpaUrl(Object.values(ARPA).flatMap(c=>[c[4],c[5]]),Date.now()-12*H),r=await get([u]);if(!r[u])throw{code:'empty'};for(const[k,c]of Object.entries(ARPA)){const l=arpaRows(r[u],c).pop();if(l)put('arpa-'+k,{name:c[0],net:'arpa',alt:c[1],lat:c[2],lon:c[3],...l})}}},
   {every:(often?1:5)*MIN,label:'Sailing club stations',run:()=>clubs(['zug','horgen','estavayer','bottighofen','auvernier','lugano','sisikon'])},
   {every:(often?5:10)*MIN,label:'Lake Biel, Lake Murten and Thun harbours',run:()=>clubs(['ipsach','vingelz','erlach','moerigen','twann','petersinsel','ipsachdorf','faoug','thun'])},
-  ...(often?[]:[{every:10*MIN,label:'Davos and Ascona',run:()=>clubs(['davos','ascona'])}]),
+  ...(often?[]:[{every:10*MIN,label:'Davos and Ascona',run:()=>clubs(['davos','ascona','sscl'])}]),
   ...AREAS.map(u=>({every:(often?3:5)*MIN,max:10*MIN,label:'winds.mobi',run:async()=>{const r=await get([u]);if(!r[u])throw{code:'empty'};readWinds(r[u])}})),
   {every:(often?3:10)*MIN,max:10*MIN,label:'MeteoSwiss',run:async()=>{const r=await get([VQ]);if(!r[VQ])throw{code:'empty'};readMs(r[VQ])}},
   {every:5*MIN,max:10*MIN,label:'Holfuy',run:async()=>{const r=await get([HFU]);if(!r[HFU])throw{code:'empty'};readHolfuy(r[HFU])}},
@@ -215,8 +215,8 @@ const jobs=[
   {every:(often?5:10)*MIN,max:10*MIN,label:'Private stations',run:async()=>{const r=await get([MAD]);if(!r[MAD]||!readMadis(r[MAD]))throw{code:'empty'}}},
   {every:(often?5:10)*MIN,max:30*MIN,label:'Sempach, Aesch, Horus and Konstanz',run:async()=>{const k=KN+'minutes=120',r=await get([PRIV.sempach[4],PRIV.aesch[4],HORUS,k]);let n=0;const t=(u,f)=>{if(r[u])try{n+=f(r[u])||0}catch{}};
     t(PRIV.sempach[4],x=>putPriv('sempach',readSempach(x)));t(PRIV.aesch[4],x=>putPriv('aesch',readAesch(x)));t(HORUS,readHorus);t(k,x=>putPriv('konstanz',konstanz(x).pop()));if(!n)throw{code:'empty'}}},
-  {every:(often?5:20)*MIN,max:30*MIN,label:'Local stations with their own page',run:()=>locals(LOCALS)},
-  {every:10*MIN,max:30*MIN,label:'Lake Constance (DWD and GeoSphere Austria)',run:async()=>{const k=Object.keys(DWD),r=await get([...k.map(dwdUrl),GEOU]);let n=0;for(const i of k)if(r[dwdUrl(i)])n+=readDwd(i,r[dwdUrl(i)]);if(r[GEOU])n+=readGeo(r[GEOU]);if(!n)throw{code:'empty'}}},
+  {every:(often?5:30)*MIN,max:30*MIN,label:'Local stations with their own page',run:()=>locals(LOCALS)},
+  {every:(often?10:30)*MIN,max:30*MIN,label:'Lake Constance (DWD and GeoSphere Austria)',run:async()=>{const k=Object.keys(DWD),r=await get([...k.map(dwdUrl),GEOU]);let n=0;for(const i of k)if(r[dwdUrl(i)])n+=readDwd(i,r[dwdUrl(i)]);if(r[GEOU])n+=readGeo(r[GEOU]);if(!n)throw{code:'empty'}}},
   {every:(often?10:60)*MIN,max:60*MIN,label:'Canton Ticino',run:async()=>{const f=Date.now()-3*H,r=await get(OASI.flatMap(s=>[oasiUrl(s[0],'WS',f),oasiUrl(s[0],'WD',f)]));if(!Object.keys(r).length)throw{code:'empty'};
     for(const s of OASI){const a=oasiMerge(r[oasiUrl(s[0],'WS',f)],r[oasiUrl(s[0],'WD',f)]),l=a[a.length-1];if(l)put(oasiId(s[0]),{name:s[1],net:'oasi',alt:s[2],lat:s[3],lon:s[4],...l})}}},
   {every:(often?10:30)*MIN,max:60*MIN,label:'Zurich and openSenseMap',run:async()=>{const f=Date.now()-6*H,u=LAKE.map(s=>lakeUrl(s[0],f,1)),v=OSM.map(s=>`https://api.opensensemap.org/boxes/${s[0]}?format=json`),r=await get([...u,...v]);if(!Object.keys(r).length)throw{code:'empty'};
