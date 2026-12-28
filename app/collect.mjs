@@ -32,11 +32,15 @@ for(const[k,read]of[['thalwil',b=>readWebcam(b,368)],['cham',b=>readWebcam(b,8)]
 let queue=Promise.resolve();
 const opened=u=>queue=queue.catch(()=>{}).then(async()=>{const {execFile}=await import('node:child_process');let e0;
   for(const b of['google-chrome','chromium','chromium-browser'])try{return await new Promise((ok,no)=>execFile(b,['--headless=new','--disable-gpu','--no-first-run','--mute-audio','--virtual-time-budget=15000','--timeout=25000','--dump-dom',u],{timeout:45e3,maxBuffer:3e7},(e,t)=>e?no(e):ok(t)))}catch(e){e0??=e;if(e?.code!=='ENOENT')break}throw e0});
+/* addresses of the pages that a page has put inside itself after loading */
+const inside=u=>queue=queue.catch(()=>{}).then(async()=>{const {spawn}=await import('node:child_process'),{mkdtemp}=await import('node:fs/promises'),dir=await mkdtemp(path.join((await import('node:os')).tmpdir(),'page-'));let c;
+  try{for(const b of['google-chrome','chromium','chromium-browser']){c=spawn(b,['--headless=new','--disable-gpu','--no-first-run','--mute-audio','--site-per-process','--remote-debugging-port=9333','--user-data-dir='+dir,u],{stdio:'ignore'});if(await new Promise(f=>{c.once('error',()=>f(false));c.once('spawn',()=>f(true))}))break}
+    let l=[];for(let k=0;k<12;k++){await new Promise(f=>setTimeout(f,2000));const r=await fetch('http://127.0.0.1:9333/json/list').then(r=>r.json()).catch(()=>[]),n=r.filter(x=>x.type==='iframe'&&/^https?:/.test(x.url)).map(x=>x.url);if(n.length&&n.length===l.length&&k>4)break;l=n}return l}finally{c?.kill()}});
 const boards=await load('boards')||{};
 for(const k of['sscl','davos','ascona',...Object.keys(src.PRIV).filter(k=>src.PRIV[k][7])]){const club=!src.PRIV[k],c=club?src.CLUB[k]:src.PRIV[k],u=club?c[5]:c[8],give=o=>club?src.putClub(k,o):src.putPriv(k,o);
   jobs.push({label:c[0],run:async()=>{const b=boards[k]??={},last=rec.get((club?'club-':'priv-')+k)?.at(-1);if(NOW-(b.at||0)<9*MIN){if(last)give(last);return}
-    b.at=NOW;let o=null,seen='';try{const t=await(!club&&c[9]==='plain'?text:opened)(u);{const x=src.words(t),i=x.search(/wind/i);seen=t.length+' '+[...t.matchAll(/<iframe[^>]*>/g)].map(m=>m[0].match(/src="([^"]{0,90})/)?.[1]).join(' ')+' '+x.slice(Math.max(0,i-60),Math.max(0,i-60)+260)}if(!club&&c[9]==='frame'){/* the values are on a page inside this one */
-        for(const m of[...t.matchAll(/<iframe[^>]*\ssrc="((?:https?:)?\/\/[^"]+)"/g)].slice(0,4)){const v=m[1].replace(/&amp;/g,"&").replace(/^\/\//,"https://");o=src.LOCAL[c[7]](src.words(await opened(v)));console.log('page inside',k,v.slice(0,90),!!o);if(o)break}}
+    b.at=NOW;let o=null,seen='';try{const t=await(!club&&c[9]==='plain'?text:opened)(u);{const x=src.words(t),i=x.search(/wind/i);seen=t.length+' '+[...t.matchAll(/<iframe[^>]*>/g)].map(m=>m[0].match(/src="([^"]{0,90})/)?.[1]).join(' ')+' '+x.slice(Math.max(0,i-60),Math.max(0,i-60)+260)}if(!club&&c[9]==='frame'){/* the values are on a page inside this one; its address is kept once it has worked */
+        for(const v of b.inner?[b.inner]:(await inside(u)).slice(0,4)){o=src.LOCAL[c[7]](src.words(await opened(v)));if(o){b.inner=v;break}seen+=' | '+v.slice(0,120)}if(!o)delete b.inner}
       else o=club&&k!=='sscl'?src.readEcowitt(t):src.LOCAL[club?k:c[7]](src.words(t))}catch(e){problems[u]=why(e);throw{code:'empty'}}
     if(!o){problems[u]='no values on the page: '+seen.slice(0,600);throw{code:'empty'}}
     /* a board shows the time of the page; when nothing at all on it changes for two hours, the station has stopped */
