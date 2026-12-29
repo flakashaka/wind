@@ -241,7 +241,7 @@ const ghJobs=()=>[{every:3*MIN,label:'the readings saved on GitHub',run:async()=
 const ghPull=async(id,h,g)=>{let q=null;try{q=await src.pull(id,h,g)}catch{}if(q?.own){await ownRows().catch(()=>{});return src.pull(id,h,g)}if(q?.rows?.length)return q;
   const o=await saved('day',10);if(!o[id])throw{code:'empty'};return{rows:o[id].map(([t,avg,max,dir])=>({t,avg,max,dir})),src:q?.src||'',note:'Past readings of this station come from the copies saved on GitHub, for the last 24 hours.'}};
 /* everything GitHub has kept of a lake station, also for stations whose owner shares no past */
-const PAST='https://raw.githubusercontent.com/flakashaka/wind/data/past/',pastOf=async(id,h)=>{if(HOSTED||!src.LEARN[id]&&!/^(club|priv|cwop|dwd|geo|mhub)-/.test(id)&&!(h>168&&/^meteoswiss-/.test(id)))return[];const f=id.replace(/[^\w-]/g,'')+'.json';let o=null;try{if(ONGIT)o=await saved('past/'+f.slice(0,-5),10);else if(!limited()){o=parse(Object.values(await get([PAST+f]))[0]||'');while(o&&!o.r&&o.children)o=parse(o.children.map(c=>c.text).join(''))}}catch{}
+const PAST='https://raw.githubusercontent.com/flakashaka/wind/data/past/',pastOf=async(id,h)=>{if(HOSTED||!src.LEARN[id]&&!/^((club|priv|cwop|dwd|geo|mhub)-|meteoswiss-(HAI|FAH)$)/.test(id)&&!(h>168&&/^meteoswiss-/.test(id)))return[];const f=id.replace(/[^\w-]/g,'')+'.json';let o=null;try{if(ONGIT)o=await saved('past/'+f.slice(0,-5),10);else if(!limited()){o=parse(Object.values(await get([PAST+f]))[0]||'');while(o&&!o.r&&o.children)o=parse(o.children.map(c=>c.text).join(''))}}catch{}
   if(h>168&&/^meteoswiss-/.test(id)&&ONGIT)try{const c=id.slice(11).toLowerCase(),L=(await(await fetch(`https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/${c}/ogd-smn_${c}_h_recent.csv`)).text()).split(/\r?\n/),k=L[0].split(';'),i=['fu3010h0','fu3010h1','dkl010h0'].map(x=>k.indexOf(x)),n=x=>x===''||x==null?null:+x;
     return L.slice(1).flatMap(l=>{const x=l.split(';'),d=x[1]?.match(/(\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)/);if(!d)return[];const t=Date.UTC(+d[3],d[2]-1,+d[1],+d[4],+d[5])-H/2,a=n(x[i[0]]);return a==null||t<Date.now()-h*H?[]:[{t,avg:a,max:n(x[i[1]]),dir:n(x[i[2]])}]})}catch{}
   return[...(o?.h||[]),...(o?.r||[])].map(([t,a,g,d])=>({t:t*6e4,avg:a/10,max:g==null?null:g/10,dir:d})).filter(p=>p.t>Date.now()-h*H)};
@@ -814,7 +814,7 @@ async function lnLoad(){
     LN.err='';await lnCalc();
     if(ONGIT&&Date.now()-(LN.dayAt||0)>25*MIN)try{const q=await saved('day',10);LN.dayAt=Date.now();for(const id of LIDS)if(q[id])LN.rows.set(id,q[id].map(([t,avg,max])=>({t,avg,max})))}catch{}
     for(const id of lnNeed()){const every=HOSTED?10*MIN:/^meteoswiss/.test(id)?3*H:Infinity;if(Date.now()-(LN.got.get(id)||0)<every||(!HOSTED&&!/^meteoswiss/.test(id)))continue;
-      try{const q=await pull(id,24,!HOSTED);LN.rows.set(id,q.rows);LN.got.set(id,Date.now())}catch(e){LN.got.set(id,Date.now()-every+10*MIN);if(e?.code==='daily_limit')break}}
+      try{const q=/^meteoswiss-(STK|HAI|FAH)$/.test(id)?await pulled(id,24):await pull(id,24,!HOSTED);LN.rows.set(id,q.rows);LN.got.set(id,Date.now())}catch(e){LN.got.set(id,Date.now()-every+10*MIN);if(e?.code==='daily_limit')break}}
   }catch(e){LN.err=e?.code==='daily_limit'?lnFull():'The Swiss model could not be loaded. The page tries again in a few minutes.';LN.fail=Date.now()}
   LN.busy=false;await lnCalc();keepLn()}
 /* the five days of one place, hour by hour; only calculated again when a new Swiss forecast arrives */
