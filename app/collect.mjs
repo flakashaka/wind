@@ -10,6 +10,7 @@ import {score} from './score.mjs';
 import {extra} from './extra.mjs';
 import {keepAll} from './archive.mjs';
 import {far} from './far.mjs';
+import {press} from './press.mjs';
 // GitHub's computers have no IPv6, and Node gives up on a connection after 250 ms when a site has several addresses. From America to a small Swiss server that is too short, so: IPv4 only, with the normal patience.
 dns.setDefaultResultOrder('ipv4first');net.setDefaultAutoSelectFamily(false);
 const HERE=path.dirname(fileURLToPath(import.meta.url)),OUT=path.resolve(process.argv[2]||'data'),MIN=60e3,H=3600e3,NOW=Date.now();
@@ -54,6 +55,7 @@ const live=[...st.values()].filter(s=>NOW-s.t<3*H);console.log('stations:',live.
 if(!live.length){console.error('No source answered.');process.exit(1)}
 await save('problems',{at:Date.now(),problems});await save('boards',boards);for(const u in problems)console.warn('no answer:',u,problems[u]);
 await save('live',{at:Date.now(),fails:[...fails],stations:live});
+try{await save('press',await press({get,old:await load('press'),now:NOW}))}catch(e){console.warn('air pressure:',e?.message||e)}
 const cut=(a,h)=>a.filter(p=>p.t>NOW-h*H);
 await save('history',Object.fromEntries([...rec].map(([k,a])=>[k,cut(a,168).map(row)]).filter(x=>x[1].length)));
 await save('own',Object.fromEntries([...rec].map(([k,a])=>[k,cut(a,48).map(row)]).filter(x=>x[1].length)));
