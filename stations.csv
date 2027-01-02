@@ -1,883 +1,885 @@
 station,name,network,lat,lon,height_m,first_seen,last_seen
-agro-175,"Lindau ZH",agro,47.4459,8.6803,551,2026-12-27,2027-01-01
-agro-176,"Seengen, Lake Hallwil",agro,47.3155,8.2137,455,2026-12-27,2027-01-01
-agro-20,"Saxon",agro,46.1488,7.152,465,2026-12-27,2027-01-01
-agro-207,"Obfelden",agro,47.2687,8.4139,418,2026-12-27,2027-01-01
-agro-209,"Therwil",agro,47.5026,7.5393,307,2026-12-27,2027-01-01
-agro-216,"Ins",agro,46.9982,7.1212,450,2026-12-27,2026-12-31
-agro-220,"Wädenswil Sandhof",agro,47.2204,8.6672,490,2026-12-27,2026-12-31
-agro-23,"Leytron",agro,46.1855,7.2211,505,2026-12-27,2027-01-01
-agro-342,"Martigny Maître Ambroise",agro,46.1461,7.0357,,2026-12-27,2026-12-31
-agro-343,"Saxon Les Charbonnets",agro,46.1485,7.2023,695,2026-12-27,2026-12-31
-agro-344,"Fully Lettaz",agro,46.1275,7.112,459,2026-12-27,2026-12-31
-agro-345,"Saxon Marais neuf",agro,46.1457,7.1571,468,2026-12-27,2026-12-31
-agro-347,"Ardon Grande Brêche",agro,46.1933,7.2585,475,2026-12-27,2026-12-31
-agro-350,"Constantine, Lake Murten",agro,46.9176,7.0145,,2026-12-27,2026-12-31
-agro-351,"Vully Fichillien",agro,46.9455,7.0729,,2026-12-27,2026-12-31
-agro-352,"Praz, Lake Murten",agro,46.9533,7.0933,,2026-12-27,2026-12-31
-agro-353,"Vallamand, Lake Murten",agro,46.9296,7.0361,,2026-12-27,2026-12-31
-agro-354,"Vully Vau de Nant",agro,46.9611,7.1041,,2026-12-27,2026-12-31
-agro-361,"Cavigliano",agro,46.1815,8.7247,244,2026-12-27,2026-12-31
-agro-40,"Delley, Lake Neuchâtel",agro,46.9168,6.9677,500,2026-12-27,2027-01-01
-agro-56,"Fougères, Conthey",agro,46.2104,7.3046,480,2026-12-27,2027-01-01
-agro-78,"Amburnex, Vaud Jura",agro,46.5369,6.2158,1321,2026-12-27,2027-01-01
+agro-175,"Lindau ZH",agro,47.4459,8.6803,551,2026-12-27,2027-01-02
+agro-176,"Seengen, Lake Hallwil",agro,47.3155,8.2137,455,2026-12-27,2027-01-02
+agro-20,"Saxon",agro,46.1488,7.152,465,2026-12-27,2027-01-02
+agro-207,"Obfelden",agro,47.2687,8.4139,418,2026-12-27,2027-01-02
+agro-209,"Therwil",agro,47.5026,7.5393,307,2026-12-27,2027-01-02
+agro-216,"Ins",agro,46.9982,7.1212,450,2026-12-27,2027-01-01
+agro-220,"Wädenswil Sandhof",agro,47.2204,8.6672,490,2026-12-27,2027-01-02
+agro-23,"Leytron",agro,46.1855,7.2211,505,2026-12-27,2027-01-02
+agro-342,"Martigny Maître Ambroise",agro,46.1461,7.0357,,2026-12-27,2027-01-01
+agro-343,"Saxon Les Charbonnets",agro,46.1485,7.2023,695,2026-12-27,2027-01-01
+agro-344,"Fully Lettaz",agro,46.1275,7.112,459,2026-12-27,2027-01-01
+agro-345,"Saxon Marais neuf",agro,46.1457,7.1571,468,2026-12-27,2027-01-01
+agro-347,"Ardon Grande Brêche",agro,46.1933,7.2585,475,2026-12-27,2027-01-01
+agro-350,"Constantine, Lake Murten",agro,46.9176,7.0145,,2026-12-27,2027-01-01
+agro-351,"Vully Fichillien",agro,46.9455,7.0729,,2026-12-27,2027-01-01
+agro-352,"Praz, Lake Murten",agro,46.9533,7.0933,,2026-12-27,2027-01-01
+agro-353,"Vallamand, Lake Murten",agro,46.9296,7.0361,,2026-12-27,2027-01-01
+agro-354,"Vully Vau de Nant",agro,46.9611,7.1041,,2026-12-27,2027-01-01
+agro-361,"Cavigliano",agro,46.1815,8.7247,244,2026-12-27,2027-01-01
+agro-40,"Delley, Lake Neuchâtel",agro,46.9168,6.9677,500,2026-12-27,2027-01-02
+agro-56,"Fougères, Conthey",agro,46.2104,7.3046,480,2026-12-27,2027-01-02
+agro-78,"Amburnex, Vaud Jura",agro,46.5369,6.2158,1321,2026-12-27,2027-01-02
 agro-81,"Vispertal",agro,46.2803,7.8847,725,2026-12-27,2027-01-01
-aletsch-bellwald,"Bellwald Fleschen",fluggruppe-aletsch.ch,46.441833,8.168,2076,2026-12-27,2027-01-01
-aletsch-bitsch,"Bitsch",fluggruppe-aletsch.ch,46.3339,8.0162,701,2026-12-27,2027-01-01
-aletsch-chaeserstatt,"Ernen Chäserstatt",fluggruppe-aletsch.ch,46.408167,8.173333,1764,2026-12-27,2027-01-01
-aletsch-grimsel,"Grimselpass",fluggruppe-aletsch.ch,46.561833,8.337833,2157,2026-12-27,2027-01-01
-aletsch-jeizinen,"Jeizinen Bergstation",fluggruppe-aletsch.ch,46.326333,7.723,1507,2026-12-27,2027-01-01
-aletsch-klaena,"Rosswald Klaena",fluggruppe-aletsch.ch,46.3135,8.0632,2345,2026-12-27,2027-01-01
-aletsch-ried-brig,"Ried Brig Feuerwehrdepot",fluggruppe-aletsch.ch,46.314833,8.010333,879,2026-12-27,2027-01-01
-aletsch-ritzingerfeld,"Ritzingerfeld Landeplatz",fluggruppe-aletsch.ch,46.4613,8.2285,1354,2026-12-27,2027-01-01
-aletsch-rothorli,"Visperterminen Rothorli",fluggruppe-aletsch.ch,46.25,7.937833,2314,2026-12-27,2027-01-01
-aletsch-susten,"Susten Landeplatz",fluggruppe-aletsch.ch,46.3079,7.654,620,2026-12-27,2027-01-01
-arpa-573,"Colico",arpa,46.13814,9.38469,229,2026-12-27,2027-01-01
-arpa-646,"Como Villa Gallia",arpa,45.81503,9.06697,201,2026-12-27,2027-01-01
+aletsch-bellwald,"Bellwald Fleschen",fluggruppe-aletsch.ch,46.441833,8.168,2076,2026-12-27,2027-01-02
+aletsch-bitsch,"Bitsch",fluggruppe-aletsch.ch,46.3339,8.0162,701,2026-12-27,2027-01-02
+aletsch-chaeserstatt,"Ernen Chäserstatt",fluggruppe-aletsch.ch,46.408167,8.173333,1764,2026-12-27,2027-01-02
+aletsch-grimsel,"Grimselpass",fluggruppe-aletsch.ch,46.561833,8.337833,2157,2026-12-27,2027-01-02
+aletsch-jeizinen,"Jeizinen Bergstation",fluggruppe-aletsch.ch,46.326333,7.723,1507,2026-12-27,2027-01-02
+aletsch-klaena,"Rosswald Klaena",fluggruppe-aletsch.ch,46.3135,8.0632,2345,2026-12-27,2027-01-02
+aletsch-ried-brig,"Ried Brig Feuerwehrdepot",fluggruppe-aletsch.ch,46.314833,8.010333,879,2026-12-27,2027-01-02
+aletsch-ritzingerfeld,"Ritzingerfeld Landeplatz",fluggruppe-aletsch.ch,46.4613,8.2285,1354,2026-12-27,2027-01-02
+aletsch-rothorli,"Visperterminen Rothorli",fluggruppe-aletsch.ch,46.25,7.937833,2314,2026-12-27,2027-01-02
+aletsch-susten,"Susten Landeplatz",fluggruppe-aletsch.ch,46.3079,7.654,620,2026-12-27,2027-01-02
+arpa-573,"Colico",arpa,46.13814,9.38469,229,2026-12-27,2027-01-02
+arpa-646,"Como Villa Gallia",arpa,45.81503,9.06697,201,2026-12-27,2027-01-02
 arpa-679,"Valmadrera",arpa,45.8422,9.3517,247,2026-12-27,2027-01-01
-arpa-706,"Lecco",arpa,45.86375,9.39995,272,2026-12-27,2027-01-01
-burnair-2,"Montoz",burnair.ch,47.2086,7.21784,1328,2026-12-27,2027-01-01
-burnair-4,"Grund",burnair.ch,46.619611,8.029703,627,2026-12-27,2027-01-01
-burnair-6,"Kronberg",burnair.ch,47.291599,9.329146,1644,2026-12-27,2027-01-01
-club-agno,"Agno sailing club (webcam)",club,45.9929,8.8979,272,2026-12-27,2027-01-01
-club-ascona,"Yacht Club Ascona",club,46.1527,8.7745,195,2026-12-28,2027-01-01
-club-auvernier,"Auvernier sailing club",club,46.9757,6.879,430,2026-12-27,2027-01-01
-club-bonistock,"Bonistock above Melchsee",club,46.7779,8.2904,2160,2026-12-28,2027-01-01
-club-bottighofen,"Bottighofen harbour",club,47.6444,9.2097,396,2026-12-27,2027-01-01
-club-cham,"Cham sailing club (webcam)",club,47.18,8.4683,414,2026-12-28,2026-12-31
-club-davos,"Davos sailing and surf club",club,46.817,9.856,1560,2026-12-28,2027-01-01
-club-erlach,"Erlach harbour",club,47.0445,7.1,434,2026-12-27,2027-01-01
-club-estavayer,"Estavayer harbour",club,46.8503,6.8388,430,2026-12-27,2027-01-01
-club-faoug,"Faoug, Lake Murten",club,46.91,7.074,434,2026-12-27,2027-01-01
-club-frutt,"Melchsee-Frutt, Melchsee",club,46.7741,8.2695,1920,2026-12-28,2027-01-01
-club-gunten,"Gunten, Lake Thun (webcam)",club,46.7125,7.699,560,2026-12-27,2027-01-01
-club-hilterfingen,"Hilterfingen sailing school (webcam)",club,46.734,7.6604,560,2026-12-27,2027-01-01
-club-horgen,"Horgen lake rescue, Lake Zurich",club,47.2677,8.5903,415,2026-12-28,2027-01-01
-club-ipsach,"Ipsach water sports centre",club,47.1165,7.2285,440,2026-12-27,2027-01-01
-club-ipsachdorf,"Ipsach village",club,47.1135,7.235,450,2026-12-27,2027-01-01
-club-lugano,"Lugano sailing club",club,46.0028,8.9621,272,2026-12-27,2027-01-01
-club-moerigen,"Mörigen harbour",club,47.0875,7.205,435,2026-12-27,2027-01-01
-club-petersinsel,"St. Petersinsel",club,47.069,7.137,440,2026-12-27,2027-01-01
-club-radolfzell,"Yacht club Radolfzell, harbour entrance, Untersee (DE)",club,47.7363,8.9628,396,2026-12-28,2027-01-01
-club-sisikon,"Sisikon harbour",club,46.9521,8.6206,436,2026-12-27,2027-01-01
-club-sscl,"Tiefenwinkel, surf club Liechtenstein, Walensee",club,47.1157,9.1867,420,2026-12-28,2027-01-01
-club-thalwil,"Thalwil sailing club (webcam)",club,47.2983,8.5658,406,2026-12-27,2027-01-01
-club-thun,"Thun Strandbad, Windsurfclub Thun",club,46.7399,7.635,562,2026-12-27,2027-01-01
-club-twann,"Twann",club,47.0935,7.1565,433,2026-12-27,2027-01-01
-club-vingelz,"Vingelz, Lake Biel",club,47.1314,7.2197,488,2026-12-27,2027-01-01
-club-zug,"Yacht Club Zug",club,47.1723,8.5049,417,2026-12-27,2027-01-01
-cwop-AR205,"Feldkirch (AT)",cwop,47.2628,9.6,460,2026-12-27,2027-01-01
-cwop-AS475,"Kirchlindach",cwop,46.976,7.4238,545,2026-12-27,2027-01-01
-cwop-AT524,"Oftringen",cwop,47.3053,7.9455,436,2026-12-27,2027-01-01
-cwop-AT546,"Tägerwilen, Lake Constance",cwop,47.6522,9.1315,435,2026-12-27,2027-01-01
-cwop-AU484,"Thüringen (AT)",cwop,47.1987,9.7533,539,2026-12-27,2027-01-01
-cwop-AV048,"Samstagern",cwop,47.1682,8.678,932,2026-12-27,2027-01-01
-cwop-AV070,"Rothrist",cwop,47.2987,7.8858,461,2026-12-27,2027-01-01
+arpa-706,"Lecco",arpa,45.86375,9.39995,272,2026-12-27,2027-01-02
+burnair-2,"Montoz",burnair.ch,47.2086,7.21784,1328,2026-12-27,2027-01-02
+burnair-4,"Grund",burnair.ch,46.619611,8.029703,627,2026-12-27,2027-01-02
+burnair-6,"Kronberg",burnair.ch,47.291599,9.329146,1644,2026-12-27,2027-01-02
+club-agno,"Agno sailing club (webcam)",club,45.9929,8.8979,272,2026-12-27,2027-01-02
+club-ascona,"Yacht Club Ascona",club,46.1527,8.7745,195,2026-12-28,2027-01-02
+club-auvernier,"Auvernier sailing club",club,46.9757,6.879,430,2026-12-27,2027-01-02
+club-bonistock,"Bonistock above Melchsee",club,46.7779,8.2904,2160,2026-12-28,2027-01-02
+club-bottighofen,"Bottighofen harbour",club,47.6444,9.2097,396,2026-12-27,2027-01-02
+club-cham,"Cham sailing club (webcam)",club,47.18,8.4683,414,2026-12-28,2027-01-01
+club-davos,"Davos sailing and surf club",club,46.817,9.856,1560,2026-12-28,2027-01-02
+club-erlach,"Erlach harbour",club,47.0445,7.1,434,2026-12-27,2027-01-02
+club-estavayer,"Estavayer harbour",club,46.8503,6.8388,430,2026-12-27,2027-01-02
+club-faoug,"Faoug, Lake Murten",club,46.91,7.074,434,2026-12-27,2027-01-02
+club-frutt,"Melchsee-Frutt, Melchsee",club,46.7741,8.2695,1920,2026-12-28,2027-01-02
+club-gunten,"Gunten, Lake Thun (webcam)",club,46.7125,7.699,560,2026-12-27,2027-01-02
+club-hilterfingen,"Hilterfingen sailing school (webcam)",club,46.734,7.6604,560,2026-12-27,2027-01-02
+club-horgen,"Horgen lake rescue, Lake Zurich",club,47.2677,8.5903,415,2026-12-28,2027-01-02
+club-ipsach,"Ipsach water sports centre",club,47.1165,7.2285,440,2026-12-27,2027-01-02
+club-ipsachdorf,"Ipsach village",club,47.1135,7.235,450,2026-12-27,2027-01-02
+club-lugano,"Lugano sailing club",club,46.0028,8.9621,272,2026-12-27,2027-01-02
+club-moerigen,"Mörigen harbour",club,47.0875,7.205,435,2026-12-27,2027-01-02
+club-petersinsel,"St. Petersinsel",club,47.069,7.137,440,2026-12-27,2027-01-02
+club-radolfzell,"Yacht club Radolfzell, harbour entrance, Untersee (DE)",club,47.7363,8.9628,396,2026-12-28,2027-01-02
+club-sisikon,"Sisikon harbour",club,46.9521,8.6206,436,2026-12-27,2027-01-02
+club-sscl,"Tiefenwinkel, surf club Liechtenstein, Walensee",club,47.1157,9.1867,420,2026-12-28,2027-01-02
+club-thalwil,"Thalwil sailing club (webcam)",club,47.2983,8.5658,406,2026-12-27,2027-01-02
+club-thun,"Thun Strandbad, Windsurfclub Thun",club,46.7399,7.635,562,2026-12-27,2027-01-02
+club-twann,"Twann",club,47.0935,7.1565,433,2026-12-27,2027-01-02
+club-vingelz,"Vingelz, Lake Biel",club,47.1314,7.2197,488,2026-12-27,2027-01-02
+club-zug,"Yacht Club Zug",club,47.1723,8.5049,417,2026-12-27,2027-01-02
+cwop-AR205,"Feldkirch (AT)",cwop,47.2628,9.6,460,2026-12-27,2027-01-02
+cwop-AS475,"Kirchlindach",cwop,46.976,7.4238,545,2026-12-27,2027-01-02
+cwop-AT524,"Oftringen",cwop,47.3053,7.9455,436,2026-12-27,2027-01-02
+cwop-AT546,"Tägerwilen, Lake Constance",cwop,47.6522,9.1315,435,2026-12-27,2027-01-02
+cwop-AU484,"Thüringen (AT)",cwop,47.1987,9.7533,539,2026-12-27,2027-01-02
+cwop-AV048,"Samstagern",cwop,47.1682,8.678,932,2026-12-27,2027-01-02
+cwop-AV070,"Rothrist",cwop,47.2987,7.8858,461,2026-12-27,2027-01-02
 cwop-AV213,"Clerval (FR)",cwop,47.3878,6.56,460,2026-12-27,2027-01-01
-cwop-AV653,"Vouvry, Rhone mouth",cwop,46.3527,6.9322,385,2026-12-27,2027-01-01
-cwop-AW699,"Feldkirch (AT)",cwop,47.2463,9.5892,442,2026-12-27,2027-01-01
-cwop-C3619,"Neftenbach",cwop,47.5167,8.6667,450,2026-12-27,2027-01-01
-cwop-C5455,"Rüti ZH",cwop,47.2653,8.8705,548,2026-12-27,2027-01-01
-cwop-D0224,"La Neuveville, Lake Biel",cwop,47.0638,7.0912,445,2026-12-27,2027-01-01
-cwop-D0499,"Marsens, Lake Gruyère",cwop,46.6558,7.0585,767,2026-12-27,2027-01-01
-cwop-D2817,"Disentis (Culmatsch)",cwop,46.6755,8.7512,1440,2026-12-27,2027-01-01
-cwop-D4725,"Vuisternens",cwop,46.636,6.9077,906,2026-12-27,2027-01-01
-cwop-D5623,"Zürich Wiedikon",cwop,47.3638,8.5168,430,2026-12-27,2027-01-01
-cwop-D7013,"Todtnau (DE)",cwop,47.8433,7.9283,804,2026-12-27,2027-01-01
-cwop-D7744,"Ebmatingen",cwop,47.343,8.6538,625,2026-12-27,2027-01-01
-cwop-D9758,"Unterwasser",cwop,47.1997,9.3055,960,2026-12-27,2027-01-01
-cwop-E1870,"Villars-sur-Ollon",cwop,46.2978,7.055,1350,2026-12-27,2027-01-01
-cwop-E5414,"Saint-George",cwop,46.51,6.27,891,2026-12-27,2027-01-01
-cwop-E5506,"Landser (FR)",cwop,47.6845,7.3958,280,2026-12-27,2027-01-01
-cwop-E6511,"Flamatt, Sense valley",cwop,46.8908,7.3805,672,2026-12-27,2027-01-01
-cwop-E7909,"Kleinbösingen",cwop,46.9017,7.1887,523,2026-12-27,2027-01-01
-cwop-E8665,"Badenweiler (DE)",cwop,47.8083,7.6745,345,2026-12-27,2027-01-01
-cwop-E8728,"Wettswil",cwop,47.3388,8.4782,595,2026-12-27,2027-01-01
-cwop-F1587,"Buttwil",cwop,47.2638,8.3017,723,2026-12-27,2027-01-01
-cwop-F1932,"Bad Bellingen (DE)",cwop,47.7353,7.555,240,2026-12-27,2027-01-01
-cwop-F3899,"Dürrenäsch",cwop,47.3147,8.1702,610,2026-12-27,2027-01-01
-cwop-F5773,"Pieterlen",cwop,47.1745,7.327,693,2026-12-27,2027-01-01
-cwop-F6151,"Lörrach (DE)",cwop,47.6032,7.6615,291,2026-12-27,2027-01-01
-cwop-F7733,"Littau, Lucerne",cwop,47.0531,8.2551,467,2026-12-27,2027-01-01
-cwop-G2294,"Breitenbach",cwop,47.4112,7.545,390,2026-12-27,2027-01-01
-cwop-G3041,"Claro",cwop,46.2642,8.9982,255,2026-12-27,2027-01-01
-cwop-G3042,"Lumino",cwop,46.2272,9.0442,241,2026-12-27,2027-01-01
-cwop-G5441,"Cugnasco",cwop,46.1795,8.9002,400,2026-12-27,2027-01-01
-cwop-G5524,"Boniswil, Lake Hallwil",cwop,47.3077,8.1935,450,2026-12-27,2027-01-01
-cwop-G6548,"Gampel",cwop,46.3152,7.7478,631,2026-12-27,2027-01-01
-cwop-G7817,"Bonneville (FR)",cwop,46.08,6.4042,471,2026-12-28,2027-01-01
-dwd-01013,"Dogern, Rhine (DE)",dwd,47.6026,8.1697,309,2026-12-28,2027-01-01
-dwd-01490,"Friedrichshafen (DE)",dwd,47.6454,9.4795,394,2026-12-28,2027-01-01
-dwd-02712,"Konstanz (DE)",dwd,47.6952,9.1307,428,2026-12-28,2027-01-01
-dwd-06099,"Gailingen, Rhine (DE)",dwd,47.702,8.7318,449,2026-12-28,2027-01-01
-dwd-06102,"Lindau lake station (DE)",dwd,47.5396,9.6843,397,2026-12-28,2027-01-01
-dwd-06107,"Sipplingen above the lake (DE)",dwd,47.8076,9.1035,703,2026-12-28,2027-01-01
-eawag-1073,"Ägerisee",eawag,47.12486,8.60855,724,2026-12-27,2027-01-01
-eawag-1437,"University of Lausanne, Dorigny",eawag,46.52539,6.57895,400,2026-12-27,2027-01-01
-eawag-459,"LéXPLORE platform, Lake Geneva",eawag,46.5,6.67,372,2026-12-27,2027-01-01
-eawag-932,"Greifensee platform",eawag,47.366,8.665,435,2026-12-27,2027-01-01
-ffvl-100,"La Kouzna",ffvl.fr,45.787317,6.696828,1890,2026-12-27,2027-01-01
-ffvl-101,"Le Mont Chery",ffvl.fr,46.168098,6.64639,1794,2026-12-27,2027-01-01
-ffvl-117,"Mont Lachat",ffvl.fr,45.958698,6.4772,2019,2026-12-27,2027-01-01
-ffvl-1430,"Ney",ffvl.fr,46.731962,5.893342,700,2026-12-27,2027-01-01
+cwop-AV653,"Vouvry, Rhone mouth",cwop,46.3527,6.9322,385,2026-12-27,2027-01-02
+cwop-AW699,"Feldkirch (AT)",cwop,47.2463,9.5892,442,2026-12-27,2027-01-02
+cwop-C3619,"Neftenbach",cwop,47.5167,8.6667,450,2026-12-27,2027-01-02
+cwop-C5455,"Rüti ZH",cwop,47.2653,8.8705,548,2026-12-27,2027-01-02
+cwop-D0224,"La Neuveville, Lake Biel",cwop,47.0638,7.0912,445,2026-12-27,2027-01-02
+cwop-D0499,"Marsens, Lake Gruyère",cwop,46.6558,7.0585,767,2026-12-27,2027-01-02
+cwop-D2817,"Disentis (Culmatsch)",cwop,46.6755,8.7512,1440,2026-12-27,2027-01-02
+cwop-D4725,"Vuisternens",cwop,46.636,6.9077,906,2026-12-27,2027-01-02
+cwop-D5623,"Zürich Wiedikon",cwop,47.3638,8.5168,430,2026-12-27,2027-01-02
+cwop-D7013,"Todtnau (DE)",cwop,47.8433,7.9283,804,2026-12-27,2027-01-02
+cwop-D7744,"Ebmatingen",cwop,47.343,8.6538,625,2026-12-27,2027-01-02
+cwop-D9758,"Unterwasser",cwop,47.1997,9.3055,960,2026-12-27,2027-01-02
+cwop-E1870,"Villars-sur-Ollon",cwop,46.2978,7.055,1350,2026-12-27,2027-01-02
+cwop-E5414,"Saint-George",cwop,46.51,6.27,891,2026-12-27,2027-01-02
+cwop-E5506,"Landser (FR)",cwop,47.6845,7.3958,280,2026-12-27,2027-01-02
+cwop-E6511,"Flamatt, Sense valley",cwop,46.8908,7.3805,672,2026-12-27,2027-01-02
+cwop-E7909,"Kleinbösingen",cwop,46.9017,7.1887,523,2026-12-27,2027-01-02
+cwop-E8665,"Badenweiler (DE)",cwop,47.8083,7.6745,345,2026-12-27,2027-01-02
+cwop-E8728,"Wettswil",cwop,47.3388,8.4782,595,2026-12-27,2027-01-02
+cwop-F1587,"Buttwil",cwop,47.2638,8.3017,723,2026-12-27,2027-01-02
+cwop-F1932,"Bad Bellingen (DE)",cwop,47.7353,7.555,240,2026-12-27,2027-01-02
+cwop-F3899,"Dürrenäsch",cwop,47.3147,8.1702,610,2026-12-27,2027-01-02
+cwop-F5773,"Pieterlen",cwop,47.1745,7.327,693,2026-12-27,2027-01-02
+cwop-F6151,"Lörrach (DE)",cwop,47.6032,7.6615,291,2026-12-27,2027-01-02
+cwop-F7733,"Littau, Lucerne",cwop,47.0531,8.2551,467,2026-12-27,2027-01-02
+cwop-G2294,"Breitenbach",cwop,47.4112,7.545,390,2026-12-27,2027-01-02
+cwop-G3041,"Claro",cwop,46.2642,8.9982,255,2026-12-27,2027-01-02
+cwop-G3042,"Lumino",cwop,46.2272,9.0442,241,2026-12-27,2027-01-02
+cwop-G5441,"Cugnasco",cwop,46.1795,8.9002,400,2026-12-27,2027-01-02
+cwop-G5524,"Boniswil, Lake Hallwil",cwop,47.3077,8.1935,450,2026-12-27,2027-01-02
+cwop-G6548,"Gampel",cwop,46.3152,7.7478,631,2026-12-27,2027-01-02
+cwop-G7817,"Bonneville (FR)",cwop,46.08,6.4042,471,2026-12-28,2027-01-02
+dwd-01013,"Dogern, Rhine (DE)",dwd,47.6026,8.1697,309,2026-12-28,2027-01-02
+dwd-01490,"Friedrichshafen (DE)",dwd,47.6454,9.4795,394,2026-12-28,2027-01-02
+dwd-02712,"Konstanz (DE)",dwd,47.6952,9.1307,428,2026-12-28,2027-01-02
+dwd-06099,"Gailingen, Rhine (DE)",dwd,47.702,8.7318,449,2026-12-28,2027-01-02
+dwd-06102,"Lindau lake station (DE)",dwd,47.5396,9.6843,397,2026-12-28,2027-01-02
+dwd-06107,"Sipplingen above the lake (DE)",dwd,47.8076,9.1035,703,2026-12-28,2027-01-02
+eawag-1073,"Ägerisee",eawag,47.12486,8.60855,724,2026-12-27,2027-01-02
+eawag-1437,"University of Lausanne, Dorigny",eawag,46.52539,6.57895,400,2026-12-27,2027-01-02
+eawag-459,"LéXPLORE platform, Lake Geneva",eawag,46.5,6.67,372,2026-12-27,2027-01-02
+eawag-932,"Greifensee platform",eawag,47.366,8.665,435,2026-12-27,2027-01-02
+ffvl-100,"La Kouzna",ffvl.fr,45.787317,6.696828,1890,2026-12-27,2027-01-02
+ffvl-101,"Le Mont Chery",ffvl.fr,46.168098,6.64639,1794,2026-12-27,2027-01-02
+ffvl-117,"Mont Lachat",ffvl.fr,45.958698,6.4772,2019,2026-12-27,2027-01-02
+ffvl-1430,"Ney",ffvl.fr,46.731962,5.893342,700,2026-12-27,2027-01-02
 ffvl-148,"Mont Vouillot",ffvl.fr,47.073101,6.6044,1109,2026-12-27,2026-12-31
-ffvl-1595,"Petit Mont Rond",ffvl.fr,46.3586,6.0183,1533,2026-12-27,2027-01-01
-ffvl-167,"Salève crêts - FFVL",ffvl.fr,46.128101,6.17333,1270,2026-12-27,2027-01-01
-ffvl-186,"La Bourgeoise",ffvl.fr,46.115164,6.720236,1775,2026-12-27,2027-01-01
-ffvl-2070,"Salève - télphérique",ffvl.fr,46.15473,6.194037,1113,2026-12-27,2027-01-01
-ffvl-2104,"Salève Atterro",ffvl.fr,46.1607,6.156362,432,2026-12-27,2027-01-01
-ffvl-2145,"Les Carroz d'Araches",ffvl.fr,46.030344,6.669814,1850,2026-12-27,2027-01-01
-ffvl-2184,"Mieussy Atterro",ffvl.fr,46.130947,6.526611,593,2026-12-27,2027-01-01
-ffvl-2199,"Maîche",ffvl.fr,47.24988,6.743547,745,2026-12-27,2027-01-01
-ffvl-2213,"Cordon",ffvl.fr,45.912908,6.570822,1785,2026-12-27,2027-01-01
-ffvl-2309,"Salève crêts - déco",ffvl.fr,46.129805,6.171292,1258,2026-12-27,2027-01-01
-ffvl-2347,"Les Brasses",ffvl.fr,46.167213,6.444729,1413,2026-12-27,2027-01-01
-ffvl-2348,"Longevilles",ffvl.fr,46.750002,6.344153,1310,2026-12-27,2027-01-01
-ffvl-2482,"Pointe Pelluaz",ffvl.fr,46.338348,6.716776,1870,2026-12-27,2027-01-01
-ffvl-2484,"Agy Plane",ffvl.fr,46.085713,6.611514,1257,2026-12-27,2027-01-01
-ffvl-2521,"Le Prarion 1850m",ffvl.fr,45.884285,6.748265,1865,2026-12-27,2027-01-01
-ffvl-2564,"Septmoncel ",ffvl.fr,46.371656,5.900018,1050,2026-12-27,2027-01-01
-ffvl-26,"Plateau des Saix",ffvl.fr,46.053902,6.69778,1619,2026-12-27,2027-01-01
-ffvl-2608,"Saint-Prex Léman",ffvl.fr,46.46879,6.448077,370,2026-12-27,2027-01-01
-ffvl-2810,"Vesancières",ffvl.fr,46.3678,6.0803,1272,2026-12-27,2027-01-01
-ffvl-2816,"Mont Mourex",ffvl.fr,46.340997,6.105345,748,2026-12-27,2027-01-01
-ffvl-2839,"St Genis Pouilly",ffvl.fr,46.259055,6.022933,462,2026-12-27,2027-01-01
-ffvl-2963,"Frenelots",ffvl.fr,47.060337,6.638476,939,2026-12-27,2027-01-01
-ffvl-2991,"Meix Musy Parking",ffvl.fr,47.0391,6.668825,1051,2026-12-27,2027-01-01
-ffvl-32,"Mieussy",ffvl.fr,46.144001,6.54758,1669,2026-12-27,2027-01-01
-ffvl-3323,"Pic de l'Aigle",ffvl.fr,46.615154,5.902481,954,2026-12-27,2027-01-01
-ffvl-3364,"Échevannes",ffvl.fr,47.067369,6.234592,701,2026-12-27,2027-01-01
-ffvl-3375,"Val d'Illiez",ffvl.fr,46.193857,6.869561,1481,2026-12-27,2027-01-01
-ffvl-3418,"La Soulce",ffvl.fr,47.310748,7.290744,967,2026-12-27,2027-01-01
-ffvl-3494,"CMPG - Segny",ffvl.fr,46.304626,6.081486,496,2026-12-27,2027-01-01
-ffvl-3567,"Le Linleu",ffvl.fr,46.310848,6.825483,1773,2026-12-27,2027-01-01
-ffvl-3569,"Crozet atterro",ffvl.fr,46.27818,6.01675,529,2026-12-27,2027-01-01
-ffvl-3636,"Le Morclan",ffvl.fr,46.274697,6.861545,1866,2026-12-29,2026-12-31
-ffvl-3708,"Anglettaz",ffvl.fr,45.960297,6.240989,1525,2026-12-27,2027-01-01
-ffvl-3710,"Passy Plaine Batistock ",ffvl.fr,45.916285,6.706027,580,2026-12-27,2027-01-01
-ffvl-38,"Mont d'Or",ffvl.fr,46.72,6.35,1456,2026-12-27,2027-01-01
-ffvl-5026,"Brise vallée de Cham",ffvl.fr,45.9257,6.872883,1050,2026-12-27,2027-01-01
-ffvl-5027,"La Clusaz",ffvl.fr,45.890953,6.451751,1845,2026-12-27,2027-01-01
-ffvl-5047,"Col de Balme",ffvl.fr,46.02669,6.97005,2205,2026-12-27,2027-01-01
-ffvl-5091,"Col du Joly",ffvl.fr,45.785,6.6739,2005,2026-12-27,2027-01-01
-ffvl-5093,"L'Etape",ffvl.fr,45.80284,6.71399,1476,2026-12-27,2027-01-01
-ffvl-5123,"Salève - la table",ffvl.fr,46.148377,6.188859,1196,2026-12-27,2027-01-01
-ffvl-87,"Grandes Platières",ffvl.fr,45.98394,6.722718,2470,2026-12-27,2027-01-01
-ffvl-94,"Planpraz déco",ffvl.fr,45.93663,6.852828,2020,2026-12-27,2027-01-01
-ffvl-95,"Plan de l’Aiguille",ffvl.fr,45.902581,6.883732,2102,2026-12-27,2027-01-01
-geo-11101,"Bregenz (AT)",geo,47.4992,9.7461,424,2026-12-28,2027-01-01
-geo-11105,"Feldkirch, GeoSphere (AT)",geo,47.2711,9.6097,,2026-12-28,2027-01-01
-geo-11299,"Rohrspitz, Lake Constance (AT)",geo,47.4972,9.63,395,2026-12-28,2027-01-01
-geo-11302,"Dornbirn (AT)",geo,47.4325,9.7256,,2026-12-28,2027-01-01
-gxaircom-08688C,"Zythus2",gxaircom.net,47.1742,8.44875,431,2026-12-27,2027-01-01
-holfuy-1020,"CVN - Nid-du-Crô",holfuy.com,46.9953,6.951,436,2026-12-27,2027-01-01
-holfuy-1059,"Mülkerblatte",holfuy.com,46.43485,7.4135,1935,2026-12-27,2027-01-01
-holfuy-1063,"Spiesshorn ",holfuy.com,47.82717,8.03332,1315,2026-12-27,2027-01-01
-holfuy-1072,"Vogelberg ",holfuy.com,47.36738,7.68049,1198,2026-12-27,2027-01-01
-holfuy-1083,"Flums Landeplatz",holfuy.com,47.0891,9.35253,444,2026-12-27,2027-01-01
-holfuy-1086,"Chalais",holfuy.com,46.27358,7.51213,520,2026-12-27,2027-01-01
-holfuy-1124,"CCS",holfuy.com,47.36974,7.71052,1050,2026-12-27,2027-01-01
-holfuy-1125,"Schwyberg",holfuy.com,46.67731,7.26095,1619,2026-12-27,2027-01-01
-holfuy-1147,"Bellalui CVLCMA",holfuy.com,46.3441,7.48619,2515,2026-12-27,2027-01-01
-holfuy-1152,"Dreibündenstein",holfuy.com,46.80436,9.49516,2173,2026-12-27,2027-01-01
-holfuy-1156,"MFV Alpin - Grins",holfuy.com,47.14238,10.53094,1000,2026-12-27,2027-01-01
-holfuy-1158,"Prabé",holfuy.com,46.28328,7.34929,2040,2026-12-27,2027-01-01
-holfuy-1164,"ZFC: Landing ",holfuy.com,46.02643,7.74961,2600,2026-12-27,2027-01-01
-holfuy-1169,"Mijoux (Décollage)",holfuy.com,46.366677,6.010971,1323,2026-12-27,2027-01-01
-holfuy-1196,"Creux-de-Genthod",holfuy.com,46.2623,6.1662,372,2026-12-27,2027-01-01
-holfuy-1220,"Überlingen surf club (DE)",holfuy.com,47.75013,9.19349,405,2026-12-28,2027-01-01
-holfuy-1221,"Stockberg",holfuy.com,47.22443,9.23846,1510,2026-12-27,2027-01-01
-holfuy-1226,"Corgémont",holfuy.com,47.17319,7.13816,1120,2026-12-27,2027-01-01
-holfuy-1235,"Fréterette",holfuy.com,46.45487,6.17989,1000,2026-12-27,2027-01-01
-holfuy-1236,"Meilleret",holfuy.com,46.33336,7.12125,1950,2026-12-27,2027-01-01
-holfuy-1278,"La Roche Devant ",holfuy.com,46.93165,6.74875,1370,2026-12-27,2027-01-01
-holfuy-1279,"Tête-de-Ran",holfuy.com,47.05408,6.8533,1422,2026-12-27,2027-01-01
-holfuy-1280,"La Robella",holfuy.com,46.86987,6.54702,1360,2026-12-27,2027-01-01
-holfuy-1285,"Anzère, Chamossaire",holfuy.com,46.317673,7.384004,2575,2026-12-27,2027-01-01
-holfuy-1287,"ZFC: Kl. Matterhorn",holfuy.com,45.93336,7.7316,3800,2026-12-27,2027-01-01
-holfuy-1291,"Bürchen Mällig",holfuy.com,46.24645,7.80201,2780,2026-12-27,2027-01-01
+ffvl-1595,"Petit Mont Rond",ffvl.fr,46.3586,6.0183,1533,2026-12-27,2027-01-02
+ffvl-167,"Salève crêts - FFVL",ffvl.fr,46.128101,6.17333,1270,2026-12-27,2027-01-02
+ffvl-186,"La Bourgeoise",ffvl.fr,46.115164,6.720236,1775,2026-12-27,2027-01-02
+ffvl-2070,"Salève - télphérique",ffvl.fr,46.15473,6.194037,1113,2026-12-27,2027-01-02
+ffvl-2104,"Salève Atterro",ffvl.fr,46.1607,6.156362,432,2026-12-27,2027-01-02
+ffvl-2145,"Les Carroz d'Araches",ffvl.fr,46.030344,6.669814,1850,2026-12-27,2027-01-02
+ffvl-2184,"Mieussy Atterro",ffvl.fr,46.130947,6.526611,593,2026-12-27,2027-01-02
+ffvl-2199,"Maîche",ffvl.fr,47.24988,6.743547,745,2026-12-27,2027-01-02
+ffvl-2213,"Cordon",ffvl.fr,45.912908,6.570822,1785,2026-12-27,2027-01-02
+ffvl-2309,"Salève crêts - déco",ffvl.fr,46.129805,6.171292,1258,2026-12-27,2027-01-02
+ffvl-2347,"Les Brasses",ffvl.fr,46.167213,6.444729,1413,2026-12-27,2027-01-02
+ffvl-2348,"Longevilles",ffvl.fr,46.750002,6.344153,1310,2026-12-27,2027-01-02
+ffvl-2482,"Pointe Pelluaz",ffvl.fr,46.338348,6.716776,1870,2026-12-27,2027-01-02
+ffvl-2484,"Agy Plane",ffvl.fr,46.085713,6.611514,1257,2026-12-27,2027-01-02
+ffvl-2521,"Le Prarion 1850m",ffvl.fr,45.884285,6.748265,1865,2026-12-27,2027-01-02
+ffvl-2564,"Septmoncel ",ffvl.fr,46.371656,5.900018,1050,2026-12-27,2027-01-02
+ffvl-26,"Plateau des Saix",ffvl.fr,46.053902,6.69778,1619,2026-12-27,2027-01-02
+ffvl-2608,"Saint-Prex Léman",ffvl.fr,46.46879,6.448077,370,2026-12-27,2027-01-02
+ffvl-2810,"Vesancières",ffvl.fr,46.3678,6.0803,1272,2026-12-27,2027-01-02
+ffvl-2816,"Mont Mourex",ffvl.fr,46.340997,6.105345,748,2026-12-27,2027-01-02
+ffvl-2839,"St Genis Pouilly",ffvl.fr,46.259055,6.022933,462,2026-12-27,2027-01-02
+ffvl-2963,"Frenelots",ffvl.fr,47.060337,6.638476,939,2026-12-27,2027-01-02
+ffvl-2991,"Meix Musy Parking",ffvl.fr,47.0391,6.668825,1051,2026-12-27,2027-01-02
+ffvl-32,"Mieussy",ffvl.fr,46.144001,6.54758,1669,2026-12-27,2027-01-02
+ffvl-3323,"Pic de l'Aigle",ffvl.fr,46.615154,5.902481,954,2026-12-27,2027-01-02
+ffvl-3364,"Échevannes",ffvl.fr,47.067369,6.234592,701,2026-12-27,2027-01-02
+ffvl-3375,"Val d'Illiez",ffvl.fr,46.193857,6.869561,1481,2026-12-27,2027-01-02
+ffvl-3418,"La Soulce",ffvl.fr,47.310748,7.290744,967,2026-12-27,2027-01-02
+ffvl-3494,"CMPG - Segny",ffvl.fr,46.304626,6.081486,496,2026-12-27,2027-01-02
+ffvl-3567,"Le Linleu",ffvl.fr,46.310848,6.825483,1773,2026-12-27,2027-01-02
+ffvl-3569,"Crozet atterro",ffvl.fr,46.27818,6.01675,529,2026-12-27,2027-01-02
+ffvl-3636,"Le Morclan",ffvl.fr,46.274697,6.861545,1866,2026-12-29,2027-01-02
+ffvl-3708,"Anglettaz",ffvl.fr,45.960297,6.240989,1525,2026-12-27,2027-01-02
+ffvl-3710,"Passy Plaine Batistock ",ffvl.fr,45.916285,6.706027,580,2026-12-27,2027-01-02
+ffvl-38,"Mont d'Or",ffvl.fr,46.72,6.35,1456,2026-12-27,2027-01-02
+ffvl-5026,"Brise vallée de Cham",ffvl.fr,45.9257,6.872883,1050,2026-12-27,2027-01-02
+ffvl-5027,"La Clusaz",ffvl.fr,45.890953,6.451751,1845,2026-12-27,2027-01-02
+ffvl-5047,"Col de Balme",ffvl.fr,46.02669,6.97005,2205,2026-12-27,2027-01-02
+ffvl-5091,"Col du Joly",ffvl.fr,45.785,6.6739,2005,2026-12-27,2027-01-02
+ffvl-5093,"L'Etape",ffvl.fr,45.80284,6.71399,1476,2026-12-27,2027-01-02
+ffvl-5123,"Salève - la table",ffvl.fr,46.148377,6.188859,1196,2026-12-27,2027-01-02
+ffvl-87,"Grandes Platières",ffvl.fr,45.98394,6.722718,2470,2026-12-27,2027-01-02
+ffvl-94,"Planpraz déco",ffvl.fr,45.93663,6.852828,2020,2026-12-27,2027-01-02
+ffvl-95,"Plan de l’Aiguille",ffvl.fr,45.902581,6.883732,2102,2026-12-27,2027-01-02
+geo-11101,"Bregenz (AT)",geo,47.4992,9.7461,424,2026-12-28,2027-01-02
+geo-11105,"Feldkirch, GeoSphere (AT)",geo,47.2711,9.6097,,2026-12-28,2027-01-02
+geo-11299,"Rohrspitz, Lake Constance (AT)",geo,47.4972,9.63,395,2026-12-28,2027-01-02
+geo-11302,"Dornbirn (AT)",geo,47.4325,9.7256,,2026-12-28,2027-01-02
+gxaircom-08455C,"Darlux",gxaircom.net,46.6243,9.77983,2287,2027-01-01,2027-01-01
+gxaircom-08688C,"Zythus2",gxaircom.net,47.1742,8.44875,431,2026-12-27,2027-01-02
+holfuy-1020,"CVN - Nid-du-Crô",holfuy.com,46.9953,6.951,436,2026-12-27,2027-01-02
+holfuy-1059,"Mülkerblatte",holfuy.com,46.43485,7.4135,1935,2026-12-27,2027-01-02
+holfuy-1063,"Spiesshorn ",holfuy.com,47.82717,8.03332,1315,2026-12-27,2027-01-02
+holfuy-1072,"Vogelberg ",holfuy.com,47.36738,7.68049,1198,2026-12-27,2027-01-02
+holfuy-1083,"Flums Landeplatz",holfuy.com,47.0891,9.35253,444,2026-12-27,2027-01-02
+holfuy-1086,"Chalais",holfuy.com,46.27358,7.51213,520,2026-12-27,2027-01-02
+holfuy-1124,"CCS",holfuy.com,47.36974,7.71052,1050,2026-12-27,2027-01-02
+holfuy-1125,"Schwyberg",holfuy.com,46.67731,7.26095,1619,2026-12-27,2027-01-02
+holfuy-1147,"Bellalui CVLCMA",holfuy.com,46.3441,7.48619,2515,2026-12-27,2027-01-02
+holfuy-1152,"Dreibündenstein",holfuy.com,46.80436,9.49516,2173,2026-12-27,2027-01-02
+holfuy-1156,"MFV Alpin - Grins",holfuy.com,47.14238,10.53094,1000,2026-12-27,2027-01-02
+holfuy-1158,"Prabé",holfuy.com,46.28328,7.34929,2040,2026-12-27,2027-01-02
+holfuy-1164,"ZFC: Landing ",holfuy.com,46.02643,7.74961,2600,2026-12-27,2027-01-02
+holfuy-1169,"Mijoux (Décollage)",holfuy.com,46.366677,6.010971,1323,2026-12-27,2027-01-02
+holfuy-1196,"Creux-de-Genthod",holfuy.com,46.2623,6.1662,372,2026-12-27,2027-01-02
+holfuy-1220,"Überlingen surf club (DE)",holfuy.com,47.75013,9.19349,405,2026-12-28,2027-01-02
+holfuy-1221,"Stockberg",holfuy.com,47.22443,9.23846,1510,2026-12-27,2027-01-02
+holfuy-1226,"Corgémont",holfuy.com,47.17319,7.13816,1120,2026-12-27,2027-01-02
+holfuy-1235,"Fréterette",holfuy.com,46.45487,6.17989,1000,2026-12-27,2027-01-02
+holfuy-1236,"Meilleret",holfuy.com,46.33336,7.12125,1950,2026-12-27,2027-01-02
+holfuy-1278,"La Roche Devant ",holfuy.com,46.93165,6.74875,1370,2026-12-27,2027-01-02
+holfuy-1279,"Tête-de-Ran",holfuy.com,47.05408,6.8533,1422,2026-12-27,2027-01-02
+holfuy-1280,"La Robella",holfuy.com,46.86987,6.54702,1360,2026-12-27,2027-01-02
+holfuy-1285,"Anzère, Chamossaire",holfuy.com,46.317673,7.384004,2575,2026-12-27,2027-01-02
+holfuy-1287,"ZFC: Kl. Matterhorn",holfuy.com,45.93336,7.7316,3800,2026-12-27,2027-01-02
+holfuy-1291,"Bürchen Mällig",holfuy.com,46.24645,7.80201,2780,2026-12-27,2027-01-02
 holfuy-1292,"Chalet du Chef",holfuy.com,46.60039,6.25965,1277,2026-12-27,2027-01-01
-holfuy-1293,"Mauborget",holfuy.com,46.85442,6.61218,1180,2026-12-27,2026-12-31
-holfuy-1297,"Marnex",holfuy.com,46.36815,7.15426,1750,2026-12-27,2027-01-01
-holfuy-1298,"Moléson,Plan-Francey",holfuy.com,46.55661,7.02453,1529,2026-12-27,2027-01-01
-holfuy-1307,"Les Ruinettes",holfuy.com,46.09049,7.25181,2170,2026-12-27,2027-01-01
-holfuy-1325,"Tête de Roselette",holfuy.com,45.77782,6.68264,2115,2026-12-27,2027-01-01
-holfuy-1335,"Alpe Giumello",holfuy.com,46.04896,9.36183,1688,2026-12-27,2027-01-01
-holfuy-1340,"Tschenten",holfuy.com,46.49783,7.54069,2031,2026-12-27,2027-01-01
-holfuy-1372,"PREO",holfuy.com,46.2502,8.9829,1510,2026-12-27,2027-01-01
-holfuy-1388,"Wispile",holfuy.com,46.43714,7.29305,1939,2026-12-27,2027-01-01
-holfuy-1389,"Schnifis Ried",holfuy.com,47.209713,9.725665,600,2026-12-27,2027-01-01
-holfuy-1399,"Isleten Bachdelta",holfuy.com,46.9187,8.5961,436,2026-12-27,2027-01-01
-holfuy-1402,"Vieux Chateau",holfuy.com,46.4427,6.15906,1130,2026-12-27,2027-01-01
-holfuy-1423,"Jöchelspitze Rampe",holfuy.com,47.275109,10.364201,1768,2026-12-30,2027-01-01
-holfuy-1424,"Jöchelspitze Sommer",holfuy.com,47.276622,10.366922,1810,2026-12-27,2027-01-01
-holfuy-1430,"Birnberg",holfuy.com,47.62,8.42044,500,2026-12-27,2027-01-01
-holfuy-1448,"Fanas - Höreli",holfuy.com,47.00022,9.68466,1798,2026-12-27,2027-01-01
-holfuy-1470,"Evolène",holfuy.com,46.1067,7.50154,1390,2026-12-27,2027-01-01
-holfuy-1540,"Wankdorf",holfuy.com,46.963,7.46346,585,2026-12-27,2027-01-01
-holfuy-1547,"Arosa Weisshorn",holfuy.com,46.78927,9.63907,2650,2026-12-27,2027-01-01
-holfuy-1551,"Urnäsch",holfuy.com,47.3186,9.2801,909,2026-12-27,2027-01-01
+holfuy-1293,"Mauborget",holfuy.com,46.85442,6.61218,1180,2026-12-27,2027-01-01
+holfuy-1297,"Marnex",holfuy.com,46.36815,7.15426,1750,2026-12-27,2027-01-02
+holfuy-1298,"Moléson,Plan-Francey",holfuy.com,46.55661,7.02453,1529,2026-12-27,2027-01-02
+holfuy-1307,"Les Ruinettes",holfuy.com,46.09049,7.25181,2170,2026-12-27,2027-01-02
+holfuy-1325,"Tête de Roselette",holfuy.com,45.77782,6.68264,2115,2026-12-27,2027-01-02
+holfuy-1335,"Alpe Giumello",holfuy.com,46.04896,9.36183,1688,2026-12-27,2027-01-02
+holfuy-1340,"Tschenten",holfuy.com,46.49783,7.54069,2031,2026-12-27,2027-01-02
+holfuy-1372,"PREO",holfuy.com,46.2502,8.9829,1510,2026-12-27,2027-01-02
+holfuy-1388,"Wispile",holfuy.com,46.43714,7.29305,1939,2026-12-27,2027-01-02
+holfuy-1389,"Schnifis Ried",holfuy.com,47.209713,9.725665,600,2026-12-27,2027-01-02
+holfuy-1399,"Isleten Bachdelta",holfuy.com,46.9187,8.5961,436,2026-12-27,2027-01-02
+holfuy-1402,"Vieux Chateau",holfuy.com,46.4427,6.15906,1130,2026-12-27,2027-01-02
+holfuy-1423,"Jöchelspitze Rampe",holfuy.com,47.275109,10.364201,1768,2026-12-30,2027-01-02
+holfuy-1424,"Jöchelspitze Sommer",holfuy.com,47.276622,10.366922,1810,2026-12-27,2027-01-02
+holfuy-1430,"Birnberg",holfuy.com,47.62,8.42044,500,2026-12-27,2027-01-02
+holfuy-1448,"Fanas - Höreli",holfuy.com,47.00022,9.68466,1798,2026-12-27,2027-01-02
+holfuy-1470,"Evolène",holfuy.com,46.1067,7.50154,1390,2026-12-27,2027-01-02
+holfuy-1540,"Wankdorf",holfuy.com,46.963,7.46346,585,2026-12-27,2027-01-02
+holfuy-1547,"Arosa Weisshorn",holfuy.com,46.78927,9.63907,2650,2026-12-27,2027-01-02
+holfuy-1551,"Urnäsch",holfuy.com,47.3186,9.2801,909,2026-12-27,2027-01-02
 holfuy-1560,"Hohe Winde",holfuy.com,47.34323,7.582728,1204,2026-12-27,2026-12-28
-holfuy-1568,"Vercorin",holfuy.com,46.25958,7.52882,1290,2026-12-27,2027-01-01
-holfuy-1571,"Parpaner Rothorn",holfuy.com,46.74282,9.60307,2890,2026-12-27,2027-01-01
-holfuy-1572,"Brämabüel",holfuy.com,46.7806,9.84931,2491,2026-12-27,2027-01-01
-holfuy-1604,"Cry d'Err CVLCMA",holfuy.com,46.33628,7.47846,2269,2026-12-27,2027-01-01
-holfuy-1610,"Hintere Niedere ",holfuy.com,47.39915,9.94535,1695,2026-12-27,2027-01-01
-holfuy-1617,"Weissenstein - DCW",holfuy.com,47.25241,7.51048,1300,2026-12-27,2027-01-01
-holfuy-1621,"Monte Lema - CVLT",holfuy.com,46.04015,8.83098,1617,2026-12-27,2027-01-01
-holfuy-1625,"Blaser Swisslube AG",holfuy.com,47.01941,7.65471,596,2026-12-27,2027-01-01
-holfuy-1638,"ZFC: Riffelberg",holfuy.com,45.99124,7.74715,1620,2026-12-27,2027-01-01
-holfuy-1639,"ZFC: Rothorn South",holfuy.com,46.02067,7.79973,3040,2026-12-27,2027-01-01
-holfuy-1665,"Hohe Kugel",holfuy.com,47.33513,9.71573,1645,2026-12-27,2027-01-01
-holfuy-1668,"Madrisa Schaffürggli",holfuy.com,46.9177,9.87006,2372,2026-12-27,2027-01-01
-holfuy-1678,"Studnerberg",holfuy.com,47.1661,9.42391,1070,2026-12-27,2027-01-01
-holfuy-1681,"Brunni",holfuy.com,46.84248,8.41005,1863,2026-12-27,2027-01-01
-holfuy-1690,"Pfunds Startpl Kobl",holfuy.com,46.97166,10.49355,2100,2026-12-27,2027-01-01
-holfuy-1698,"Grabs Landeplatz",holfuy.com,47.17655,9.45543,446,2026-12-27,2027-01-01
-holfuy-1700,"Bargella",holfuy.com,47.141226,9.549284,1680,2026-12-27,2027-01-01
+holfuy-1568,"Vercorin",holfuy.com,46.25958,7.52882,1290,2026-12-27,2027-01-02
+holfuy-1571,"Parpaner Rothorn",holfuy.com,46.74282,9.60307,2890,2026-12-27,2027-01-02
+holfuy-1572,"Brämabüel",holfuy.com,46.7806,9.84931,2491,2026-12-27,2027-01-02
+holfuy-1604,"Cry d'Err CVLCMA",holfuy.com,46.33628,7.47846,2269,2026-12-27,2027-01-02
+holfuy-1610,"Hintere Niedere ",holfuy.com,47.39915,9.94535,1695,2026-12-27,2027-01-02
+holfuy-1617,"Weissenstein - DCW",holfuy.com,47.25241,7.51048,1300,2026-12-27,2027-01-02
+holfuy-1621,"Monte Lema - CVLT",holfuy.com,46.04015,8.83098,1617,2026-12-27,2027-01-02
+holfuy-1625,"Blaser Swisslube AG",holfuy.com,47.01941,7.65471,596,2026-12-27,2027-01-02
+holfuy-1638,"ZFC: Riffelberg",holfuy.com,45.99124,7.74715,1620,2026-12-27,2027-01-02
+holfuy-1639,"ZFC: Rothorn South",holfuy.com,46.02067,7.79973,3040,2026-12-27,2027-01-02
+holfuy-1665,"Hohe Kugel",holfuy.com,47.33513,9.71573,1645,2026-12-27,2027-01-02
+holfuy-1668,"Madrisa Schaffürggli",holfuy.com,46.9177,9.87006,2372,2026-12-27,2027-01-02
+holfuy-1678,"Studnerberg",holfuy.com,47.1661,9.42391,1070,2026-12-27,2027-01-02
+holfuy-1681,"Brunni",holfuy.com,46.84248,8.41005,1863,2026-12-27,2027-01-02
+holfuy-1690,"Pfunds Startpl Kobl",holfuy.com,46.97166,10.49355,2100,2026-12-27,2027-01-02
+holfuy-1698,"Grabs Landeplatz",holfuy.com,47.17655,9.45543,446,2026-12-27,2027-01-02
+holfuy-1700,"Bargella",holfuy.com,47.141226,9.549284,1680,2026-12-27,2027-01-02
 holfuy-1707,"Falkenflue",holfuy.com,46.82407,7.6367,1000,2026-12-27,2026-12-30
-holfuy-172,"Hohwacht",holfuy.com,47.375987,7.673607,1060,2026-12-27,2027-01-01
-holfuy-1769,"Lommiswil",holfuy.com,47.22327,7.46697,582,2026-12-27,2027-01-01
-holfuy-1771,"Stierenberg DC-Falk",holfuy.com,47.33171,7.64538,1038,2026-12-27,2027-01-01
-holfuy-1792,"ZFC: Schwarzsee ",holfuy.com,45.99088,7.71113,2576,2026-12-27,2027-01-01
-holfuy-1797,"Herlisberg",holfuy.com,47.19819,8.23307,736,2026-12-27,2027-01-01
-holfuy-1804,"Höhematte",holfuy.com,46.68572,7.85703,630,2026-12-27,2027-01-01
-holfuy-1805,"BRWD1",holfuy.com,46.9402,8.9987,1297,2026-12-27,2027-01-01
-holfuy-1808,"Amisbühl",holfuy.com,46.70258,7.82217,1315,2026-12-27,2027-01-01
-holfuy-1809,"Crap Sogn Gion",holfuy.com,46.8335,9.21457,2190,2026-12-27,2027-01-01
-holfuy-1812,"Rigi Scheidegg Arche",holfuy.com,47.02748,8.52025,1655,2026-12-27,2027-01-01
-holfuy-1827,"ZFC: Gornergrat ",holfuy.com,46.01824,7.78204,3100,2026-12-27,2027-01-01
-holfuy-1829,"Hohwald",holfuy.com,46.71347,7.82346,1600,2026-12-27,2027-01-01
-holfuy-1850,"Lehn",holfuy.com,46.68084,7.82554,560,2026-12-27,2027-01-01
-holfuy-1867,"MedrigFlyzoneSEE/PAZ",holfuy.com,47.06904,10.49321,2250,2026-12-27,2027-01-01
-holfuy-1870,"Nagens",holfuy.com,46.86674,9.2314,2300,2026-12-27,2027-01-01
-holfuy-1871,"Piz Scalottas",holfuy.com,46.7214,9.51158,2300,2026-12-27,2027-01-01
-holfuy-1872,"Parpan",holfuy.com,46.76261,9.5617,1500,2026-12-27,2027-01-01
-holfuy-1873,"Valbella",holfuy.com,46.74418,9.55185,1491,2026-12-27,2027-01-01
-holfuy-1875,"Arlberg (Stanton LP)",holfuy.com,47.13307,10.27004,1300,2026-12-27,2027-01-01
-holfuy-1885,"Rigi Kulm Bahndepot",holfuy.com,47.05505,8.48605,1751,2026-12-27,2027-01-01
-holfuy-1886,"Rigi Rotstock",holfuy.com,47.04826,8.46835,1659,2026-12-27,2027-01-01
-holfuy-1894,"Atterrissage Givrins",holfuy.com,46.43286,6.20158,580,2026-12-27,2027-01-01
-holfuy-1895,"Bosse",holfuy.com,46.44456,6.17598,1000,2026-12-27,2027-01-01
-holfuy-1941,"Vilan",holfuy.com,47.01257,9.60313,2376,2026-12-27,2027-01-01
-holfuy-1942,"The Glacier Hotel",holfuy.com,46.34676,7.15777,1160,2026-12-27,2027-01-01
-holfuy-1943,"Som la Proz",holfuy.com,46.02082,7.13642,950,2026-12-27,2027-01-01
-holfuy-1947,"Pléiades 2 Nord",holfuy.com,46.4929,6.91363,1306,2026-12-27,2026-12-31
-holfuy-1953,"TSF Pointe O amont",holfuy.com,46.1994,6.841,,2026-12-27,2027-01-01
-holfuy-1955,"TSD GP intermédiaire",holfuy.com,46.1663,6.8463,,2026-12-27,2027-01-01
-holfuy-1957,"Bilitscher",holfuy.com,46.71637,8.2322,1300,2026-12-27,2027-01-01
-holfuy-1969,"Evolène Servacresse",holfuy.com,46.12217,7.44416,2508,2026-12-27,2027-01-01
-holfuy-1971,"Obere Wengi",holfuy.com,47.32593,7.62696,961,2026-12-27,2027-01-01
-holfuy-1973,"Oberägeri",holfuy.com,47.1337,8.6082,730,2026-12-27,2027-01-01
-holfuy-1978,"CVL Leysin Kuklos",holfuy.com,46.35967,7.00196,2030,2026-12-27,2027-01-01
-holfuy-1986,"LSZM south",holfuy.com,47.07738,9.06272,450,2026-12-27,2027-01-01
-holfuy-1989,"Stechelberg",holfuy.com,46.56665,7.90838,850,2026-12-27,2027-01-01
-holfuy-1990,"Lagalb Bergstation",holfuy.com,46.42971,10.02155,2893,2026-12-27,2027-01-01
-holfuy-1992,"Röti new - DCW",holfuy.com,47.25804,7.5278,1395,2026-12-27,2027-01-01
-holfuy-2025,"Pfunds Landeplatz",holfuy.com,46.96352,10.53544,975,2026-12-27,2027-01-01
-holfuy-2026,"Mervelier",holfuy.com,47.34759,7.51458,800,2026-12-27,2027-01-01
-holfuy-2027,"Bazora",holfuy.com,47.18885,9.6246,1390,2026-12-27,2027-01-01
-holfuy-2045,"Fronalpstock, SZ",holfuy.com,46.96952,8.63721,1920,2026-12-27,2027-01-01
-holfuy-2090,"Pléiades1 Restaurant",holfuy.com,46.48241,6.90849,1362,2026-12-27,2027-01-01
-holfuy-2123,"Graitery",holfuy.com,47.25613,7.37443,1200,2026-12-27,2027-01-01
-holfuy-235,"Laubberg",holfuy.com,47.54285,8.149191,640,2026-12-27,2026-12-31
-holfuy-244,"Gschwänd / Galgenen",holfuy.com,47.1561,8.8719,1080,2026-12-27,2027-01-01
-holfuy-281,"Flugschule Jura Thal",holfuy.com,47.298456,7.568319,1030,2026-12-27,2027-01-01
-holfuy-324,"Ob Lucken",holfuy.com,47.76292,8.5559,890,2026-12-27,2027-01-01
-holfuy-343,"Monte Carza",holfuy.com,46.04221,8.6736,1190,2026-12-27,2027-01-01
-holfuy-375,"Gurli",holfuy.com,46.71377,7.28257,1400,2026-12-27,2027-01-01
-holfuy-376,"Gotschnagrat",holfuy.com,46.858744,9.845667,2280,2026-12-27,2027-01-01
-holfuy-420,"Schönhalden",holfuy.com,47.05985,9.33436,1480,2026-12-27,2027-01-01
-holfuy-452,"Arlberg (Kapall)",holfuy.com,47.14817,10.24844,2330,2026-12-27,2027-01-01
-holfuy-465,"Arlberg (Rendl)",holfuy.com,47.11262,10.27615,2440,2026-12-27,2027-01-01
-holfuy-481,"Spornegg",holfuy.com,47.55652,8.30981,570,2026-12-27,2027-01-01
-holfuy-484,"Metschstand",holfuy.com,46.44435,7.49567,2100,2026-12-27,2027-01-01
-holfuy-496,"Alp Scheidegg Top",holfuy.com,47.30525,8.94376,1220,2026-12-27,2027-01-01
-holfuy-507,"Schwengimatt DC-Falk",holfuy.com,47.288834,7.674342,1111,2026-12-27,2027-01-01
-holfuy-571,"Prodkamm",holfuy.com,47.07321,9.26763,1972,2026-12-27,2027-01-01
-holfuy-610,"Opfertshofen",holfuy.com,47.77429,8.65656,610,2026-12-27,2027-01-01
-holfuy-623,"Alp Scheidegg Start",holfuy.com,47.30376,8.94319,1200,2026-12-27,2027-01-01
-holfuy-680,"Schiltgrat",holfuy.com,46.55708,7.87254,2100,2026-12-27,2027-01-01
-holfuy-690,"Sonchaux",holfuy.com,46.41856,6.95072,1400,2026-12-27,2027-01-01
-holfuy-709,"Anzonico Campagna",holfuy.com,46.42262,8.86321,680,2026-12-27,2027-01-01
-holfuy-716,"CVL - Chamossaire",holfuy.com,46.32257,7.06515,2113,2026-12-27,2027-01-01
-holfuy-717,"CVL - Foot Ollon",holfuy.com,46.28992,6.99004,420,2026-12-27,2027-01-01
-holfuy-721,"FlugschuleArlberg SP",holfuy.com,47.22856,9.73894,1305,2026-12-27,2027-01-01
-holfuy-723,"Arlberg (Galzig)",holfuy.com,47.13519,10.22104,2159,2026-12-27,2027-01-01
-holfuy-776,"Muottas Muragl",holfuy.com,46.52128,9.90135,2500,2026-12-27,2027-01-01
-holfuy-779,"Heue Bergalingen",holfuy.com,47.6196,7.93939,850,2026-12-27,2027-01-01
-holfuy-836,"BRIZ2",holfuy.com,46.67869,9.59266,1758,2026-12-27,2027-01-01
-holfuy-869,"Braunwald Gumen",holfuy.com,46.95624,8.98506,1910,2026-12-27,2027-01-01
-holfuy-883,"Plaine Morte, CVLCMA",holfuy.com,46.37107,7.49259,2850,2026-12-27,2027-01-01
-holfuy-925,"MG Huttwil ",holfuy.com,47.11862,7.8582,726,2026-12-27,2027-01-01
-holfuy-927,"Crêt du Midi",holfuy.com,46.22917,7.52874,2332,2026-12-27,2027-01-01
-holfuy-928,"Grimer",holfuy.com,46.55538,7.68645,1660,2026-12-27,2027-01-01
-holfuy-929,"GMR Avenches",holfuy.com,46.89662,7.02349,440,2026-12-27,2027-01-01
-holfuy-947,"Planplatten",holfuy.com,46.73623,8.25459,2240,2026-12-27,2027-01-01
-holfuy-960,"Zugerberg",holfuy.com,47.148,8.53599,932,2026-12-27,2027-01-01
-holfuy-961,"Ramenegg",holfuy.com,47.10212,8.61423,1155,2026-12-27,2027-01-01
-holfuy-969,"Alpe Foppa",holfuy.com,46.11701,8.8935,1532,2026-12-27,2027-01-01
-holfuy-976,"www.hopp.pro",holfuy.com,47.23428,9.03759,765,2026-12-27,2027-01-01
-kachelmannwetter-KM0023,"Schruns",kachelmannwetter.com,47.0667,9.9167,682,2026-12-27,2027-01-01
-metar-LFSB,"Basel/Euro Arpt",aviationweather.gov,47.614,7.51,262,2026-12-27,2027-01-01
-metar-LSGC,"Les Eplatures Arpt",aviationweather.gov,47.083,6.792,1018,2026-12-27,2027-01-01
-metar-LSGG,"Geneva Airport",aviationweather.gov,46.248,6.128,411,2026-12-27,2027-01-01
-metar-LSGS,"Sion Arpt",aviationweather.gov,46.219,7.33,482,2026-12-27,2027-01-01
-metar-LSMA,"Alpnach",aviationweather.gov,46.943,8.286,441,2026-12-27,2027-01-01
-metar-LSMD,"Dübendorf Arpt",aviationweather.gov,47.399,8.648,436,2026-12-27,2027-01-01
-metar-LSME,"Emmen",aviationweather.gov,47.092,8.305,427,2026-12-27,2027-01-01
-metar-LSMM,"Meiringen Arpt",aviationweather.gov,46.743,8.11,570,2026-12-27,2027-01-01
-metar-LSMP,"Payerne",aviationweather.gov,46.844,6.916,490,2026-12-27,2027-01-01
-metar-LSZA,"Lugano Arpt",aviationweather.gov,46.004,8.91,276,2026-12-27,2027-01-01
-metar-LSZB,"Bern Arpt",aviationweather.gov,46.914,7.497,510,2026-12-27,2027-01-01
-metar-LSZC,"Buochs Arpt",aviationweather.gov,46.972,8.392,445,2026-12-27,2027-01-01
-metar-LSZG,"Grenchen Arpt",aviationweather.gov,47.179,7.415,428,2026-12-27,2027-01-01
-metar-LSZH,"Zurich Airport",aviationweather.gov,47.48,8.536,424,2026-12-27,2027-01-01
-metar-LSZL,"Locarno Arpt",aviationweather.gov,46.164,8.878,198,2026-12-27,2027-01-01
-metar-LSZR,"Rheineck/Altenrhein",aviationweather.gov,47.485,9.561,396,2026-12-27,2027-01-01
-metar-LSZS,"Samedan Arpt",aviationweather.gov,46.526,9.879,1708,2026-12-27,2027-01-01
-meteoswiss-ABO,"Adelboden",meteoswiss.ch,46.4917,7.5607,1321,2026-12-27,2027-01-01
-meteoswiss-AEG,"Oberägeri",meteoswiss.ch,47.1336,8.6082,724,2026-12-27,2027-01-01
-meteoswiss-AIG,"Aigle",meteoswiss.ch,46.3266,6.9245,381,2026-12-27,2027-01-01
-meteoswiss-ALT,"Altdorf",meteoswiss.ch,46.8871,8.6219,438,2026-12-27,2027-01-01
-meteoswiss-AND,"Andeer",meteoswiss.ch,46.6101,9.432,987,2026-12-27,2027-01-01
-meteoswiss-ANT,"Andermatt",meteoswiss.ch,46.6309,8.5806,1435,2026-12-27,2027-01-01
-meteoswiss-ARH,"Altenrhein",meteoswiss.ch,47.4836,9.5669,398,2026-12-27,2027-01-01
-meteoswiss-ARO,"Arosa",meteoswiss.ch,46.7927,9.679,1878,2026-12-27,2027-01-01
-meteoswiss-ATT,"Les Attelas",meteoswiss.ch,46.0991,7.2687,2734,2026-12-27,2027-01-01
-meteoswiss-BAN,"Bantiger",meteoswiss.ch,46.9778,7.5287,942,2026-12-27,2027-01-01
-meteoswiss-BAS,"Basel / Binningen",meteoswiss.ch,47.5411,7.5835,316,2026-12-27,2027-01-01
-meteoswiss-BEH,"Passo del Bernina",meteoswiss.ch,46.4092,10.0196,2260,2026-12-27,2027-01-01
-meteoswiss-BER,"Bern / Zollikofen",meteoswiss.ch,46.9907,7.4641,553,2026-12-27,2027-01-01
-meteoswiss-BEZ,"Beznau",meteoswiss.ch,47.5573,8.2333,326,2026-12-27,2027-01-01
-meteoswiss-BIA,"Biasca",meteoswiss.ch,46.3361,8.9782,278,2026-12-27,2027-01-01
-meteoswiss-BIE,"Bière",meteoswiss.ch,46.5249,6.3424,684,2026-12-27,2027-01-01
-meteoswiss-BIN,"Binn",meteoswiss.ch,46.3677,8.1923,1479,2026-12-27,2027-01-01
-meteoswiss-BIV,"Bivio",meteoswiss.ch,46.4625,9.6686,1856,2026-12-27,2027-01-01
-meteoswiss-BIZ,"Bischofszell / Sitterdorf",meteoswiss.ch,47.5088,9.2668,507,2026-12-27,2027-01-01
-meteoswiss-BLA,"Blatten, Lötschental",meteoswiss.ch,46.4223,7.8259,1548,2026-12-27,2027-01-01
-meteoswiss-BOL,"Boltigen",meteoswiss.ch,46.6235,7.3842,820,2026-12-27,2027-01-01
-meteoswiss-BOU,"Bouveret",meteoswiss.ch,46.3934,6.857,374,2026-12-27,2027-01-01
-meteoswiss-BRL,"La Brévine",meteoswiss.ch,46.9838,6.6103,1050,2026-12-27,2027-01-01
-meteoswiss-BRZ,"Brienz",meteoswiss.ch,46.7407,8.0609,567,2026-12-27,2027-01-01
-meteoswiss-BUF,"Buffalora",meteoswiss.ch,46.6484,10.2672,1971,2026-12-27,2027-01-01
-meteoswiss-BUS,"Buchs / Aarau",meteoswiss.ch,47.3844,8.0795,387,2026-12-27,2027-01-01
-meteoswiss-CDF,"La Chaux-de-Fonds",meteoswiss.ch,47.0829,6.7923,1017,2026-12-27,2027-01-01
-meteoswiss-CDM,"Col des Mosses",meteoswiss.ch,46.3915,7.0982,1412,2026-12-27,2027-01-01
-meteoswiss-CEV,"Cevio",meteoswiss.ch,46.3205,8.6032,417,2026-12-27,2027-01-01
-meteoswiss-CGI,"Nyon / Changins",meteoswiss.ch,46.4011,6.2277,458,2026-12-27,2027-01-01
-meteoswiss-CHA,"Chasseral",meteoswiss.ch,47.1318,7.0544,1594,2026-12-27,2027-01-01
-meteoswiss-CHB,"Les Charbonnières",meteoswiss.ch,46.6701,6.3124,1045,2026-12-27,2027-01-01
-meteoswiss-CHD,"Château-d'Oex",meteoswiss.ch,46.4798,7.1397,1028,2026-12-27,2027-01-01
-meteoswiss-CHM,"Chaumont",meteoswiss.ch,47.0492,6.9788,1136,2026-12-27,2027-01-01
-meteoswiss-CHU,"Chur",meteoswiss.ch,46.8706,9.5308,556,2026-12-27,2027-01-01
-meteoswiss-CHZ,"Cham",meteoswiss.ch,47.1883,8.4646,443,2026-12-27,2027-01-01
-meteoswiss-CIM,"Cimetta",meteoswiss.ch,46.2005,8.7917,1661,2026-12-27,2027-01-01
-meteoswiss-CMA,"Crap Masegn",meteoswiss.ch,46.8423,9.18,2468,2026-12-27,2027-01-01
-meteoswiss-COM,"Acquarossa / Comprovasco",meteoswiss.ch,46.4595,8.9355,575,2026-12-27,2027-01-01
-meteoswiss-COV,"Piz Corvatsch",meteoswiss.ch,46.418,9.8213,3294,2026-12-27,2027-01-01
-meteoswiss-COY,"Courtelary",meteoswiss.ch,47.1808,7.0907,695,2026-12-27,2027-01-01
-meteoswiss-CRM,"Cressier",meteoswiss.ch,47.0476,7.0591,430,2026-12-27,2027-01-01
-meteoswiss-DAV,"Davos",meteoswiss.ch,46.813,9.8436,1594,2026-12-27,2027-01-01
-meteoswiss-DEM,"Delémont",meteoswiss.ch,47.3517,7.3496,439,2026-12-27,2027-01-01
-meteoswiss-DIA,"Les Diablerets",meteoswiss.ch,46.3267,7.2038,2964,2026-12-27,2027-01-01
-meteoswiss-DIS,"Disentis",meteoswiss.ch,46.7066,8.8535,1197,2026-12-27,2027-01-01
-meteoswiss-DOL,"La Dôle",meteoswiss.ch,46.4248,6.0995,1670,2026-12-27,2027-01-01
-meteoswiss-EBK,"Ebnat-Kappel",meteoswiss.ch,47.2734,9.1085,623,2026-12-27,2027-01-01
-meteoswiss-EGH,"Eggishorn",meteoswiss.ch,46.4265,8.0927,2892,2026-12-27,2027-01-01
-meteoswiss-EGO,"Egolzwil",meteoswiss.ch,47.1794,8.0048,522,2026-12-27,2027-01-01
-meteoswiss-EIN,"Einsiedeln",meteoswiss.ch,47.133,8.7566,911,2026-12-27,2027-01-01
-meteoswiss-ELM,"Elm",meteoswiss.ch,46.9237,9.1753,958,2026-12-27,2027-01-01
-meteoswiss-ENG,"Engelberg",meteoswiss.ch,46.8216,8.4105,1036,2026-12-27,2027-01-01
-meteoswiss-EVI,"Evionnaz",meteoswiss.ch,46.183,7.0267,482,2026-12-27,2027-01-01
-meteoswiss-EVO,"Evolène / Villa",meteoswiss.ch,46.1122,7.5086,1825,2026-12-27,2027-01-01
-meteoswiss-FAH,"Fahy",meteoswiss.ch,47.4238,6.9412,596,2026-12-27,2027-01-01
-meteoswiss-FLU,"Flühli, LU",meteoswiss.ch,46.8894,8.0203,940,2026-12-27,2027-01-01
-meteoswiss-FRE,"Bullet / La Frétaz",meteoswiss.ch,46.8406,6.5764,1205,2026-12-27,2027-01-01
-meteoswiss-FRU,"Frutigen",meteoswiss.ch,46.599,7.6575,756,2026-12-27,2027-01-01
-meteoswiss-GEN,"Monte Generoso",meteoswiss.ch,45.9276,9.0179,1600,2026-12-27,2027-01-01
-meteoswiss-GES,"Gersau",meteoswiss.ch,46.9961,8.5234,521,2026-12-27,2027-01-01
-meteoswiss-GIH,"Giswil",meteoswiss.ch,46.8494,8.1902,471,2026-12-27,2027-01-01
-meteoswiss-GLA,"Glarus",meteoswiss.ch,47.0346,9.067,517,2026-12-27,2027-01-01
-meteoswiss-GOE,"Gösgen",meteoswiss.ch,47.3631,7.9737,380,2026-12-27,2027-01-01
-meteoswiss-GOR,"Gornergrat",meteoswiss.ch,45.9836,7.7859,3129,2026-12-27,2027-01-01
-meteoswiss-GOS,"Göschenen",meteoswiss.ch,46.6927,8.5954,950,2026-12-27,2027-01-01
-meteoswiss-GRA,"Fribourg / Grangeneuve",meteoswiss.ch,46.7714,7.1137,651,2026-12-27,2027-01-01
-meteoswiss-GRE,"Grenchen",meteoswiss.ch,47.1791,7.4151,428,2026-12-27,2027-01-01
-meteoswiss-GRH,"Grimsel Hospiz",meteoswiss.ch,46.5717,8.3333,1980,2026-12-27,2027-01-01
-meteoswiss-GRO,"Grono",meteoswiss.ch,46.2551,9.1638,324,2026-12-27,2027-01-01
-meteoswiss-GSB,"Col du Grand St-Bernard",meteoswiss.ch,45.8691,7.1707,2472,2026-12-27,2027-01-01
-meteoswiss-GUE,"Gütsch, Andermatt",meteoswiss.ch,46.6525,8.6155,2286,2026-12-27,2027-01-01
-meteoswiss-GUT,"Güttingen",meteoswiss.ch,47.6017,9.2794,440,2026-12-27,2027-01-01
-meteoswiss-GVE,"Genève / Cointrin",meteoswiss.ch,46.2475,6.1277,411,2026-12-27,2027-01-01
-meteoswiss-HAI,"Salen-Reutenen",meteoswiss.ch,47.6512,9.0239,719,2026-12-27,2027-01-01
-meteoswiss-HLL,"Hallau",meteoswiss.ch,47.6973,8.4705,419,2026-12-27,2027-01-01
-meteoswiss-HOE,"Hörnli",meteoswiss.ch,47.3709,8.9416,1133,2026-12-27,2027-01-01
-meteoswiss-INT,"Interlaken",meteoswiss.ch,46.672,7.8704,578,2026-12-27,2027-01-01
-meteoswiss-JUN,"Jungfraujoch",meteoswiss.ch,46.5476,7.9854,3571,2026-12-27,2027-01-01
-meteoswiss-KLO,"Zürich / Kloten",meteoswiss.ch,47.4796,8.536,426,2026-12-27,2027-01-01
-meteoswiss-KOP,"Koppigen",meteoswiss.ch,47.1189,7.6055,485,2026-12-27,2027-01-01
-meteoswiss-LAE,"Lägern",meteoswiss.ch,47.4819,8.3972,845,2026-12-27,2027-01-01
-meteoswiss-LAG,"Langnau i.E.",meteoswiss.ch,46.9396,7.8064,744,2026-12-27,2027-01-01
-meteoswiss-LAT,"Bergün / Latsch",meteoswiss.ch,46.6273,9.7537,1408,2026-12-27,2027-01-01
-meteoswiss-LEI,"Leibstadt",meteoswiss.ch,47.5974,8.1882,341,2026-12-27,2027-01-01
-meteoswiss-LUG,"Lugano",meteoswiss.ch,46.0042,8.9603,273,2026-12-27,2027-01-01
-meteoswiss-LUZ,"Luzern",meteoswiss.ch,47.0364,8.301,454,2026-12-27,2027-01-01
-meteoswiss-MAG,"Magadino / Cadenazzo",meteoswiss.ch,46.16,8.9337,203,2026-12-27,2027-01-01
-meteoswiss-MAH,"Mathod",meteoswiss.ch,46.737,6.568,435,2026-12-27,2027-01-01
-meteoswiss-MAR,"Les Marécottes",meteoswiss.ch,46.1189,7.0166,990,2026-12-27,2027-01-01
-meteoswiss-MAS,"Marsens",meteoswiss.ch,46.6565,7.0697,715,2026-12-27,2027-01-01
-meteoswiss-MER,"Meiringen",meteoswiss.ch,46.7322,8.1692,589,2026-12-27,2027-01-01
-meteoswiss-MLS,"Le Moléson",meteoswiss.ch,46.5462,7.0178,1974,2026-12-27,2027-01-01
-meteoswiss-MOA,"Mosen",meteoswiss.ch,47.2438,8.2328,453,2026-12-27,2027-01-01
-meteoswiss-MOB,"Montagnier, Bagnes",meteoswiss.ch,46.071,7.2253,839,2026-12-27,2027-01-01
-meteoswiss-MOE,"Möhlin",meteoswiss.ch,47.5722,7.8779,343,2026-12-27,2027-01-01
-meteoswiss-MTE,"Mottec",meteoswiss.ch,46.1479,7.624,1580,2026-12-27,2027-01-01
-meteoswiss-MTR,"Matro",meteoswiss.ch,46.4101,8.9247,2171,2026-12-27,2027-01-01
-meteoswiss-MUB,"Mühleberg",meteoswiss.ch,46.9733,7.2782,480,2026-12-27,2027-01-01
-meteoswiss-MVE,"Montana",meteoswiss.ch,46.2988,7.4608,1423,2026-12-27,2027-01-01
-meteoswiss-NAP,"Napf",meteoswiss.ch,47.0047,7.9401,1404,2026-12-27,2027-01-01
-meteoswiss-NAS,"Naluns / Schlivera",meteoswiss.ch,46.8172,10.2614,2380,2026-12-27,2027-01-01
-meteoswiss-NEU,"Neuchâtel",meteoswiss.ch,47.0001,6.9533,485,2026-12-27,2027-01-01
-meteoswiss-OBR,"Oberriet / Kriessern",meteoswiss.ch,47.3766,9.6127,409,2026-12-27,2027-01-01
-meteoswiss-ORO,"Oron",meteoswiss.ch,46.5723,6.8582,828,2026-12-27,2027-01-01
-meteoswiss-OTL,"Locarno / Monti",meteoswiss.ch,46.1723,8.7875,367,2026-12-27,2027-01-01
-meteoswiss-PAY,"Payerne",meteoswiss.ch,46.8116,6.9425,490,2026-12-27,2027-01-01
-meteoswiss-PFA,"Pfäffikon, ZH",meteoswiss.ch,47.3768,8.7549,537,2026-12-27,2027-01-01
-meteoswiss-PIL,"Pilatus",meteoswiss.ch,46.9789,8.2523,2105,2026-12-27,2027-01-01
-meteoswiss-PIO,"Piotta",meteoswiss.ch,46.5148,8.688,990,2026-12-27,2027-01-01
-meteoswiss-PLF,"Plaffeien",meteoswiss.ch,46.7477,7.2663,1042,2026-12-27,2027-01-01
-meteoswiss-PMA,"Piz Martegnas",meteoswiss.ch,46.5772,9.5295,2668,2026-12-27,2027-01-01
-meteoswiss-PRE,"St-Prex",meteoswiss.ch,46.4837,6.443,425,2026-12-27,2027-01-01
-meteoswiss-PSI,"Würenlingen / PSI",meteoswiss.ch,47.5365,8.2269,334,2026-12-27,2027-01-01
-meteoswiss-PUY,"Pully",meteoswiss.ch,46.5123,6.6675,456,2026-12-27,2027-01-01
-meteoswiss-QUI,"Quinten",meteoswiss.ch,47.1287,9.216,419,2026-12-27,2027-01-01
-meteoswiss-RAG,"Bad Ragaz",meteoswiss.ch,47.0166,9.5026,497,2026-12-27,2027-01-01
-meteoswiss-REH,"Zürich / Affoltern",meteoswiss.ch,47.4277,8.518,444,2026-12-27,2027-01-01
-meteoswiss-ROB,"Poschiavo / Robbia",meteoswiss.ch,46.3472,10.063,1078,2026-12-27,2027-01-01
-meteoswiss-ROE,"Robièi",meteoswiss.ch,46.4431,8.5134,1898,2026-12-27,2027-01-01
-meteoswiss-RUE,"Rünenberg",meteoswiss.ch,47.4346,7.8794,611,2026-12-27,2027-01-01
-meteoswiss-SAE,"Säntis",meteoswiss.ch,47.2494,9.3435,2501,2026-12-27,2027-01-01
-meteoswiss-SAG,"Sattel, SZ",meteoswiss.ch,47.0811,8.637,790,2026-12-27,2027-01-01
-meteoswiss-SAM,"Samedan",meteoswiss.ch,46.5262,9.8795,1709,2026-12-27,2027-01-01
-meteoswiss-SBE,"S. Bernardino",meteoswiss.ch,46.4635,9.1847,1639,2026-12-29,2027-01-01
-meteoswiss-SBO,"Stabio",meteoswiss.ch,45.8434,8.9324,351,2026-12-27,2027-01-01
-meteoswiss-SCM,"Schmerikon",meteoswiss.ch,47.2249,8.9403,408,2026-12-27,2027-01-01
-meteoswiss-SCU,"Scuol",meteoswiss.ch,46.7933,10.2833,1304,2026-12-27,2027-01-01
-meteoswiss-SHA,"Schaffhausen",meteoswiss.ch,47.6898,8.6201,438,2026-12-27,2027-01-01
-meteoswiss-SIA,"Segl-Maria",meteoswiss.ch,46.4323,9.7623,1804,2026-12-27,2027-01-01
-meteoswiss-SIM,"Simplon-Dorf",meteoswiss.ch,46.1968,8.0563,1465,2026-12-27,2027-01-01
-meteoswiss-SIO,"Sion",meteoswiss.ch,46.2186,7.3302,482,2026-12-27,2027-01-01
-meteoswiss-SMA,"Zürich / Fluntern",meteoswiss.ch,47.381,8.5672,604,2026-12-27,2027-01-01
-meteoswiss-SMM,"Sta. Maria, Val Müstair",meteoswiss.ch,46.6023,10.4263,1386,2026-12-27,2027-01-01
-meteoswiss-SPF,"Schüpfheim",meteoswiss.ch,46.947,8.0124,744,2026-12-27,2027-01-01
-meteoswiss-SRS,"Schiers",meteoswiss.ch,46.9755,9.6681,626,2026-12-27,2027-01-01
-meteoswiss-STC,"St. Chrischona",meteoswiss.ch,47.5718,7.6871,493,2026-12-27,2027-01-01
-meteoswiss-STG,"St. Gallen",meteoswiss.ch,47.4255,9.3985,776,2026-12-27,2027-01-01
-meteoswiss-STK,"Steckborn",meteoswiss.ch,47.6686,8.9814,397,2026-12-27,2027-01-01
-meteoswiss-TAE,"Aadorf / Tänikon",meteoswiss.ch,47.4799,8.9049,539,2026-12-27,2027-01-01
-meteoswiss-THU,"Thun",meteoswiss.ch,46.7499,7.5852,570,2026-12-27,2027-01-01
-meteoswiss-TIT,"Titlis",meteoswiss.ch,46.7706,8.426,3045,2026-12-27,2027-01-01
-meteoswiss-UEB,"Uetliberg",meteoswiss.ch,47.3514,8.4902,854,2026-12-27,2027-01-01
-meteoswiss-ULR,"Ulrichen",meteoswiss.ch,46.5049,8.3082,1346,2026-12-27,2027-01-01
-meteoswiss-VAB,"Valbella",meteoswiss.ch,46.755,9.5544,1568,2026-12-27,2027-01-01
-meteoswiss-VAD,"Vaduz",meteoswiss.ch,47.1275,9.5176,457,2026-12-27,2027-01-01
-meteoswiss-VEV,"Vevey / Corseaux",meteoswiss.ch,46.4712,6.8151,405,2026-12-27,2027-01-01
-meteoswiss-VIO,"Vicosoprano",meteoswiss.ch,46.353,9.6278,1089,2026-12-27,2027-01-01
-meteoswiss-VIS,"Visp",meteoswiss.ch,46.3029,7.843,639,2026-12-27,2027-01-01
-meteoswiss-VIT,"Villars-Tiercelin",meteoswiss.ch,46.6218,6.7101,859,2026-12-27,2027-01-01
-meteoswiss-VLS,"Vals",meteoswiss.ch,46.6278,9.1887,1242,2026-12-27,2027-01-01
-meteoswiss-WAE,"Wädenswil",meteoswiss.ch,47.221,8.6777,485,2026-12-27,2027-01-01
-meteoswiss-WFJ,"Weissfluhjoch",meteoswiss.ch,46.8333,9.8064,2691,2026-12-27,2027-01-01
-meteoswiss-WYN,"Wynau",meteoswiss.ch,47.255,7.7875,422,2026-12-27,2027-01-01
-meteoswiss-ZER,"Zermatt",meteoswiss.ch,46.0293,7.7524,1638,2026-12-27,2027-01-01
-mhub-belpiano,"Schöneben above Reschensee (IT)",mhub,46.77667,10.48778,,2026-12-28,2027-01-01
-mhub-ceresio,"Porto Ceresio, Lake Lugano (IT)",mhub,45.8977,8.89259,279,2026-12-28,2027-01-01
-mhub-dervio,"Dervio, Lake Como (IT)",mhub,46.06896,9.30539,200,2026-12-28,2027-01-01
-mhub-ispra,"Ispra, Lake Maggiore (IT)",mhub,45.81469,8.63594,,2026-12-28,2027-01-01
-mhub-lecco,"Lecco, hillside (IT)",mhub,45.8597,9.41985,,2026-12-28,2027-01-01
-mhub-luino,"Luino, Lake Maggiore (IT)",mhub,46.00413,8.74272,205,2026-12-28,2027-01-01
-mhub-pallanza,"Verbania Pallanza, Lake Maggiore (IT)",mhub,45.91138,8.52952,200,2026-12-28,2027-01-01
-mhub-porlezza,"Porlezza, Lake Lugano (IT)",mhub,46.03777,9.1408,291,2026-12-28,2027-01-01
-mhub-stvalentin,"St. Valentin, Haidersee and Reschensee (IT)",mhub,46.77583,10.52861,1499,2026-12-28,2027-01-01
-oasi-air-511-02-08,"Bioggio",oasi,46.0106,8.9127,285,2026-12-27,2027-01-01
-oasi-air-525-01-01,"Camignolo",oasi,46.1038,8.9315,435,2026-12-27,2027-01-01
-oasi-air-auto-275,"Airolo",oasi,46.528,8.612,1157,2026-12-27,2027-01-01
-oasi-air-auto-51,"Giubiasco",oasi,46.1716,8.996,222,2026-12-27,2027-01-01
-oasi-air-auto-75,"San Vittore",oasi,46.2386,9.105,280,2026-12-27,2027-01-01
-oasi-meteo-70,"Castaneda",oasi,46.2567,9.1418,770,2026-12-27,2027-01-01
-oasi-meteo-auto-85,"Isole di Brissago",oasi,46.1314,8.7346,198,2026-12-27,2027-01-01
-oasi-noise-07,"Moleno",oasi,46.2798,8.9948,255,2026-12-27,2027-01-01
-osm-5c9e06c1cbf9ae001a48c972,"Gumme Brügg",osm,47.12647,7.28525,,2026-12-27,2027-01-01
-osm-5e9ca50f45f937001c8da5f2,"Fontana",osm,47.40585,8.68492,,2026-12-27,2026-12-29
-osm-6b0537e9413ee10008c6db31,"Uesslingen",osm,47.58582,8.81928,,2026-12-27,2027-01-01
-osm-6b0c052e757b6a00081d80a3,"Speuzer Wetterfrosch",osm,47.40631,8.00363,,2026-12-27,2027-01-01
-pdcs-MOE,"Möntschele",pdcs.ch,46.7153,7.50966,1400,2026-12-27,2026-12-31
-pdcs-WAS,"Wasserscheide",pdcs.ch,46.7234,7.44618,1590,2026-12-27,2027-01-01
-pgsonda-landemetsch,"CH Landeplatz Metsch 1073m",pgsonda.cz,46.441299,7.457,1072,2026-12-27,2027-01-01
-pgsonda-rellerli,"CH Rellerli 1800m",pgsonda.cz,46.508801,7.2627,1800,2026-12-27,2027-01-01
-pgsonda-seewlen,"CH Seewle 1971m",pgsonda.cz,46.471444,7.478722,1971,2026-12-27,2027-01-01
-pioupiou-104,"Attéro Club CVLG Troinex",openwindmap.org,46.160758,6.15641,422,2026-12-27,2027-01-01
-pioupiou-1230,"Ju's Palace",openwindmap.org,46.611266,7.095923,711,2026-12-27,2027-01-01
-pioupiou-1307,"AVC Coulet",openwindmap.org,46.468789,6.447999,373,2026-12-27,2027-01-01
-pioupiou-1314,"Zumholz",openwindmap.org,46.754883,7.28878,864,2026-12-27,2027-01-01
-pioupiou-1323,"Windbird 1323",openwindmap.org,46.615154,5.902481,976,2026-12-27,2027-01-01
-pioupiou-1339,"Radolfzell Rebberg, Untersee (DE)",openwindmap.org,47.7691,8.9681,472,2026-12-28,2027-01-01
-pioupiou-1342,"La Chia (Pâquier)",openwindmap.org,46.585387,7.026878,1309,2026-12-27,2027-01-01
-pioupiou-1343,"Nendaz, Tracouet",openwindmap.org,46.161666,7.283008,2195,2026-12-27,2027-01-01
-pioupiou-1344,"Nendaz Verrey",openwindmap.org,46.187307,7.346381,1624,2026-12-27,2027-01-01
-pioupiou-1364,"Déco Ouest  d'Échevannes",openwindmap.org,47.067304,6.234638,706,2026-12-27,2027-01-01
-pioupiou-1375,"Les Pétis 1502m",openwindmap.org,46.194095,6.869596,1509,2026-12-27,2026-12-31
-pioupiou-1391,"Kiental",openwindmap.org,46.57402,7.725218,1184,2026-12-27,2027-01-01
-pioupiou-1394,"Oberrieden",openwindmap.org,47.267346,8.574684,578,2026-12-27,2027-01-01
-pioupiou-1398,"Föhn-Messstation St. Katrinabrunna",openwindmap.org,47.059016,9.511824,474,2026-12-27,2026-12-31
-pioupiou-1404,"Le Bété",openwindmap.org,46.548422,7.05828,1557,2026-12-30,2027-01-01
-pioupiou-1418,"Windbird 1418",openwindmap.org,47.313082,7.278543,983,2026-12-27,2027-01-01
-pioupiou-1430,"Décollage NEY Nord/Nord-Est ",openwindmap.org,46.732056,5.893458,686,2026-12-27,2027-01-01
-pioupiou-1445," LP Unterwasser",openwindmap.org,47.193493,9.309224,983,2026-12-28,2027-01-01
-pioupiou-1461,"Burst",openwindmap.org,47.209118,9.301594,1263,2026-12-27,2027-01-01
-pioupiou-1467,"Bruno's Airfield 8344",openwindmap.org,47.32804,8.865095,789,2026-12-27,2027-01-01
-pioupiou-1469,"STARTPLATZ  GREBER ",openwindmap.org,47.399203,9.925794,1422,2026-12-27,2027-01-01
-pioupiou-1470,"Crêt du Loup, La Clusaz",openwindmap.org,45.890994,6.451729,1837,2026-12-27,2027-01-01
-pioupiou-1473,"Croix de Coeur ",openwindmap.org,46.121141,7.235064,2199,2026-12-27,2027-01-01
-pioupiou-1479,"Pointe de Pelluaz 1908m",openwindmap.org,46.338522,6.716846,1867,2026-12-27,2027-01-01
-pioupiou-1482,"Cordon - Tête du Planet 1838m",openwindmap.org,45.912805,6.570771,1782,2026-12-27,2027-01-01
-pioupiou-1494,"CMPG - Segny",openwindmap.org,46.304577,6.081475,492,2026-12-27,2027-01-01
-pioupiou-1500,"Chur 80m  AGL ",openwindmap.org,46.859858,9.526273,576,2026-12-27,2026-12-31
-pioupiou-1509,"Startplatz Foppa",openwindmap.org,47.137328,9.542723,1365,2026-12-30,2027-01-01
-pioupiou-1533,"Wangs Landeplatz 486m",openwindmap.org,47.037993,9.430884,485,2026-12-27,2027-01-01
-pioupiou-1562,"Signal de Soi 2050m",openwindmap.org,46.186451,6.916949,2050,2026-12-27,2027-01-01
-pioupiou-1567,"Windbird 1567",openwindmap.org,46.310861,6.825549,1824,2026-12-27,2027-01-01
-pioupiou-1569,"Atterrissage Crozet 560m",openwindmap.org,46.278299,6.016643,529,2026-12-27,2027-01-01
-pioupiou-1578,"Klewenalp change-gravity.ch",openwindmap.org,46.940407,8.475686,1589,2026-12-27,2027-01-01
-pioupiou-1595,"Petit Mont-Rond 1 535m",openwindmap.org,46.358079,6.018033,1527,2026-12-27,2027-01-01
-pioupiou-1623,"Chamonix Ensa ",openwindmap.org,45.925791,6.872897,1036,2026-12-27,2027-01-01
-pioupiou-1636,"Le Morclan 1970m",openwindmap.org,46.274662,6.861534,1953,2026-12-29,2026-12-31
+holfuy-172,"Hohwacht",holfuy.com,47.375987,7.673607,1060,2026-12-27,2027-01-02
+holfuy-1769,"Lommiswil",holfuy.com,47.22327,7.46697,582,2026-12-27,2027-01-02
+holfuy-1771,"Stierenberg DC-Falk",holfuy.com,47.33171,7.64538,1038,2026-12-27,2027-01-02
+holfuy-1792,"ZFC: Schwarzsee ",holfuy.com,45.99088,7.71113,2576,2026-12-27,2027-01-02
+holfuy-1797,"Herlisberg",holfuy.com,47.19819,8.23307,736,2026-12-27,2027-01-02
+holfuy-1804,"Höhematte",holfuy.com,46.68572,7.85703,630,2026-12-27,2027-01-02
+holfuy-1805,"BRWD1",holfuy.com,46.9402,8.9987,1297,2026-12-27,2027-01-02
+holfuy-1808,"Amisbühl",holfuy.com,46.70258,7.82217,1315,2026-12-27,2027-01-02
+holfuy-1809,"Crap Sogn Gion",holfuy.com,46.8335,9.21457,2190,2026-12-27,2027-01-02
+holfuy-1812,"Rigi Scheidegg Arche",holfuy.com,47.02748,8.52025,1655,2026-12-27,2027-01-02
+holfuy-1827,"ZFC: Gornergrat ",holfuy.com,46.01824,7.78204,3100,2026-12-27,2027-01-02
+holfuy-1829,"Hohwald",holfuy.com,46.71347,7.82346,1600,2026-12-27,2027-01-02
+holfuy-1850,"Lehn",holfuy.com,46.68084,7.82554,560,2026-12-27,2027-01-02
+holfuy-1867,"MedrigFlyzoneSEE/PAZ",holfuy.com,47.06904,10.49321,2250,2026-12-27,2027-01-02
+holfuy-1870,"Nagens",holfuy.com,46.86674,9.2314,2300,2026-12-27,2027-01-02
+holfuy-1871,"Piz Scalottas",holfuy.com,46.7214,9.51158,2300,2026-12-27,2027-01-02
+holfuy-1872,"Parpan",holfuy.com,46.76261,9.5617,1500,2026-12-27,2027-01-02
+holfuy-1873,"Valbella",holfuy.com,46.74418,9.55185,1491,2026-12-27,2027-01-02
+holfuy-1875,"Arlberg (Stanton LP)",holfuy.com,47.13307,10.27004,1300,2026-12-27,2027-01-02
+holfuy-1885,"Rigi Kulm Bahndepot",holfuy.com,47.05505,8.48605,1751,2026-12-27,2027-01-02
+holfuy-1886,"Rigi Rotstock",holfuy.com,47.04826,8.46835,1659,2026-12-27,2027-01-02
+holfuy-1894,"Atterrissage Givrins",holfuy.com,46.43286,6.20158,580,2026-12-27,2027-01-02
+holfuy-1895,"Bosse",holfuy.com,46.44456,6.17598,1000,2026-12-27,2027-01-02
+holfuy-1941,"Vilan",holfuy.com,47.01257,9.60313,2376,2026-12-27,2027-01-02
+holfuy-1942,"The Glacier Hotel",holfuy.com,46.34676,7.15777,1160,2026-12-27,2027-01-02
+holfuy-1943,"Som la Proz",holfuy.com,46.02082,7.13642,950,2026-12-27,2027-01-02
+holfuy-1947,"Pléiades 2 Nord",holfuy.com,46.4929,6.91363,1306,2026-12-27,2027-01-01
+holfuy-1953,"TSF Pointe O amont",holfuy.com,46.1994,6.841,,2026-12-27,2027-01-02
+holfuy-1955,"TSD GP intermédiaire",holfuy.com,46.1663,6.8463,,2026-12-27,2027-01-02
+holfuy-1957,"Bilitscher",holfuy.com,46.71637,8.2322,1300,2026-12-27,2027-01-02
+holfuy-1969,"Evolène Servacresse",holfuy.com,46.12217,7.44416,2508,2026-12-27,2027-01-02
+holfuy-1971,"Obere Wengi",holfuy.com,47.32593,7.62696,961,2026-12-27,2027-01-02
+holfuy-1973,"Oberägeri",holfuy.com,47.1337,8.6082,730,2026-12-27,2027-01-02
+holfuy-1978,"CVL Leysin Kuklos",holfuy.com,46.35967,7.00196,2030,2026-12-27,2027-01-02
+holfuy-1986,"LSZM south",holfuy.com,47.07738,9.06272,450,2026-12-27,2027-01-02
+holfuy-1989,"Stechelberg",holfuy.com,46.56665,7.90838,850,2026-12-27,2027-01-02
+holfuy-1990,"Lagalb Bergstation",holfuy.com,46.42971,10.02155,2893,2026-12-27,2027-01-02
+holfuy-1992,"Röti new - DCW",holfuy.com,47.25804,7.5278,1395,2026-12-27,2027-01-02
+holfuy-2025,"Pfunds Landeplatz",holfuy.com,46.96352,10.53544,975,2026-12-27,2027-01-02
+holfuy-2026,"Mervelier",holfuy.com,47.34759,7.51458,800,2026-12-27,2027-01-02
+holfuy-2027,"Bazora",holfuy.com,47.18885,9.6246,1390,2026-12-27,2027-01-02
+holfuy-2045,"Fronalpstock, SZ",holfuy.com,46.96952,8.63721,1920,2026-12-27,2027-01-02
+holfuy-2090,"Pléiades1 Restaurant",holfuy.com,46.48241,6.90849,1362,2026-12-27,2027-01-02
+holfuy-2123,"Graitery",holfuy.com,47.25613,7.37443,1200,2026-12-27,2027-01-02
+holfuy-235,"Laubberg",holfuy.com,47.54285,8.149191,640,2026-12-27,2027-01-02
+holfuy-244,"Gschwänd / Galgenen",holfuy.com,47.156081,8.871947,1080,2026-12-27,2027-01-02
+holfuy-281,"Flugschule Jura Thal",holfuy.com,47.298456,7.568319,1030,2026-12-27,2027-01-02
+holfuy-324,"Ob Lucken",holfuy.com,47.7629,8.5559,890,2026-12-27,2027-01-02
+holfuy-343,"Monte Carza",holfuy.com,46.04221,8.6736,1190,2026-12-27,2027-01-02
+holfuy-375,"Gurli",holfuy.com,46.71377,7.28257,1400,2026-12-27,2027-01-02
+holfuy-376,"Gotschnagrat",holfuy.com,46.858744,9.845667,2280,2026-12-27,2027-01-02
+holfuy-420,"Schönhalden",holfuy.com,47.05985,9.33436,1480,2026-12-27,2027-01-02
+holfuy-452,"Arlberg (Kapall)",holfuy.com,47.14817,10.24844,2330,2026-12-27,2027-01-02
+holfuy-465,"Arlberg (Rendl)",holfuy.com,47.11262,10.27615,2440,2026-12-27,2027-01-02
+holfuy-481,"Spornegg",holfuy.com,47.55652,8.30981,570,2026-12-27,2027-01-02
+holfuy-484,"Metschstand",holfuy.com,46.44435,7.49567,2100,2026-12-27,2027-01-02
+holfuy-496,"Alp Scheidegg Top",holfuy.com,47.30525,8.94376,1220,2026-12-27,2027-01-02
+holfuy-507,"Schwengimatt DC-Falk",holfuy.com,47.288834,7.674342,1111,2026-12-27,2027-01-02
+holfuy-571,"Prodkamm",holfuy.com,47.07321,9.26763,1972,2026-12-27,2027-01-02
+holfuy-610,"Opfertshofen",holfuy.com,47.77429,8.65656,610,2026-12-27,2027-01-02
+holfuy-623,"Alp Scheidegg Start",holfuy.com,47.30376,8.94319,1200,2026-12-27,2027-01-02
+holfuy-680,"Schiltgrat",holfuy.com,46.55708,7.87254,2100,2026-12-27,2027-01-02
+holfuy-690,"Sonchaux",holfuy.com,46.41856,6.95072,1400,2026-12-27,2027-01-02
+holfuy-709,"Anzonico Campagna",holfuy.com,46.42262,8.86321,680,2026-12-27,2027-01-02
+holfuy-716,"CVL - Chamossaire",holfuy.com,46.32257,7.06515,2113,2026-12-27,2027-01-02
+holfuy-717,"CVL - Foot Ollon",holfuy.com,46.28992,6.99004,420,2026-12-27,2027-01-02
+holfuy-721,"FlugschuleArlberg SP",holfuy.com,47.22856,9.73894,1305,2026-12-27,2027-01-02
+holfuy-723,"Arlberg (Galzig)",holfuy.com,47.13519,10.22104,2159,2026-12-27,2027-01-02
+holfuy-776,"Muottas Muragl",holfuy.com,46.52128,9.90135,2500,2026-12-27,2027-01-02
+holfuy-779,"Heue Bergalingen",holfuy.com,47.6196,7.93939,850,2026-12-27,2027-01-02
+holfuy-836,"BRIZ2",holfuy.com,46.67869,9.59266,1758,2026-12-27,2027-01-02
+holfuy-869,"Braunwald Gumen",holfuy.com,46.95624,8.98506,1910,2026-12-27,2027-01-02
+holfuy-883,"Plaine Morte, CVLCMA",holfuy.com,46.37107,7.49259,2850,2026-12-27,2027-01-02
+holfuy-925,"MG Huttwil ",holfuy.com,47.11862,7.8582,726,2026-12-27,2027-01-02
+holfuy-927,"Crêt du Midi",holfuy.com,46.22917,7.52874,2332,2026-12-27,2027-01-02
+holfuy-928,"Grimer",holfuy.com,46.55538,7.68645,1660,2026-12-27,2027-01-02
+holfuy-929,"GMR Avenches",holfuy.com,46.89662,7.02349,440,2026-12-27,2027-01-02
+holfuy-947,"Planplatten",holfuy.com,46.73623,8.25459,2240,2026-12-27,2027-01-02
+holfuy-960,"Zugerberg",holfuy.com,47.148,8.53599,932,2026-12-27,2027-01-02
+holfuy-961,"Ramenegg",holfuy.com,47.10212,8.61423,1155,2026-12-27,2027-01-02
+holfuy-969,"Alpe Foppa",holfuy.com,46.11701,8.8935,1532,2026-12-27,2027-01-02
+holfuy-976,"www.hopp.pro",holfuy.com,47.23428,9.03759,765,2026-12-27,2027-01-02
+kachelmannwetter-KM0023,"Schruns",kachelmannwetter.com,47.0667,9.9167,682,2026-12-27,2027-01-02
+metar-LFSB,"Basel/Euro Arpt",aviationweather.gov,47.614,7.51,262,2026-12-27,2027-01-02
+metar-LSGC,"Les Eplatures Arpt",aviationweather.gov,47.083,6.792,1018,2026-12-27,2027-01-02
+metar-LSGG,"Geneva Airport",aviationweather.gov,46.248,6.128,411,2026-12-27,2027-01-02
+metar-LSGS,"Sion Arpt",aviationweather.gov,46.219,7.33,482,2026-12-27,2027-01-02
+metar-LSMA,"Alpnach",aviationweather.gov,46.943,8.286,441,2026-12-27,2027-01-02
+metar-LSMD,"Dübendorf Arpt",aviationweather.gov,47.399,8.648,436,2026-12-27,2027-01-02
+metar-LSME,"Emmen",aviationweather.gov,47.092,8.305,427,2026-12-27,2027-01-02
+metar-LSMM,"Meiringen Arpt",aviationweather.gov,46.743,8.11,570,2026-12-27,2027-01-02
+metar-LSMP,"Payerne",aviationweather.gov,46.844,6.916,490,2026-12-27,2027-01-02
+metar-LSZA,"Lugano Arpt",aviationweather.gov,46.004,8.91,276,2026-12-27,2027-01-02
+metar-LSZB,"Bern Arpt",aviationweather.gov,46.914,7.497,510,2026-12-27,2027-01-02
+metar-LSZC,"Buochs Arpt",aviationweather.gov,46.972,8.392,445,2026-12-27,2027-01-02
+metar-LSZG,"Grenchen Arpt",aviationweather.gov,47.179,7.415,428,2026-12-27,2027-01-02
+metar-LSZH,"Zurich Airport",aviationweather.gov,47.48,8.536,424,2026-12-27,2027-01-02
+metar-LSZL,"Locarno Arpt",aviationweather.gov,46.164,8.878,198,2026-12-27,2027-01-02
+metar-LSZR,"Rheineck/Altenrhein",aviationweather.gov,47.485,9.561,396,2026-12-27,2027-01-02
+metar-LSZS,"Samedan Arpt",aviationweather.gov,46.526,9.879,1708,2026-12-27,2027-01-02
+meteoswiss-ABO,"Adelboden",meteoswiss.ch,46.4917,7.5607,1321,2026-12-27,2027-01-02
+meteoswiss-AEG,"Oberägeri",meteoswiss.ch,47.1336,8.6082,724,2026-12-27,2027-01-02
+meteoswiss-AIG,"Aigle",meteoswiss.ch,46.3266,6.9245,381,2026-12-27,2027-01-02
+meteoswiss-ALT,"Altdorf",meteoswiss.ch,46.8871,8.6219,438,2026-12-27,2027-01-02
+meteoswiss-AND,"Andeer",meteoswiss.ch,46.6101,9.432,987,2026-12-27,2027-01-02
+meteoswiss-ANT,"Andermatt",meteoswiss.ch,46.6309,8.5806,1435,2026-12-27,2027-01-02
+meteoswiss-ARH,"Altenrhein",meteoswiss.ch,47.4836,9.5669,398,2026-12-27,2027-01-02
+meteoswiss-ARO,"Arosa",meteoswiss.ch,46.7927,9.679,1878,2026-12-27,2027-01-02
+meteoswiss-ATT,"Les Attelas",meteoswiss.ch,46.0991,7.2687,2734,2026-12-27,2027-01-02
+meteoswiss-BAN,"Bantiger",meteoswiss.ch,46.9778,7.5287,942,2026-12-27,2027-01-02
+meteoswiss-BAS,"Basel / Binningen",meteoswiss.ch,47.5411,7.5835,316,2026-12-27,2027-01-02
+meteoswiss-BEH,"Passo del Bernina",meteoswiss.ch,46.4092,10.0196,2260,2026-12-27,2027-01-02
+meteoswiss-BER,"Bern / Zollikofen",meteoswiss.ch,46.9907,7.4641,553,2026-12-27,2027-01-02
+meteoswiss-BEZ,"Beznau",meteoswiss.ch,47.5573,8.2333,326,2026-12-27,2027-01-02
+meteoswiss-BIA,"Biasca",meteoswiss.ch,46.3361,8.9782,278,2026-12-27,2027-01-02
+meteoswiss-BIE,"Bière",meteoswiss.ch,46.5249,6.3424,684,2026-12-27,2027-01-02
+meteoswiss-BIN,"Binn",meteoswiss.ch,46.3677,8.1923,1479,2026-12-27,2027-01-02
+meteoswiss-BIV,"Bivio",meteoswiss.ch,46.4625,9.6686,1856,2026-12-27,2027-01-02
+meteoswiss-BIZ,"Bischofszell / Sitterdorf",meteoswiss.ch,47.5088,9.2668,507,2026-12-27,2027-01-02
+meteoswiss-BLA,"Blatten, Lötschental",meteoswiss.ch,46.4223,7.8259,1548,2026-12-27,2027-01-02
+meteoswiss-BOL,"Boltigen",meteoswiss.ch,46.6235,7.3842,820,2026-12-27,2027-01-02
+meteoswiss-BOU,"Bouveret",meteoswiss.ch,46.3934,6.857,374,2026-12-27,2027-01-02
+meteoswiss-BRL,"La Brévine",meteoswiss.ch,46.9838,6.6103,1050,2026-12-27,2027-01-02
+meteoswiss-BRZ,"Brienz",meteoswiss.ch,46.7407,8.0609,567,2026-12-27,2027-01-02
+meteoswiss-BUF,"Buffalora",meteoswiss.ch,46.6484,10.2672,1971,2026-12-27,2027-01-02
+meteoswiss-BUS,"Buchs / Aarau",meteoswiss.ch,47.3844,8.0795,387,2026-12-27,2027-01-02
+meteoswiss-CDF,"La Chaux-de-Fonds",meteoswiss.ch,47.0829,6.7923,1017,2026-12-27,2027-01-02
+meteoswiss-CDM,"Col des Mosses",meteoswiss.ch,46.3915,7.0982,1412,2026-12-27,2027-01-02
+meteoswiss-CEV,"Cevio",meteoswiss.ch,46.3205,8.6032,417,2026-12-27,2027-01-02
+meteoswiss-CGI,"Nyon / Changins",meteoswiss.ch,46.4011,6.2277,458,2026-12-27,2027-01-02
+meteoswiss-CHA,"Chasseral",meteoswiss.ch,47.1318,7.0544,1594,2026-12-27,2027-01-02
+meteoswiss-CHB,"Les Charbonnières",meteoswiss.ch,46.6701,6.3124,1045,2026-12-27,2027-01-02
+meteoswiss-CHD,"Château-d'Oex",meteoswiss.ch,46.4798,7.1397,1028,2026-12-27,2027-01-02
+meteoswiss-CHM,"Chaumont",meteoswiss.ch,47.0492,6.9788,1136,2026-12-27,2027-01-02
+meteoswiss-CHU,"Chur",meteoswiss.ch,46.8706,9.5308,556,2026-12-27,2027-01-02
+meteoswiss-CHZ,"Cham",meteoswiss.ch,47.1883,8.4646,443,2026-12-27,2027-01-02
+meteoswiss-CIM,"Cimetta",meteoswiss.ch,46.2005,8.7917,1661,2026-12-27,2027-01-02
+meteoswiss-CMA,"Crap Masegn",meteoswiss.ch,46.8423,9.18,2468,2026-12-27,2027-01-02
+meteoswiss-COM,"Acquarossa / Comprovasco",meteoswiss.ch,46.4595,8.9355,575,2026-12-27,2027-01-02
+meteoswiss-COV,"Piz Corvatsch",meteoswiss.ch,46.418,9.8213,3294,2026-12-27,2027-01-02
+meteoswiss-COY,"Courtelary",meteoswiss.ch,47.1808,7.0907,695,2026-12-27,2027-01-02
+meteoswiss-CRM,"Cressier",meteoswiss.ch,47.0476,7.0591,430,2026-12-27,2027-01-02
+meteoswiss-DAV,"Davos",meteoswiss.ch,46.813,9.8436,1594,2026-12-27,2027-01-02
+meteoswiss-DEM,"Delémont",meteoswiss.ch,47.3517,7.3496,439,2026-12-27,2027-01-02
+meteoswiss-DIA,"Les Diablerets",meteoswiss.ch,46.3267,7.2038,2964,2026-12-27,2027-01-02
+meteoswiss-DIS,"Disentis",meteoswiss.ch,46.7066,8.8535,1197,2026-12-27,2027-01-02
+meteoswiss-DOL,"La Dôle",meteoswiss.ch,46.4248,6.0995,1670,2026-12-27,2027-01-02
+meteoswiss-EBK,"Ebnat-Kappel",meteoswiss.ch,47.2734,9.1085,623,2026-12-27,2027-01-02
+meteoswiss-EGH,"Eggishorn",meteoswiss.ch,46.4265,8.0927,2892,2026-12-27,2027-01-02
+meteoswiss-EGO,"Egolzwil",meteoswiss.ch,47.1794,8.0048,522,2026-12-27,2027-01-02
+meteoswiss-EIN,"Einsiedeln",meteoswiss.ch,47.133,8.7566,911,2026-12-27,2027-01-02
+meteoswiss-ELM,"Elm",meteoswiss.ch,46.9237,9.1753,958,2026-12-27,2027-01-02
+meteoswiss-ENG,"Engelberg",meteoswiss.ch,46.8216,8.4105,1036,2026-12-27,2027-01-02
+meteoswiss-EVI,"Evionnaz",meteoswiss.ch,46.183,7.0267,482,2026-12-27,2027-01-02
+meteoswiss-EVO,"Evolène / Villa",meteoswiss.ch,46.1122,7.5086,1825,2026-12-27,2027-01-02
+meteoswiss-FAH,"Fahy",meteoswiss.ch,47.4238,6.9412,596,2026-12-27,2027-01-02
+meteoswiss-FLU,"Flühli, LU",meteoswiss.ch,46.8894,8.0203,940,2026-12-27,2027-01-02
+meteoswiss-FRE,"Bullet / La Frétaz",meteoswiss.ch,46.8406,6.5764,1205,2026-12-27,2027-01-02
+meteoswiss-FRU,"Frutigen",meteoswiss.ch,46.599,7.6575,756,2026-12-27,2027-01-02
+meteoswiss-GEN,"Monte Generoso",meteoswiss.ch,45.9276,9.0179,1600,2026-12-27,2027-01-02
+meteoswiss-GES,"Gersau",meteoswiss.ch,46.9961,8.5234,521,2026-12-27,2027-01-02
+meteoswiss-GIH,"Giswil",meteoswiss.ch,46.8494,8.1902,471,2026-12-27,2027-01-02
+meteoswiss-GLA,"Glarus",meteoswiss.ch,47.0346,9.067,517,2026-12-27,2027-01-02
+meteoswiss-GOE,"Gösgen",meteoswiss.ch,47.3631,7.9737,380,2026-12-27,2027-01-02
+meteoswiss-GOR,"Gornergrat",meteoswiss.ch,45.9836,7.7859,3129,2026-12-27,2027-01-02
+meteoswiss-GOS,"Göschenen",meteoswiss.ch,46.6927,8.5954,950,2026-12-27,2027-01-02
+meteoswiss-GRA,"Fribourg / Grangeneuve",meteoswiss.ch,46.7714,7.1137,651,2026-12-27,2027-01-02
+meteoswiss-GRE,"Grenchen",meteoswiss.ch,47.1791,7.4151,428,2026-12-27,2027-01-02
+meteoswiss-GRH,"Grimsel Hospiz",meteoswiss.ch,46.5717,8.3333,1980,2026-12-27,2027-01-02
+meteoswiss-GRO,"Grono",meteoswiss.ch,46.2551,9.1638,324,2026-12-27,2027-01-02
+meteoswiss-GSB,"Col du Grand St-Bernard",meteoswiss.ch,45.8691,7.1707,2472,2026-12-27,2027-01-02
+meteoswiss-GUE,"Gütsch, Andermatt",meteoswiss.ch,46.6525,8.6155,2286,2026-12-27,2027-01-02
+meteoswiss-GUT,"Güttingen",meteoswiss.ch,47.6017,9.2794,440,2026-12-27,2027-01-02
+meteoswiss-GVE,"Genève / Cointrin",meteoswiss.ch,46.2475,6.1277,411,2026-12-27,2027-01-02
+meteoswiss-HAI,"Salen-Reutenen",meteoswiss.ch,47.6512,9.0239,719,2026-12-27,2027-01-02
+meteoswiss-HLL,"Hallau",meteoswiss.ch,47.6973,8.4705,419,2026-12-27,2027-01-02
+meteoswiss-HOE,"Hörnli",meteoswiss.ch,47.3709,8.9416,1133,2026-12-27,2027-01-02
+meteoswiss-INT,"Interlaken",meteoswiss.ch,46.672,7.8704,578,2026-12-27,2027-01-02
+meteoswiss-JUN,"Jungfraujoch",meteoswiss.ch,46.5476,7.9854,3571,2026-12-27,2027-01-02
+meteoswiss-KLO,"Zürich / Kloten",meteoswiss.ch,47.4796,8.536,426,2026-12-27,2027-01-02
+meteoswiss-KOP,"Koppigen",meteoswiss.ch,47.1189,7.6055,485,2026-12-27,2027-01-02
+meteoswiss-LAE,"Lägern",meteoswiss.ch,47.4819,8.3972,845,2026-12-27,2027-01-02
+meteoswiss-LAG,"Langnau i.E.",meteoswiss.ch,46.9396,7.8064,744,2026-12-27,2027-01-02
+meteoswiss-LAT,"Bergün / Latsch",meteoswiss.ch,46.6273,9.7537,1408,2026-12-27,2027-01-02
+meteoswiss-LEI,"Leibstadt",meteoswiss.ch,47.5974,8.1882,341,2026-12-27,2027-01-02
+meteoswiss-LUG,"Lugano",meteoswiss.ch,46.0042,8.9603,273,2026-12-27,2027-01-02
+meteoswiss-LUZ,"Luzern",meteoswiss.ch,47.0364,8.301,454,2026-12-27,2027-01-02
+meteoswiss-MAG,"Magadino / Cadenazzo",meteoswiss.ch,46.16,8.9337,203,2026-12-27,2027-01-02
+meteoswiss-MAH,"Mathod",meteoswiss.ch,46.737,6.568,435,2026-12-27,2027-01-02
+meteoswiss-MAR,"Les Marécottes",meteoswiss.ch,46.1189,7.0166,990,2026-12-27,2027-01-02
+meteoswiss-MAS,"Marsens",meteoswiss.ch,46.6565,7.0697,715,2026-12-27,2027-01-02
+meteoswiss-MER,"Meiringen",meteoswiss.ch,46.7322,8.1692,589,2026-12-27,2027-01-02
+meteoswiss-MLS,"Le Moléson",meteoswiss.ch,46.5462,7.0178,1974,2026-12-27,2027-01-02
+meteoswiss-MOA,"Mosen",meteoswiss.ch,47.2438,8.2328,453,2026-12-27,2027-01-02
+meteoswiss-MOB,"Montagnier, Bagnes",meteoswiss.ch,46.071,7.2253,839,2026-12-27,2027-01-02
+meteoswiss-MOE,"Möhlin",meteoswiss.ch,47.5722,7.8779,343,2026-12-27,2027-01-02
+meteoswiss-MTE,"Mottec",meteoswiss.ch,46.1479,7.624,1580,2026-12-27,2027-01-02
+meteoswiss-MTR,"Matro",meteoswiss.ch,46.4101,8.9247,2171,2026-12-27,2027-01-02
+meteoswiss-MUB,"Mühleberg",meteoswiss.ch,46.9733,7.2782,480,2026-12-27,2027-01-02
+meteoswiss-MVE,"Montana",meteoswiss.ch,46.2988,7.4608,1423,2026-12-27,2027-01-02
+meteoswiss-NAP,"Napf",meteoswiss.ch,47.0047,7.9401,1404,2026-12-27,2027-01-02
+meteoswiss-NAS,"Naluns / Schlivera",meteoswiss.ch,46.8172,10.2614,2380,2026-12-27,2027-01-02
+meteoswiss-NEU,"Neuchâtel",meteoswiss.ch,47.0001,6.9533,485,2026-12-27,2027-01-02
+meteoswiss-OBR,"Oberriet / Kriessern",meteoswiss.ch,47.3766,9.6127,409,2026-12-27,2027-01-02
+meteoswiss-ORO,"Oron",meteoswiss.ch,46.5723,6.8582,828,2026-12-27,2027-01-02
+meteoswiss-OTL,"Locarno / Monti",meteoswiss.ch,46.1723,8.7875,367,2026-12-27,2027-01-02
+meteoswiss-PAY,"Payerne",meteoswiss.ch,46.8116,6.9425,490,2026-12-27,2027-01-02
+meteoswiss-PFA,"Pfäffikon, ZH",meteoswiss.ch,47.3768,8.7549,537,2026-12-27,2027-01-02
+meteoswiss-PIL,"Pilatus",meteoswiss.ch,46.9789,8.2523,2105,2026-12-27,2027-01-02
+meteoswiss-PIO,"Piotta",meteoswiss.ch,46.5148,8.688,990,2026-12-27,2027-01-02
+meteoswiss-PLF,"Plaffeien",meteoswiss.ch,46.7477,7.2663,1042,2026-12-27,2027-01-02
+meteoswiss-PMA,"Piz Martegnas",meteoswiss.ch,46.5772,9.5295,2668,2026-12-27,2027-01-02
+meteoswiss-PRE,"St-Prex",meteoswiss.ch,46.4837,6.443,425,2026-12-27,2027-01-02
+meteoswiss-PSI,"Würenlingen / PSI",meteoswiss.ch,47.5365,8.2269,334,2026-12-27,2027-01-02
+meteoswiss-PUY,"Pully",meteoswiss.ch,46.5123,6.6675,456,2026-12-27,2027-01-02
+meteoswiss-QUI,"Quinten",meteoswiss.ch,47.1287,9.216,419,2026-12-27,2027-01-02
+meteoswiss-RAG,"Bad Ragaz",meteoswiss.ch,47.0166,9.5026,497,2026-12-27,2027-01-02
+meteoswiss-REH,"Zürich / Affoltern",meteoswiss.ch,47.4277,8.518,444,2026-12-27,2027-01-02
+meteoswiss-ROB,"Poschiavo / Robbia",meteoswiss.ch,46.3472,10.063,1078,2026-12-27,2027-01-02
+meteoswiss-ROE,"Robièi",meteoswiss.ch,46.4431,8.5134,1898,2026-12-27,2027-01-02
+meteoswiss-RUE,"Rünenberg",meteoswiss.ch,47.4346,7.8794,611,2026-12-27,2027-01-02
+meteoswiss-SAE,"Säntis",meteoswiss.ch,47.2494,9.3435,2501,2026-12-27,2027-01-02
+meteoswiss-SAG,"Sattel, SZ",meteoswiss.ch,47.0811,8.637,790,2026-12-27,2027-01-02
+meteoswiss-SAM,"Samedan",meteoswiss.ch,46.5262,9.8795,1709,2026-12-27,2027-01-02
+meteoswiss-SBE,"S. Bernardino",meteoswiss.ch,46.4635,9.1847,1639,2026-12-29,2027-01-02
+meteoswiss-SBO,"Stabio",meteoswiss.ch,45.8434,8.9324,351,2026-12-27,2027-01-02
+meteoswiss-SCM,"Schmerikon",meteoswiss.ch,47.2249,8.9403,408,2026-12-27,2027-01-02
+meteoswiss-SCU,"Scuol",meteoswiss.ch,46.7933,10.2833,1304,2026-12-27,2027-01-02
+meteoswiss-SHA,"Schaffhausen",meteoswiss.ch,47.6898,8.6201,438,2026-12-27,2027-01-02
+meteoswiss-SIA,"Segl-Maria",meteoswiss.ch,46.4323,9.7623,1804,2026-12-27,2027-01-02
+meteoswiss-SIM,"Simplon-Dorf",meteoswiss.ch,46.1968,8.0563,1465,2026-12-27,2027-01-02
+meteoswiss-SIO,"Sion",meteoswiss.ch,46.2186,7.3302,482,2026-12-27,2027-01-02
+meteoswiss-SMA,"Zürich / Fluntern",meteoswiss.ch,47.381,8.5672,604,2026-12-27,2027-01-02
+meteoswiss-SMM,"Sta. Maria, Val Müstair",meteoswiss.ch,46.6023,10.4263,1386,2026-12-27,2027-01-02
+meteoswiss-SPF,"Schüpfheim",meteoswiss.ch,46.947,8.0124,744,2026-12-27,2027-01-02
+meteoswiss-SRS,"Schiers",meteoswiss.ch,46.9755,9.6681,626,2026-12-27,2027-01-02
+meteoswiss-STC,"St. Chrischona",meteoswiss.ch,47.5718,7.6871,493,2026-12-27,2027-01-02
+meteoswiss-STG,"St. Gallen",meteoswiss.ch,47.4255,9.3985,776,2026-12-27,2027-01-02
+meteoswiss-STK,"Steckborn",meteoswiss.ch,47.6686,8.9814,397,2026-12-27,2027-01-02
+meteoswiss-TAE,"Aadorf / Tänikon",meteoswiss.ch,47.4799,8.9049,539,2026-12-27,2027-01-02
+meteoswiss-THU,"Thun",meteoswiss.ch,46.7499,7.5852,570,2026-12-27,2027-01-02
+meteoswiss-TIT,"Titlis",meteoswiss.ch,46.7706,8.426,3045,2026-12-27,2027-01-02
+meteoswiss-UEB,"Uetliberg",meteoswiss.ch,47.3514,8.4902,854,2026-12-27,2027-01-02
+meteoswiss-ULR,"Ulrichen",meteoswiss.ch,46.5049,8.3082,1346,2026-12-27,2027-01-02
+meteoswiss-VAB,"Valbella",meteoswiss.ch,46.755,9.5544,1568,2026-12-27,2027-01-02
+meteoswiss-VAD,"Vaduz",meteoswiss.ch,47.1275,9.5176,457,2026-12-27,2027-01-02
+meteoswiss-VEV,"Vevey / Corseaux",meteoswiss.ch,46.4712,6.8151,405,2026-12-27,2027-01-02
+meteoswiss-VIO,"Vicosoprano",meteoswiss.ch,46.353,9.6278,1089,2026-12-27,2027-01-02
+meteoswiss-VIS,"Visp",meteoswiss.ch,46.3029,7.843,639,2026-12-27,2027-01-02
+meteoswiss-VIT,"Villars-Tiercelin",meteoswiss.ch,46.6218,6.7101,859,2026-12-27,2027-01-02
+meteoswiss-VLS,"Vals",meteoswiss.ch,46.6278,9.1887,1242,2026-12-27,2027-01-02
+meteoswiss-WAE,"Wädenswil",meteoswiss.ch,47.221,8.6777,485,2026-12-27,2027-01-02
+meteoswiss-WFJ,"Weissfluhjoch",meteoswiss.ch,46.8333,9.8064,2691,2026-12-27,2027-01-02
+meteoswiss-WYN,"Wynau",meteoswiss.ch,47.255,7.7875,422,2026-12-27,2027-01-02
+meteoswiss-ZER,"Zermatt",meteoswiss.ch,46.0293,7.7524,1638,2026-12-27,2027-01-02
+mhub-belpiano,"Schöneben above Reschensee (IT)",mhub,46.77667,10.48778,,2026-12-28,2027-01-02
+mhub-ceresio,"Porto Ceresio, Lake Lugano (IT)",mhub,45.8977,8.89259,279,2026-12-28,2027-01-02
+mhub-dervio,"Dervio, Lake Como (IT)",mhub,46.06896,9.30539,200,2026-12-28,2027-01-02
+mhub-ispra,"Ispra, Lake Maggiore (IT)",mhub,45.81469,8.63594,,2026-12-28,2027-01-02
+mhub-lecco,"Lecco, hillside (IT)",mhub,45.8597,9.41985,,2026-12-28,2027-01-02
+mhub-luino,"Luino, Lake Maggiore (IT)",mhub,46.00413,8.74272,205,2026-12-28,2027-01-02
+mhub-pallanza,"Verbania Pallanza, Lake Maggiore (IT)",mhub,45.91138,8.52952,200,2026-12-28,2027-01-02
+mhub-porlezza,"Porlezza, Lake Lugano (IT)",mhub,46.03777,9.1408,291,2026-12-28,2027-01-02
+mhub-stvalentin,"St. Valentin, Haidersee and Reschensee (IT)",mhub,46.77583,10.52861,1499,2026-12-28,2027-01-02
+oasi-air-511-02-08,"Bioggio",oasi,46.0106,8.9127,285,2026-12-27,2027-01-02
+oasi-air-525-01-01,"Camignolo",oasi,46.1038,8.9315,435,2026-12-27,2027-01-02
+oasi-air-auto-275,"Airolo",oasi,46.528,8.612,1157,2026-12-27,2027-01-02
+oasi-air-auto-51,"Giubiasco",oasi,46.1716,8.996,222,2026-12-27,2027-01-02
+oasi-air-auto-75,"San Vittore",oasi,46.2386,9.105,280,2026-12-27,2027-01-02
+oasi-meteo-70,"Castaneda",oasi,46.2567,9.1418,770,2026-12-27,2027-01-02
+oasi-meteo-auto-85,"Isole di Brissago",oasi,46.1314,8.7346,198,2026-12-27,2027-01-02
+oasi-noise-07,"Moleno",oasi,46.2798,8.9948,255,2026-12-27,2027-01-02
+osm-5c9e06c1cbf9ae001a48c972,"Gumme Brügg",osm,47.12647,7.28525,,2026-12-27,2027-01-02
+osm-5e9ca50f45f937001c8da5f2,"Fontana",osm,47.40585,8.68492,,2026-12-27,2027-01-02
+osm-6b0537e9413ee10008c6db31,"Uesslingen",osm,47.58582,8.81928,,2026-12-27,2027-01-02
+osm-6b0c052e757b6a00081d80a3,"Speuzer Wetterfrosch",osm,47.40631,8.00363,,2026-12-27,2027-01-02
+pdcs-MOE,"Möntschele",pdcs.ch,46.7153,7.50966,1400,2026-12-27,2027-01-01
+pdcs-WAS,"Wasserscheide",pdcs.ch,46.7234,7.44618,1590,2026-12-27,2027-01-02
+pgsonda-landemetsch,"CH Landeplatz Metsch 1073m",pgsonda.cz,46.441299,7.457,1072,2026-12-27,2027-01-02
+pgsonda-rellerli,"CH Rellerli 1800m",pgsonda.cz,46.508801,7.2627,1800,2026-12-27,2027-01-02
+pgsonda-seewlen,"CH Seewle 1971m",pgsonda.cz,46.471444,7.478722,1971,2026-12-27,2027-01-02
+pioupiou-104,"Attéro Club CVLG Troinex",openwindmap.org,46.160758,6.15641,422,2026-12-27,2027-01-02
+pioupiou-1230,"Ju's Palace",openwindmap.org,46.611266,7.095923,711,2026-12-27,2027-01-02
+pioupiou-1307,"AVC Coulet",openwindmap.org,46.468789,6.447999,373,2026-12-27,2027-01-02
+pioupiou-1314,"Zumholz",openwindmap.org,46.754883,7.28878,864,2026-12-27,2027-01-02
+pioupiou-1323,"Windbird 1323",openwindmap.org,46.615154,5.902481,976,2026-12-27,2027-01-02
+pioupiou-1339,"Radolfzell Rebberg, Untersee (DE)",openwindmap.org,47.7691,8.9681,472,2026-12-28,2027-01-02
+pioupiou-1342,"La Chia (Pâquier)",openwindmap.org,46.585176,7.026886,1309,2026-12-27,2027-01-02
+pioupiou-1343,"Nendaz, Tracouet",openwindmap.org,46.161872,7.283472,2190,2026-12-27,2027-01-02
+pioupiou-1344,"Nendaz Verrey",openwindmap.org,46.187307,7.346381,1624,2026-12-27,2027-01-02
+pioupiou-1364,"Déco Ouest  d'Échevannes",openwindmap.org,47.067304,6.234638,706,2026-12-27,2027-01-02
+pioupiou-1375,"Les Pétis 1502m",openwindmap.org,46.185646,6.864642,1432,2026-12-27,2027-01-02
+pioupiou-1391,"Kiental",openwindmap.org,46.57402,7.725218,1184,2026-12-27,2027-01-02
+pioupiou-1394,"Oberrieden",openwindmap.org,47.267346,8.574684,578,2026-12-27,2027-01-02
+pioupiou-1398,"Föhn-Messstation St. Katrinabrunna",openwindmap.org,47.060746,9.510832,477,2026-12-27,2027-01-02
+pioupiou-1404,"Le Bété",openwindmap.org,46.548422,7.05828,1557,2026-12-30,2027-01-02
+pioupiou-1418,"Windbird 1418",openwindmap.org,47.313082,7.278543,983,2026-12-27,2027-01-02
+pioupiou-1430,"Décollage NEY Nord/Nord-Est ",openwindmap.org,46.732056,5.893458,686,2026-12-27,2027-01-02
+pioupiou-1445," LP Unterwasser",openwindmap.org,47.194681,9.306838,907,2026-12-28,2027-01-02
+pioupiou-1461,"Burst",openwindmap.org,47.209118,9.301594,1263,2026-12-27,2027-01-02
+pioupiou-1467,"Bruno's Airfield 8344",openwindmap.org,47.32804,8.865095,789,2026-12-27,2027-01-02
+pioupiou-1469,"STARTPLATZ  GREBER ",openwindmap.org,47.399203,9.925794,1422,2026-12-27,2027-01-02
+pioupiou-1470,"Crêt du Loup, La Clusaz",openwindmap.org,45.89639,6.46173,1692,2026-12-27,2027-01-02
+pioupiou-1473,"Croix de Coeur ",openwindmap.org,46.121141,7.235064,2199,2026-12-27,2027-01-02
+pioupiou-1479,"Pointe de Pelluaz 1908m",openwindmap.org,46.338522,6.716846,1867,2026-12-27,2027-01-02
+pioupiou-1482,"Cordon - Tête du Planet 1838m",openwindmap.org,45.912805,6.570771,1782,2026-12-27,2027-01-02
+pioupiou-1494,"CMPG - Segny",openwindmap.org,46.304577,6.081475,492,2026-12-27,2027-01-02
+pioupiou-1500,"Chur 80m  AGL ",openwindmap.org,46.860864,9.52835,575,2026-12-27,2027-01-02
+pioupiou-1509,"Startplatz Foppa",openwindmap.org,47.137328,9.542723,1365,2026-12-30,2027-01-02
+pioupiou-1533,"Wangs Landeplatz 486m",openwindmap.org,47.037993,9.430884,485,2026-12-27,2027-01-02
+pioupiou-1562,"Signal de Soi 2050m",openwindmap.org,46.186451,6.916949,2050,2026-12-27,2027-01-02
+pioupiou-1567,"Windbird 1567",openwindmap.org,46.310861,6.825549,1824,2026-12-27,2027-01-02
+pioupiou-1569,"Atterrissage Crozet 560m",openwindmap.org,46.278299,6.016643,529,2026-12-27,2027-01-02
+pioupiou-1578,"Klewenalp change-gravity.ch",openwindmap.org,46.940463,8.475697,1587,2026-12-27,2027-01-02
+pioupiou-1595,"Petit Mont-Rond 1 535m",openwindmap.org,46.358079,6.018033,1527,2026-12-27,2027-01-02
+pioupiou-1623,"Chamonix Ensa ",openwindmap.org,45.925791,6.872897,1036,2026-12-27,2027-01-02
+pioupiou-1636,"Le Morclan 1970m",openwindmap.org,46.274662,6.861534,1953,2026-12-29,2027-01-02
 pioupiou-1639,"Atero KmVertifly",openwindmap.org,46.151831,7.143197,463,2026-12-29,2026-12-31
-pioupiou-1652,"Windbird 1652",openwindmap.org,46.539415,6.652351,664,2026-12-27,2027-01-01
-pioupiou-1660,"Frutigen Helgisberg",openwindmap.org,46.586641,7.629629,1007,2026-12-27,2027-01-01
-pioupiou-1672,"Windbird 1672",openwindmap.org,46.789219,9.069825,1879,2026-12-28,2027-01-01
-pioupiou-1681,"Ehrsberg",openwindmap.org,47.750629,7.906633,909,2026-12-27,2027-01-01
-pioupiou-1682,"Iroise Foiling",openwindmap.org,46.22699,7.650113,2662,2026-12-31,2027-01-01
-pioupiou-1684,"WindBird 1684",openwindmap.org,46.905867,7.595595,738,2026-12-27,2027-01-01
-pioupiou-1685,"Obere Bogmen 1375m",openwindmap.org,47.189943,9.092716,1374,2026-12-29,2027-01-01
-pioupiou-1702,"Tête de Balme",openwindmap.org,46.030101,6.961884,2247,2026-12-29,2027-01-01
-pioupiou-1708,"Déco Anglettaz  1570m",openwindmap.org,45.960341,6.240956,1567,2026-12-27,2027-01-01
-pioupiou-1709,"Startplatz Eggberge (Nord/Nordwest)",openwindmap.org,46.903081,8.652192,1614,2026-12-27,2027-01-01
-pioupiou-1710,"Passy Plaine Batistock ",openwindmap.org,45.914689,6.706136,581,2026-12-27,2027-01-01
-pioupiou-1723,"Thun Hafeneinfahrt",openwindmap.org,46.740123,7.636026,558,2026-12-27,2027-01-01
-pioupiou-1724,"Déco Planpraz Chamonix 1958m",openwindmap.org,45.936455,6.85302,2025,2026-12-29,2027-01-01
-pioupiou-1732,"Föhn-Messstation Churerstrasse",openwindmap.org,47.062852,9.509203,472,2026-12-27,2027-01-01
-pioupiou-1735,"Septmoncel ",openwindmap.org,46.371791,5.900014,1074,2026-12-27,2027-01-01
-pioupiou-1741,"Décollage de Varan",openwindmap.org,45.944687,6.682223,1606,2026-12-27,2027-01-01
-pioupiou-1749,"Les Carroz 1850m",openwindmap.org,46.030202,6.669344,1792,2026-12-27,2026-12-31
-pioupiou-1755,"Windbird ",openwindmap.org,46.945432,8.506657,1258,2026-12-27,2027-01-01
-pioupiou-1783,"Vounetz Charmey ",openwindmap.org,46.626028,7.207746,1616,2026-12-27,2027-01-01
-pioupiou-184,"Atterrissage de Mieussy 'La Ferme'",openwindmap.org,46.131254,6.526111,605,2026-12-27,2027-01-01
-pioupiou-199,"Pioupiou 199",openwindmap.org,47.250137,6.743423,736,2026-12-27,2027-01-01
-pioupiou-2007,"Cinquétral S",openwindmap.org,46.424515,5.872711,874,2026-12-31,2027-01-01
-pioupiou-2008,"Les Frenelots",openwindmap.org,47.06034,6.638455,937,2026-12-27,2027-01-01
-pioupiou-2026,"Croix d’Agy 1280m",openwindmap.org,46.080028,6.619214,1258,2026-12-27,2026-12-31
-pioupiou-2027,"Walenstadt, Lake Walen",openwindmap.org,47.122795,9.307784,425,2026-12-27,2027-01-01
-pioupiou-2029,"Tschingel above Gunten",openwindmap.org,46.7249,7.7103,929,2026-12-27,2027-01-01
-pioupiou-2041,"Pointe des Brasses 1503m",openwindmap.org,46.167228,6.444725,1413,2026-12-27,2027-01-01
-pioupiou-2075,"Windbird 2075",openwindmap.org,46.054093,9.129889,905,2026-12-27,2027-01-01
-pioupiou-213,"Atterrissage de Lepigny",openwindmap.org,45.918982,6.647989,550,2026-12-27,2027-01-01
-pioupiou-2136,"Windbird 2136",openwindmap.org,46.080923,6.714924,688,2026-12-27,2027-01-01
-pioupiou-2140,"Windbird 2140",openwindmap.org,46.616099,7.259518,1504,2026-12-27,2027-01-01
-pioupiou-2142,"Bärghus",openwindmap.org,46.59515,7.283233,1571,2026-12-27,2026-12-31
-pioupiou-2144,"Bäderhorn",openwindmap.org,46.618053,7.321156,1605,2026-12-28,2027-01-01
-pioupiou-2153,"Avry, Lac de la Gruyère",openwindmap.org,46.674588,7.086916,681,2026-12-27,2027-01-01
-pioupiou-2158,"CNM Morges",openwindmap.org,46.505538,6.497791,374,2026-12-27,2027-01-01
-pioupiou-2162,"Faltschen",openwindmap.org,46.632404,7.698913,815,2026-12-27,2026-12-30
-pioupiou-2172,"Schiberenegg, Lake Lucerne",openwindmap.org,46.9593,8.6147,453,2026-12-27,2027-01-01
-pioupiou-2175," Piccolo Matro, Decollo Nord 1200m",openwindmap.org,46.136707,8.98025,1165,2026-12-27,2027-01-01
-pioupiou-2183," Plan de l’Aiguille",openwindmap.org,45.902573,6.883747,2266,2026-12-27,2027-01-01
-pioupiou-2185,"Crêtes de Thyon ",openwindmap.org,46.169255,7.368487,2412,2026-12-27,2027-01-01
-pioupiou-2189,"Windbird 2189",openwindmap.org,46.227194,6.196657,488,2026-12-27,2027-01-01
-pioupiou-2206,"Windbird 2206",openwindmap.org,47.199464,8.960721,408,2026-12-27,2027-01-01
-pioupiou-2207,"Smith Paragliding Landing Field Villy",openwindmap.org,46.276458,6.99381,420,2026-12-27,2027-01-01
-pioupiou-2213,"Lungern, Lake Lungern",openwindmap.org,46.7861,8.1533,690,2026-12-27,2027-01-01
-pioupiou-2224,"Yachting Club CERN",openwindmap.org,46.288851,6.171883,375,2026-12-27,2027-01-01
-pioupiou-2232,"Windbird 2232",openwindmap.org,46.8953,6.7785,438,2026-12-27,2027-01-01
-pioupiou-2392,"Plan du Fou  Nendaz",openwindmap.org,46.142355,7.295561,2444,2026-12-27,2027-01-01
-pioupiou-309,"Décollage des Crêts",openwindmap.org,46.129781,6.171358,1260,2026-12-27,2027-01-01
-pioupiou-348,"Métabief deco Ouest - Pioupiou 348",openwindmap.org,46.750082,6.344055,1306,2026-12-27,2027-01-01
-pioupiou-449,"Lévanchy 1423m",openwindmap.org,46.544211,7.113163,1424,2026-12-29,2026-12-31
-pioupiou-459,"Groupe Aéromodelisme Geneve",openwindmap.org,46.156274,6.018736,436,2026-12-27,2027-01-01
-pioupiou-521,"Prarion 1865m",openwindmap.org,45.884506,6.748249,1862,2026-12-27,2027-01-01
-pioupiou-69,"Pioupiou 69",openwindmap.org,46.148451,6.18886,1200,2026-12-27,2027-01-01
-pioupiou-70,"Déco Téléphérique Salève 1086m ",openwindmap.org,46.154641,6.194599,1088,2026-12-27,2027-01-01
-pioupiou-810,"La Vesancière",openwindmap.org,46.368145,6.080156,1289,2026-12-27,2027-01-01
-pioupiou-816,"Mont Mourex",openwindmap.org,46.340997,6.105345,754,2026-12-27,2027-01-01
-pioupiou-817,"Refuge du col de Balme",openwindmap.org,46.02669,6.97005,2208,2026-12-27,2027-01-01
-pioupiou-839,"Les Ailes De Sergy",openwindmap.org,46.259055,6.022933,465,2026-12-27,2027-01-01
-pioupiou-985,"Schneckenkopf",openwindmap.org,47.770453,7.909158,987,2026-12-27,2027-01-01
-pioupiou-991,"Parking du Meix Musy ",openwindmap.org,47.039137,6.668816,1141,2026-12-27,2027-01-01
+pioupiou-1652,"Windbird 1652",openwindmap.org,46.539415,6.652351,664,2026-12-27,2027-01-02
+pioupiou-1660,"Frutigen Helgisberg",openwindmap.org,46.586641,7.629629,1007,2026-12-27,2027-01-02
+pioupiou-1672,"Windbird 1672",openwindmap.org,46.789219,9.069825,1879,2026-12-28,2027-01-02
+pioupiou-1681,"Ehrsberg",openwindmap.org,47.750629,7.906633,909,2026-12-27,2027-01-02
+pioupiou-1682,"Iroise Foiling",openwindmap.org,46.22699,7.650113,2662,2026-12-31,2027-01-02
+pioupiou-1684,"WindBird 1684",openwindmap.org,46.905867,7.595595,738,2026-12-27,2027-01-02
+pioupiou-1685,"Obere Bogmen 1375m",openwindmap.org,47.189943,9.092716,1374,2026-12-29,2027-01-02
+pioupiou-1702,"Tête de Balme",openwindmap.org,46.030101,6.961884,2247,2026-12-29,2027-01-02
+pioupiou-1708,"Déco Anglettaz  1570m",openwindmap.org,45.959879,6.244813,1617,2026-12-27,2027-01-02
+pioupiou-1709,"Startplatz Eggberge (Nord/Nordwest)",openwindmap.org,46.903081,8.652192,1614,2026-12-27,2027-01-02
+pioupiou-1710,"Passy Plaine Batistock ",openwindmap.org,45.913706,6.705862,580,2026-12-27,2027-01-02
+pioupiou-1723,"Thun Hafeneinfahrt",openwindmap.org,46.740123,7.636026,558,2026-12-27,2027-01-02
+pioupiou-1724,"Déco Planpraz Chamonix 1958m",openwindmap.org,45.936455,6.85302,2025,2026-12-29,2027-01-02
+pioupiou-1732,"Föhn-Messstation Churerstrasse",openwindmap.org,47.062852,9.509203,472,2026-12-27,2027-01-02
+pioupiou-1735,"Septmoncel ",openwindmap.org,46.371791,5.900014,1074,2026-12-27,2027-01-02
+pioupiou-1741,"Décollage de Varan",openwindmap.org,45.944687,6.682223,1606,2026-12-27,2027-01-02
+pioupiou-1749,"Les Carroz 1850m",openwindmap.org,46.030403,6.669991,1799,2026-12-27,2027-01-02
+pioupiou-1755,"Windbird ",openwindmap.org,46.945432,8.506657,1258,2026-12-27,2027-01-02
+pioupiou-1783,"Vounetz Charmey ",openwindmap.org,46.626028,7.207746,1616,2026-12-27,2027-01-02
+pioupiou-184,"Atterrissage de Mieussy 'La Ferme'",openwindmap.org,46.131254,6.526111,605,2026-12-27,2027-01-02
+pioupiou-199,"Pioupiou 199",openwindmap.org,47.252306,6.746889,718,2026-12-27,2027-01-02
+pioupiou-2007,"Cinquétral S",openwindmap.org,46.424515,5.872711,874,2026-12-31,2027-01-02
+pioupiou-2008,"Les Frenelots",openwindmap.org,47.06034,6.638455,937,2026-12-27,2027-01-02
+pioupiou-2026,"Croix d’Agy 1280m",openwindmap.org,46.077826,6.614659,1077,2026-12-27,2027-01-02
+pioupiou-2027,"Walenstadt, Lake Walen",openwindmap.org,47.122795,9.307784,425,2026-12-27,2027-01-02
+pioupiou-2029,"Tschingel above Gunten",openwindmap.org,46.731198,7.710126,1038,2026-12-27,2027-01-02
+pioupiou-2041,"Pointe des Brasses 1503m",openwindmap.org,46.167228,6.444725,1413,2026-12-27,2027-01-02
+pioupiou-2075,"Windbird 2075",openwindmap.org,46.054093,9.129889,905,2026-12-27,2027-01-02
+pioupiou-213,"Atterrissage de Lepigny",openwindmap.org,45.918982,6.647989,550,2026-12-27,2027-01-02
+pioupiou-2136,"Windbird 2136",openwindmap.org,46.080923,6.714924,688,2026-12-27,2027-01-02
+pioupiou-2140,"Windbird 2140",openwindmap.org,46.616099,7.259518,1504,2026-12-27,2027-01-02
+pioupiou-2142,"Bärghus",openwindmap.org,46.600959,7.281019,1323,2026-12-27,2027-01-02
+pioupiou-2144,"Bäderhorn",openwindmap.org,46.641106,7.31145,1910,2026-12-28,2027-01-02
+pioupiou-2153,"Avry, Lac de la Gruyère",openwindmap.org,46.674421,7.087143,680,2026-12-27,2027-01-02
+pioupiou-2158,"CNM Morges",openwindmap.org,46.505538,6.497791,374,2026-12-27,2027-01-02
+pioupiou-2162,"Faltschen",openwindmap.org,46.630014,7.699605,812,2026-12-27,2027-01-02
+pioupiou-2172,"Schiberenegg, Lake Lucerne",openwindmap.org,46.96024,8.614127,439,2026-12-27,2027-01-02
+pioupiou-2175," Piccolo Matro, Decollo Nord 1200m",openwindmap.org,46.136707,8.98025,1165,2026-12-27,2027-01-02
+pioupiou-2183," Plan de l’Aiguille",openwindmap.org,45.902573,6.883747,2266,2026-12-27,2027-01-02
+pioupiou-2185,"Crêtes de Thyon ",openwindmap.org,46.169255,7.368487,2412,2026-12-27,2027-01-02
+pioupiou-2189,"Windbird 2189",openwindmap.org,46.227194,6.196657,488,2026-12-27,2027-01-02
+pioupiou-2206,"Windbird 2206",openwindmap.org,47.199464,8.960721,408,2026-12-27,2027-01-02
+pioupiou-2207,"Smith Paragliding Landing Field Villy",openwindmap.org,46.276458,6.99381,420,2026-12-27,2027-01-02
+pioupiou-2213,"Lungern, Lake Lungern",openwindmap.org,46.786055,8.153325,693,2026-12-27,2027-01-02
+pioupiou-2224,"Yachting Club CERN",openwindmap.org,46.288851,6.171883,375,2026-12-27,2027-01-02
+pioupiou-2232,"Windbird 2232",openwindmap.org,46.895182,6.778499,438,2026-12-27,2027-01-02
+pioupiou-2251,"Windbird 2251",openwindmap.org,45.938196,9.054167,1442,2027-01-01,2027-01-02
+pioupiou-2392,"Plan du Fou  Nendaz",openwindmap.org,46.142355,7.295561,2444,2026-12-27,2027-01-02
+pioupiou-309,"Décollage des Crêts",openwindmap.org,46.129774,6.1713,1258,2026-12-27,2027-01-02
+pioupiou-348,"Métabief deco Ouest - Pioupiou 348",openwindmap.org,46.750082,6.344055,1306,2026-12-27,2027-01-02
+pioupiou-449,"Lévanchy 1423m",openwindmap.org,46.544422,7.113179,1419,2026-12-29,2027-01-02
+pioupiou-459,"Groupe Aéromodelisme Geneve",openwindmap.org,46.156274,6.018736,436,2026-12-27,2027-01-02
+pioupiou-521,"Prarion 1865m",openwindmap.org,45.884506,6.748249,1862,2026-12-27,2027-01-02
+pioupiou-69,"Pioupiou 69",openwindmap.org,46.148451,6.18886,1200,2026-12-27,2027-01-02
+pioupiou-70,"Déco Téléphérique Salève 1086m ",openwindmap.org,46.154641,6.194599,1088,2026-12-27,2027-01-02
+pioupiou-810,"La Vesancière",openwindmap.org,46.368145,6.080156,1289,2026-12-27,2027-01-02
+pioupiou-816,"Mont Mourex",openwindmap.org,46.340997,6.105345,754,2026-12-27,2027-01-02
+pioupiou-817,"Refuge du col de Balme",openwindmap.org,46.02669,6.97005,2208,2026-12-27,2027-01-02
+pioupiou-839,"Les Ailes De Sergy",openwindmap.org,46.259055,6.022933,465,2026-12-27,2027-01-02
+pioupiou-985,"Schneckenkopf",openwindmap.org,47.770453,7.909158,987,2026-12-27,2027-01-02
+pioupiou-991,"Parking du Meix Musy ",openwindmap.org,47.039137,6.668816,1141,2026-12-27,2027-01-02
 priv-abbadia,"Abbadia Lariana above the lake (IT)",priv,45.911,9.3349,340,2026-12-28,2026-12-31
-priv-aegeri,"Unterägeri, Lake Ägeri",priv,47.1314,8.5842,736,2026-12-28,2027-01-01
-priv-bassersdorf,"Bassersdorf",priv,47.4438,8.6263,466,2026-12-28,2027-01-01
+priv-aegeri,"Unterägeri, Lake Ägeri",priv,47.1314,8.5842,736,2026-12-28,2027-01-02
+priv-bassersdorf,"Bassersdorf",priv,47.4438,8.6263,466,2026-12-28,2027-01-02
 priv-berneck,"Berneck (Rhine valley), Rheintalwetter.ch",priv,47.4275,9.6095,430,2026-12-28,2027-01-01
-priv-biglen,"Biglen",priv,46.9289,7.6397,788,2026-12-28,2027-01-01
-priv-bregenz,"Bregenz sports harbour (AT)",priv,47.5064,9.726,396,2026-12-28,2027-01-01
+priv-biglen,"Biglen",priv,46.9289,7.6397,788,2026-12-28,2027-01-02
+priv-bregenz,"Bregenz sports harbour (AT)",priv,47.5064,9.726,396,2026-12-28,2027-01-02
 priv-brienz,"Brienz village, Lake Brienz",priv,46.754,8.0292,566,2026-12-28,2026-12-31
-priv-brunnen,"Brunnen-Wylen, Lake Lucerne",priv,47.0002,8.6097,437,2026-12-28,2027-01-01
-priv-colico,"Colico harbour, Lake Como (IT)",priv,46.138,9.371,196,2026-12-28,2027-01-01
+priv-brunnen,"Brunnen-Wylen, Lake Lucerne",priv,47.0002,8.6097,437,2026-12-28,2027-01-02
+priv-colico,"Colico harbour, Lake Como (IT)",priv,46.138,9.371,196,2026-12-28,2027-01-02
 priv-domaso,"Domaso marina, Lake Como (IT)",priv,46.1548,9.3383,202,2026-12-28,2026-12-31
 priv-feldbach,"Feldbach, Lake Zurich",priv,47.2397,8.7853,421,2026-12-28,2027-01-01
-priv-hinterkappelen,"Hinterkappelen, Lake Wohlen (Aare)",priv,46.9672,7.3811,510,2026-12-28,2027-01-01
-priv-hoernlibuck,"Hörnlibuck harbour, Lake Constance",priv,47.4802,9.5263,396,2026-12-28,2027-01-01
-priv-horus-1,"Neuchâtel Horus",priv,47.0044,6.9558,,2026-12-27,2027-01-01
-priv-horus-2,"Yverdon Y-Parc",priv,46.7647,6.644,,2026-12-27,2027-01-01
-priv-horus-3,"Biel Bözingen",priv,47.155,7.29,,2026-12-27,2027-01-01
-priv-horus-4,"Bonfol",priv,47.4767,7.1519,,2026-12-27,2027-01-01
-priv-huenibach,"Hünibach, Lake Thun",priv,46.746,7.648,,2026-12-28,2026-12-31
-priv-konstanz,"Konstanz lake institute (DE)",priv,47.6956,9.1939,400,2026-12-27,2027-01-01
-priv-kreuzlingen,"Kreuzlingen harbour, Lake Constance",priv,47.648,9.194,396,2026-12-28,2027-01-01
-priv-livigno,"Livigno biathlon stadium (IT)",priv,46.487,10.111,1900,2026-12-28,2027-01-01
-priv-meteolecco,"Lecco centre, Lake Como (IT)",priv,45.8525,9.3922,238,2026-12-28,2027-01-01
-priv-neuenhof,"Neuenhof (Limmat)",priv,47.4433,8.3339,,2026-12-28,2027-01-01
-priv-pfaeffikersee,"Lake rescue Pfäffikersee",priv,47.364,8.7785,538,2026-12-28,2027-01-01
-priv-reichenau,"Reichenau landing stage, Untersee (DE)",priv,47.6903,9.0543,397,2026-12-28,2027-01-01
-priv-sempach,"Sempach, Lake Sempach",priv,47.1348,8.1916,512,2026-12-27,2027-01-01
-priv-sihlsee,"Sailing club Sihlsee",priv,47.1428,8.7608,889,2026-12-28,2027-01-01
+priv-hinterkappelen,"Hinterkappelen, Lake Wohlen (Aare)",priv,46.9672,7.3811,510,2026-12-28,2027-01-02
+priv-hoernlibuck,"Hörnlibuck harbour, Lake Constance",priv,47.4802,9.5263,396,2026-12-28,2027-01-02
+priv-horus-1,"Neuchâtel Horus",priv,47.0044,6.9558,,2026-12-27,2027-01-02
+priv-horus-2,"Yverdon Y-Parc",priv,46.7647,6.644,,2026-12-27,2027-01-02
+priv-horus-3,"Biel Bözingen",priv,47.155,7.29,,2026-12-27,2027-01-02
+priv-horus-4,"Bonfol",priv,47.4767,7.1519,,2026-12-27,2027-01-02
+priv-huenibach,"Hünibach, Lake Thun",priv,46.746,7.648,,2026-12-28,2027-01-01
+priv-konstanz,"Konstanz lake institute (DE)",priv,47.6956,9.1939,400,2026-12-27,2027-01-02
+priv-kreuzlingen,"Kreuzlingen harbour, Lake Constance",priv,47.648,9.194,396,2026-12-28,2027-01-02
+priv-livigno,"Livigno biathlon stadium (IT)",priv,46.487,10.111,1900,2026-12-28,2027-01-02
+priv-meteolecco,"Lecco centre, Lake Como (IT)",priv,45.8525,9.3922,238,2026-12-28,2027-01-02
+priv-neuenhof,"Neuenhof (Limmat)",priv,47.4433,8.3339,,2026-12-28,2027-01-02
+priv-pfaeffikersee,"Lake rescue Pfäffikersee",priv,47.364,8.7785,538,2026-12-28,2027-01-02
+priv-reichenau,"Reichenau landing stage, Untersee (DE)",priv,47.6903,9.0543,397,2026-12-28,2027-01-02
+priv-sempach,"Sempach, Lake Sempach",priv,47.1348,8.1916,512,2026-12-27,2027-01-02
+priv-sihlsee,"Sailing club Sihlsee",priv,47.1428,8.7608,889,2026-12-28,2027-01-02
 priv-silvaplana,"Kitesailing, Lake Silvaplana",priv,46.4566,9.7953,1791,2026-12-28,2026-12-31
-priv-staad,"Sailing club Staad, Lake Constance (DE)",priv,47.6814,9.2131,397,2026-12-28,2027-01-01
-priv-valmadrera,"Valmadrera near Lecco (IT)",priv,45.8456,9.3517,,2026-12-28,2026-12-31
-priv-wattwil,"Wattwil school (Thur)",priv,47.3012,9.0871,612,2026-12-28,2027-01-01
-priv-widen,"Widen AG (between Reuss and Limmat)",priv,47.3694,8.3663,,2026-12-28,2027-01-01
-slf-ADE2,"Engstligenalp",slf.ch,46.434365,7.582633,2304,2026-12-27,2027-01-01
-slf-ADE3,"Lavey-Sattligrat",slf.ch,46.475527,7.490138,2355,2026-12-27,2027-01-01
-slf-ALB2,"Teststation Albula",slf.ch,46.580945,9.836224,2322,2026-12-27,2027-01-01
+priv-staad,"Sailing club Staad, Lake Constance (DE)",priv,47.6814,9.2131,397,2026-12-28,2027-01-02
+priv-valmadrera,"Valmadrera near Lecco (IT)",priv,45.8456,9.3517,,2026-12-28,2027-01-02
+priv-wattwil,"Wattwil school (Thur)",priv,47.3012,9.0871,612,2026-12-28,2027-01-02
+priv-widen,"Widen AG (between Reuss and Limmat)",priv,47.3694,8.3663,,2026-12-28,2027-01-02
+slf-ADE2,"Engstligenalp",slf.ch,46.434365,7.582633,2304,2026-12-27,2027-01-02
+slf-ADE3,"Lavey-Sattligrat",slf.ch,46.475527,7.490138,2355,2026-12-27,2027-01-02
+slf-ALB2,"Teststation Albula",slf.ch,46.580945,9.836224,2322,2026-12-27,2027-01-02
 slf-ALI1,"Vanil des Artses",slf.ch,46.482248,6.987282,1989,2026-12-27,2026-12-31
-slf-ALI2,"Chenau",slf.ch,46.488632,6.993298,1708,2026-12-27,2027-01-01
-slf-AMD1,"Mattstock",slf.ch,47.169691,9.135592,1932,2026-12-27,2027-01-01
-slf-AMD2,"Bärenfall",slf.ch,47.170837,9.146883,1610,2026-12-27,2027-01-01
-slf-ANV1,"Corne de Sorebois",slf.ch,46.150764,7.586665,2895,2026-12-27,2027-01-01
-slf-ANV2,"Orzival",slf.ch,46.188277,7.535372,2640,2026-12-27,2027-01-01
-slf-ANV3,"Tracuit",slf.ch,46.121164,7.656401,2589,2026-12-27,2027-01-01
-slf-ARO1,"La Cassorte",slf.ch,46.035367,7.43529,3300,2026-12-27,2027-01-01
-slf-ARO2,"Les Fontanesses",slf.ch,46.028782,7.445855,2847,2026-12-27,2027-01-01
-slf-ARO3,"Bréona",slf.ch,46.08742,7.56206,2602,2026-12-27,2027-01-01
-slf-ATT2,"Lac des Vaux",slf.ch,46.105287,7.269918,2550,2026-12-27,2027-01-01
-slf-BED1,"Lucendro",slf.ch,46.53889,8.519466,2963,2026-12-27,2027-01-01
-slf-BED3,"Cassinello",slf.ch,46.491159,8.521914,2101,2026-12-27,2027-01-01
-slf-BED4,"Sabbioni",slf.ch,46.52563,8.496418,2305,2026-12-27,2027-01-01
-slf-BEL2,"Belalp",slf.ch,46.394846,7.974175,2554,2026-12-27,2027-01-01
-slf-BER1,"Lagalb",slf.ch,46.431481,10.023643,2956,2026-12-27,2027-01-01
-slf-BER2,"Motta Bianca",slf.ch,46.420571,10.029201,2447,2026-12-27,2027-01-01
-slf-BER3,"Puoz Bass",slf.ch,46.440915,9.91589,2625,2026-12-27,2027-01-01
-slf-BEV1,"Cho d'Valetta",slf.ch,46.548854,9.853534,2490,2026-12-27,2027-01-01
-slf-BEV2,"Valetta",slf.ch,46.539564,9.83709,2512,2026-12-27,2027-01-01
-slf-BIN4,"Schapleralpa",slf.ch,46.348227,8.208991,2354,2026-12-27,2027-01-01
-slf-BOG1,"Martschenspitz",slf.ch,46.328267,8.460046,2688,2026-12-27,2027-01-01
-slf-BOG2,"Hendar Furggu",slf.ch,46.333803,8.471618,2299,2026-12-27,2027-01-01
-slf-BOG3,"Bombögn Wind",slf.ch,46.306222,8.490981,2179,2026-12-27,2027-01-01
-slf-BOR2,"Bortelsee",slf.ch,46.290531,8.109302,2517,2026-12-27,2027-01-01
-slf-BOV1,"Pointe de Boveire",slf.ch,45.994521,7.239881,3211,2026-12-27,2027-01-01
-slf-BOV2,"Pointe de Toules",slf.ch,45.984792,7.237207,2687,2026-12-27,2027-01-01
-slf-BRU2,"Ganda Plana",slf.ch,46.26169,10.16702,2355,2026-12-27,2027-01-01
-slf-CAM1,"Tremorgio",slf.ch,46.482695,8.700381,2668,2026-12-27,2027-01-01
-slf-CAM2,"Fontane",slf.ch,46.465725,8.717472,2216,2026-12-27,2027-01-01
-slf-CAM3,"Solco",slf.ch,46.487575,8.708883,2257,2026-12-27,2027-01-01
+slf-ALI2,"Chenau",slf.ch,46.488632,6.993298,1708,2026-12-27,2027-01-02
+slf-AMD1,"Mattstock",slf.ch,47.169691,9.135592,1932,2026-12-27,2027-01-02
+slf-AMD2,"Bärenfall",slf.ch,47.170837,9.146883,1610,2026-12-27,2027-01-02
+slf-ANV1,"Corne de Sorebois",slf.ch,46.150764,7.586665,2895,2026-12-27,2027-01-02
+slf-ANV2,"Orzival",slf.ch,46.188277,7.535372,2640,2026-12-27,2027-01-02
+slf-ANV3,"Tracuit",slf.ch,46.121164,7.656401,2589,2026-12-27,2027-01-02
+slf-ARO1,"La Cassorte",slf.ch,46.035367,7.43529,3300,2026-12-27,2027-01-02
+slf-ARO2,"Les Fontanesses",slf.ch,46.028782,7.445855,2847,2026-12-27,2027-01-02
+slf-ARO3,"Bréona",slf.ch,46.08742,7.56206,2602,2026-12-27,2027-01-02
+slf-ATT2,"Lac des Vaux",slf.ch,46.105287,7.269918,2550,2026-12-27,2027-01-02
+slf-BED1,"Lucendro",slf.ch,46.53889,8.519466,2963,2026-12-27,2027-01-02
+slf-BED3,"Cassinello",slf.ch,46.491159,8.521914,2101,2026-12-27,2027-01-02
+slf-BED4,"Sabbioni",slf.ch,46.52563,8.496418,2305,2026-12-27,2027-01-02
+slf-BEL2,"Belalp",slf.ch,46.394846,7.974175,2554,2026-12-27,2027-01-02
+slf-BER1,"Lagalb",slf.ch,46.431481,10.023643,2956,2026-12-27,2027-01-02
+slf-BER2,"Motta Bianca",slf.ch,46.420571,10.029201,2447,2026-12-27,2027-01-02
+slf-BER3,"Puoz Bass",slf.ch,46.440915,9.91589,2625,2026-12-27,2027-01-02
+slf-BEV1,"Cho d'Valetta",slf.ch,46.548854,9.853534,2490,2026-12-27,2027-01-02
+slf-BEV2,"Valetta",slf.ch,46.539564,9.83709,2512,2026-12-27,2027-01-02
+slf-BIN4,"Schapleralpa",slf.ch,46.348227,8.208991,2354,2026-12-27,2027-01-02
+slf-BOG1,"Martschenspitz",slf.ch,46.328267,8.460046,2688,2026-12-27,2027-01-02
+slf-BOG2,"Hendar Furggu",slf.ch,46.333803,8.471618,2299,2026-12-27,2027-01-02
+slf-BOG3,"Bombögn Wind",slf.ch,46.306222,8.490981,2179,2026-12-27,2027-01-02
+slf-BOR2,"Bortelsee",slf.ch,46.290531,8.109302,2517,2026-12-27,2027-01-02
+slf-BOV1,"Pointe de Boveire",slf.ch,45.994521,7.239881,3211,2026-12-27,2027-01-02
+slf-BOV2,"Pointe de Toules",slf.ch,45.984792,7.237207,2687,2026-12-27,2027-01-02
+slf-BRU2,"Ganda Plana",slf.ch,46.26169,10.16702,2355,2026-12-27,2027-01-02
+slf-CAM1,"Tremorgio",slf.ch,46.482695,8.700381,2668,2026-12-27,2027-01-02
+slf-CAM2,"Fontane",slf.ch,46.465725,8.717472,2216,2026-12-27,2027-01-02
+slf-CAM3,"Solco",slf.ch,46.487575,8.708883,2257,2026-12-27,2027-01-02
 slf-CHA1,"La Para",slf.ch,46.382898,7.152452,2540,2026-12-27,2026-12-31
-slf-CHA2,"Pierres Fendues",slf.ch,46.376962,7.163986,2218,2026-12-27,2027-01-01
-slf-CHA3,"Col de Bretaye",slf.ch,46.325197,7.073748,1780,2026-12-27,2027-01-01
-slf-CMA2,"La Fuorcla",slf.ch,46.846872,9.183455,2325,2026-12-27,2027-01-01
+slf-CHA2,"Pierres Fendues",slf.ch,46.376962,7.163986,2218,2026-12-27,2027-01-02
+slf-CHA3,"Col de Bretaye",slf.ch,46.325197,7.073748,1780,2026-12-27,2027-01-02
+slf-CMA2,"La Fuorcla",slf.ch,46.846872,9.183455,2325,2026-12-27,2027-01-02
 slf-CON2,"Etang de Trente Pas",slf.ch,46.289739,7.274208,2229,2026-12-27,2027-01-01
 slf-CSL2,"Col du Chasseral",slf.ch,47.116315,7.031337,1455,2026-12-27,2026-12-31
-slf-DAV1,"Chrachenhorn",slf.ch,46.68851,9.81431,2890,2026-12-27,2027-01-01
-slf-DAV2,"Bärentälli",slf.ch,46.698888,9.819411,2558,2026-12-27,2027-01-01
-slf-DAV3,"Hanengretji",slf.ch,46.788833,9.77399,2455,2026-12-27,2027-01-01
-slf-DAV4,"Frauentobel",slf.ch,46.784194,9.784702,2330,2026-12-27,2027-01-01
-slf-DAV6,"Luksch Alp",slf.ch,46.782594,9.891263,2290,2026-12-27,2027-01-01
-slf-DIA2,"Tsanfleuron",slf.ch,46.315404,7.241038,2569,2026-12-27,2027-01-01
-slf-DTR1,"Costa",slf.ch,46.548067,8.866094,2388,2026-12-27,2027-01-01
-slf-DTR2,"Preda",slf.ch,46.542866,8.86906,2057,2026-12-27,2027-01-01
-slf-EGH2,"Flesch",slf.ch,46.416811,8.091715,2500,2026-12-27,2027-01-01
-slf-ELA1,"Piz Salteras",slf.ch,46.581528,9.708234,3110,2026-12-27,2027-01-01
-slf-ELA2,"Tschitta",slf.ch,46.591425,9.714694,2726,2026-12-27,2027-01-01
-slf-ELA3,"Muot",slf.ch,46.603034,9.769788,2306,2026-12-27,2027-01-01
-slf-ELM1,"Mittler Blistock",slf.ch,46.931471,9.120569,2447,2026-12-27,2027-01-01
-slf-ELM2,"Chüebodensee",slf.ch,46.935609,9.136501,2058,2026-12-27,2027-01-01
-slf-ELM3,"Maadgrat",slf.ch,46.894659,9.173698,2433,2026-12-27,2027-01-01
-slf-ELM4,"Chli Mittaghorn",slf.ch,46.893052,9.164479,2378,2026-12-27,2027-01-01
-slf-ELS1,"Elsighorn",slf.ch,46.534689,7.63964,2340,2026-12-29,2027-01-01
-slf-ELS2,"Elsige",slf.ch,46.529602,7.641641,2143,2026-12-27,2027-01-01
-slf-ENG1,"Gulderstock",slf.ch,46.993127,9.201583,2510,2026-12-27,2027-01-01
-slf-ENG2,"Fitteren",slf.ch,46.992782,9.189448,2162,2026-12-27,2027-01-01
-slf-FAE1,"Albristhorn",slf.ch,46.497117,7.489337,2761,2026-12-27,2027-01-01
-slf-FAE2,"Färmel",slf.ch,46.520413,7.495249,1971,2026-12-27,2027-01-01
-slf-FIR2,"Schmidigen-Bidmeren",slf.ch,46.668777,8.064403,2111,2026-12-27,2027-01-01
-slf-FIS2,"Fisi",slf.ch,46.471465,7.673883,2155,2026-12-27,2027-01-01
-slf-FLU2,"Flüelapass",slf.ch,46.752712,9.946445,2394,2026-12-27,2027-01-01
-slf-FNH1,"Le Luisin",slf.ch,46.120719,6.969971,2785,2026-12-27,2027-01-01
-slf-FNH2,"L'Ecreuleuse",slf.ch,46.100759,6.964104,2252,2026-12-27,2027-01-01
-slf-FOU1,"Le Portalet",slf.ch,45.991507,7.056001,3344,2026-12-27,2027-01-01
-slf-FOU2,"Glacier de l'Evole",slf.ch,45.971755,7.067234,2800,2026-12-27,2027-01-01
-slf-FRA2,"Efra",slf.ch,46.338237,8.853177,2100,2026-12-27,2027-01-01
-slf-FRA3,"Costa",slf.ch,46.351958,8.818115,2170,2026-12-27,2027-01-01
-slf-FUL1,"Grand Chavalard",slf.ch,46.178679,7.113035,2899,2026-12-27,2027-01-01
-slf-FUL2,"Grand Cor",slf.ch,46.194684,7.089661,2602,2026-12-27,2027-01-01
-slf-FUS2,"Alpe di Röd",slf.ch,46.436421,8.620446,2390,2026-12-27,2027-01-01
-slf-GAD2,"Gschletteregg",slf.ch,46.744189,8.397488,2063,2026-12-27,2027-01-01
-slf-GAN1,"Sackhorn",slf.ch,46.439679,7.76625,3193,2026-12-27,2027-01-01
+slf-DAV1,"Chrachenhorn",slf.ch,46.68851,9.81431,2890,2026-12-27,2027-01-02
+slf-DAV2,"Bärentälli",slf.ch,46.698888,9.819411,2558,2026-12-27,2027-01-02
+slf-DAV3,"Hanengretji",slf.ch,46.788833,9.77399,2455,2026-12-27,2027-01-02
+slf-DAV4,"Frauentobel",slf.ch,46.784194,9.784702,2330,2026-12-27,2027-01-02
+slf-DAV6,"Luksch Alp",slf.ch,46.782594,9.891263,2290,2026-12-27,2027-01-02
+slf-DIA2,"Tsanfleuron",slf.ch,46.315404,7.241038,2569,2026-12-27,2027-01-02
+slf-DTR1,"Costa",slf.ch,46.548067,8.866094,2388,2026-12-27,2027-01-02
+slf-DTR2,"Preda",slf.ch,46.542866,8.86906,2057,2026-12-27,2027-01-02
+slf-EGH2,"Flesch",slf.ch,46.416811,8.091715,2500,2026-12-27,2027-01-02
+slf-ELA1,"Piz Salteras",slf.ch,46.581528,9.708234,3110,2026-12-27,2027-01-02
+slf-ELA2,"Tschitta",slf.ch,46.591425,9.714694,2726,2026-12-27,2027-01-02
+slf-ELA3,"Muot",slf.ch,46.603034,9.769788,2306,2026-12-27,2027-01-02
+slf-ELM1,"Mittler Blistock",slf.ch,46.931471,9.120569,2447,2026-12-27,2027-01-02
+slf-ELM2,"Chüebodensee",slf.ch,46.935609,9.136501,2058,2026-12-27,2027-01-02
+slf-ELM3,"Maadgrat",slf.ch,46.894659,9.173698,2433,2026-12-27,2027-01-02
+slf-ELM4,"Chli Mittaghorn",slf.ch,46.893052,9.164479,2378,2026-12-27,2027-01-02
+slf-ELS1,"Elsighorn",slf.ch,46.534689,7.63964,2340,2026-12-29,2027-01-02
+slf-ELS2,"Elsige",slf.ch,46.529602,7.641641,2143,2026-12-27,2027-01-02
+slf-ENG1,"Gulderstock",slf.ch,46.993127,9.201583,2510,2026-12-27,2027-01-02
+slf-ENG2,"Fitteren",slf.ch,46.992782,9.189448,2162,2026-12-27,2027-01-02
+slf-FAE1,"Albristhorn",slf.ch,46.497117,7.489337,2761,2026-12-27,2027-01-02
+slf-FAE2,"Färmel",slf.ch,46.520413,7.495249,1971,2026-12-27,2027-01-02
+slf-FIR2,"Schmidigen-Bidmeren",slf.ch,46.668777,8.064403,2111,2026-12-27,2027-01-02
+slf-FIS2,"Fisi",slf.ch,46.471465,7.673883,2155,2026-12-27,2027-01-02
+slf-FLU2,"Flüelapass",slf.ch,46.752712,9.946445,2394,2026-12-27,2027-01-02
+slf-FNH1,"Le Luisin",slf.ch,46.120719,6.969971,2785,2026-12-27,2027-01-02
+slf-FNH2,"L'Ecreuleuse",slf.ch,46.100759,6.964104,2252,2026-12-27,2027-01-02
+slf-FOU1,"Le Portalet",slf.ch,45.991507,7.056001,3344,2026-12-27,2027-01-02
+slf-FOU2,"Glacier de l'Evole",slf.ch,45.971755,7.067234,2800,2026-12-27,2027-01-02
+slf-FRA2,"Efra",slf.ch,46.338237,8.853177,2100,2026-12-27,2027-01-02
+slf-FRA3,"Costa",slf.ch,46.351958,8.818115,2170,2026-12-27,2027-01-02
+slf-FUL1,"Grand Chavalard",slf.ch,46.178679,7.113035,2899,2026-12-27,2027-01-02
+slf-FUL2,"Grand Cor",slf.ch,46.194684,7.089661,2602,2026-12-27,2027-01-02
+slf-FUS2,"Alpe di Röd",slf.ch,46.436421,8.620446,2390,2026-12-27,2027-01-02
+slf-GAD2,"Gschletteregg",slf.ch,46.744189,8.397488,2063,2026-12-27,2027-01-02
+slf-GAN1,"Sackhorn",slf.ch,46.439679,7.76625,3193,2026-12-27,2027-01-02
 slf-GAN2,"Gandegg",slf.ch,46.429261,7.760606,2710,2026-12-27,2027-01-01
-slf-GLA2,"Guppen",slf.ch,46.996629,9.037582,1632,2026-12-27,2027-01-01
-slf-GOM1,"Chummehorn",slf.ch,46.42146,8.242044,2728,2026-12-27,2027-01-01
-slf-GOM2,"Bodmerchumma",slf.ch,46.420456,8.232494,2439,2026-12-27,2027-01-01
-slf-GOM3,"Treichbode",slf.ch,46.489142,8.22855,2427,2026-12-27,2027-01-01
-slf-GOR2,"Gornergratsee",slf.ch,45.987192,7.783599,2953,2026-12-27,2027-01-01
-slf-GOS2,"Rientallücke",slf.ch,46.673265,8.631772,2325,2026-12-27,2027-01-01
-slf-GOS3,"Gütsch",slf.ch,46.65642,8.606967,2209,2026-12-27,2027-01-01
-slf-GRA1,"Jumelles",slf.ch,46.352251,6.813629,2210,2026-12-27,2027-01-01
-slf-GRA2,"Loz",slf.ch,46.346062,6.78355,1984,2026-12-27,2027-01-01
-slf-GUT1,"Bänzlauistock",slf.ch,46.692522,8.277976,2528,2026-12-27,2027-01-01
-slf-GUT2,"Homad",slf.ch,46.67931,8.289691,2115,2026-12-27,2027-01-01
-slf-HTR1,"Chilchalphorn",slf.ch,46.533351,9.154144,3040,2026-12-27,2027-01-01
-slf-HTR2,"Alp Piänetsch",slf.ch,46.544379,9.204335,2147,2026-12-27,2027-01-01
-slf-HTR3,"Unter Surettasee",slf.ch,46.53655,9.348527,2200,2026-12-27,2027-01-01
-slf-ILI1,"Pointe des Mossettes",slf.ch,46.190573,6.816213,2276,2026-12-27,2027-01-01
-slf-ILI2,"Les Collines",slf.ch,46.191356,6.827797,2022,2026-12-27,2027-01-01
-slf-JAU1,"Chörblispitz",slf.ch,46.629685,7.26895,2103,2026-12-27,2027-01-01
-slf-JAU2,"Fochsen",slf.ch,46.633049,7.274541,1707,2026-12-27,2027-01-01
-slf-JUL1,"Piz Bardella",slf.ch,46.482336,9.702893,2838,2026-12-27,2027-01-01
-slf-JUL2,"Vairana",slf.ch,46.478497,9.692311,2426,2026-12-27,2027-01-01
-slf-KES1,"Piz Val Müra",slf.ch,46.628259,9.900665,3152,2026-12-27,2027-01-01
-slf-KES2,"Porta d'Es-cha",slf.ch,46.621284,9.898139,2727,2026-12-27,2027-01-01
-slf-KLO1,"Sant Jaggem",slf.ch,46.920811,9.868491,2542,2026-12-27,2027-01-01
-slf-KLO2,"Madrisa",slf.ch,46.909115,9.873859,2147,2026-12-27,2027-01-01
-slf-KLO3,"Gatschiefer",slf.ch,46.841271,9.931672,2299,2026-12-27,2027-01-01
-slf-KLT1,"Wiggis",slf.ch,47.06531,9.025385,2282,2026-12-27,2027-01-01
-slf-KLT3,"Ruoggis, Unter Stafel",slf.ch,47.03062,8.96921,1258,2026-12-27,2027-01-01
-slf-KLT4,"Schiiterböden",slf.ch,47.047001,8.985869,1745,2026-12-27,2027-01-01
-slf-LAG1,"Lagrev",slf.ch,46.448891,9.733082,3085,2026-12-27,2027-01-01
-slf-LAG3,"Materdell",slf.ch,46.424527,9.697772,2300,2026-12-27,2027-01-01
+slf-GLA2,"Guppen",slf.ch,46.996629,9.037582,1632,2026-12-27,2027-01-02
+slf-GOM1,"Chummehorn",slf.ch,46.42146,8.242044,2728,2026-12-27,2027-01-02
+slf-GOM2,"Bodmerchumma",slf.ch,46.420456,8.232494,2439,2026-12-27,2027-01-02
+slf-GOM3,"Treichbode",slf.ch,46.489142,8.22855,2427,2026-12-27,2027-01-02
+slf-GOR2,"Gornergratsee",slf.ch,45.987192,7.783599,2953,2026-12-27,2027-01-02
+slf-GOS2,"Rientallücke",slf.ch,46.673265,8.631772,2325,2026-12-27,2027-01-02
+slf-GOS3,"Gütsch",slf.ch,46.65642,8.606967,2209,2026-12-27,2027-01-02
+slf-GRA1,"Jumelles",slf.ch,46.352251,6.813629,2210,2026-12-27,2027-01-02
+slf-GRA2,"Loz",slf.ch,46.346062,6.78355,1984,2026-12-27,2027-01-02
+slf-GUT1,"Bänzlauistock",slf.ch,46.692522,8.277976,2528,2026-12-27,2027-01-02
+slf-GUT2,"Homad",slf.ch,46.67931,8.289691,2115,2026-12-27,2027-01-02
+slf-HTR1,"Chilchalphorn",slf.ch,46.533351,9.154144,3040,2026-12-27,2027-01-02
+slf-HTR2,"Alp Piänetsch",slf.ch,46.544379,9.204335,2147,2026-12-27,2027-01-02
+slf-HTR3,"Unter Surettasee",slf.ch,46.53655,9.348527,2200,2026-12-27,2027-01-02
+slf-ILI1,"Pointe des Mossettes",slf.ch,46.190573,6.816213,2276,2026-12-27,2027-01-02
+slf-ILI2,"Les Collines",slf.ch,46.191356,6.827797,2022,2026-12-27,2027-01-02
+slf-JAU1,"Chörblispitz",slf.ch,46.629685,7.26895,2103,2026-12-27,2027-01-02
+slf-JAU2,"Fochsen",slf.ch,46.633049,7.274541,1707,2026-12-27,2027-01-02
+slf-JUL1,"Piz Bardella",slf.ch,46.482336,9.702893,2838,2026-12-27,2027-01-02
+slf-JUL2,"Vairana",slf.ch,46.478497,9.692311,2426,2026-12-27,2027-01-02
+slf-KES1,"Piz Val Müra",slf.ch,46.628259,9.900665,3152,2026-12-27,2027-01-02
+slf-KES2,"Porta d'Es-cha",slf.ch,46.621284,9.898139,2727,2026-12-27,2027-01-02
+slf-KLO1,"Sant Jaggem",slf.ch,46.920811,9.868491,2542,2026-12-27,2027-01-02
+slf-KLO2,"Madrisa",slf.ch,46.909115,9.873859,2147,2026-12-27,2027-01-02
+slf-KLO3,"Gatschiefer",slf.ch,46.841271,9.931672,2299,2026-12-27,2027-01-02
+slf-KLT1,"Wiggis",slf.ch,47.06531,9.025385,2282,2026-12-27,2027-01-02
+slf-KLT3,"Ruoggis, Unter Stafel",slf.ch,47.03062,8.96921,1258,2026-12-27,2027-01-02
+slf-KLT4,"Schiiterböden",slf.ch,47.047001,8.985869,1745,2026-12-27,2027-01-02
+slf-LAG1,"Lagrev",slf.ch,46.448891,9.733082,3085,2026-12-27,2027-01-02
+slf-LAG3,"Materdell",slf.ch,46.424527,9.697772,2300,2026-12-27,2027-01-02
 slf-LAU1,"Lauenehore",slf.ch,46.440208,7.354504,2476,2026-12-27,2026-12-31
-slf-LAU2,"Trüttlisbergpass",slf.ch,46.426029,7.379867,1970,2026-12-27,2027-01-01
-slf-LAV1,"Gonda Cotschna",slf.ch,46.784326,10.112328,2405,2026-12-27,2027-01-01
-slf-LHO2,"Russisprung",slf.ch,46.582791,7.943742,2150,2026-12-27,2027-01-01
-slf-LUK1,"Piz Gannaretsch",slf.ch,46.611909,8.786547,3040,2026-12-27,2027-01-01
-slf-LUK2,"Lai Verd",slf.ch,46.604153,8.783521,2555,2026-12-27,2027-01-01
-slf-LUM2,"Lumpegna Süd",slf.ch,46.73118,8.86169,2365,2026-12-27,2027-01-01
-slf-LUM3,"Lumpegna Nord",slf.ch,46.73228,8.86257,2355,2026-12-27,2027-01-01
-slf-MAE2,"Itramen",slf.ch,46.618649,7.943542,2162,2026-12-27,2027-01-01
-slf-MAN1,"Männlichen",slf.ch,46.618115,7.938067,2341,2026-12-27,2027-01-01
-slf-MEI2,"Laucheren",slf.ch,46.743768,8.551014,2220,2026-12-27,2027-01-01
-slf-MES1,"Piz Pian Grand",slf.ch,46.417482,9.155697,2688,2026-12-27,2027-01-01
-slf-MES2,"Pian Grand",slf.ch,46.414011,9.160297,2384,2026-12-27,2027-01-01
-slf-MLB1,"Spitz",slf.ch,47.086761,9.623993,2186,2026-12-27,2027-01-01
-slf-MLB2,"Bärgtälli",slf.ch,47.088468,9.61177,1974,2026-12-27,2027-01-01
-slf-MTR2,"Predanass",slf.ch,46.408726,8.917591,1884,2026-12-27,2027-01-01
-slf-MUN1,"Gärsthorn",slf.ch,46.343827,7.916701,2926,2026-12-27,2027-01-01
-slf-MUN2,"Chiematte",slf.ch,46.333068,7.925203,2205,2026-12-27,2027-01-01
-slf-MUO1,"Wasserbergfirst",slf.ch,46.93935,8.786853,2325,2026-12-27,2027-01-01
-slf-MUO2,"Rupperslaui",slf.ch,46.938217,8.745621,2083,2026-12-27,2027-01-01
-slf-MUT1,"Ruchi",slf.ch,46.863574,9.04508,3103,2026-12-27,2027-01-01
-slf-MUT2,"Mutten",slf.ch,46.858758,9.017484,2481,2026-12-27,2027-01-01
-slf-NAR1,"Motto Crostel",slf.ch,46.465104,8.866917,2299,2026-12-27,2027-01-01
-slf-NAR2,"Bassa di Nara",slf.ch,46.472991,8.868636,2077,2026-12-27,2027-01-01
-slf-NAS2,"Schlivèra",slf.ch,46.815038,10.255321,2350,2026-12-27,2027-01-01
-slf-NEN1,"Creppon Blanc",slf.ch,46.143128,7.354023,2713,2026-12-27,2027-01-01
-slf-NEN3,"Combatzeline",slf.ch,46.143184,7.335297,2203,2026-12-27,2027-01-01
-slf-OBM2,"Obere Meiel",slf.ch,46.421773,7.214386,2097,2026-12-27,2027-01-01
-slf-OBW1,"Sidelhorn",slf.ch,46.549849,8.308415,2733,2026-12-27,2027-01-01
-slf-OBW2,"Jostsee",slf.ch,46.545221,8.315956,2432,2026-12-27,2026-12-31
-slf-OBW3,"Mällige",slf.ch,46.507862,8.354478,2194,2026-12-27,2027-01-01
-slf-OFE1,"Piz Dora",slf.ch,46.605056,10.306127,2949,2026-12-27,2027-01-01
-slf-OFE2,"Murtaröl",slf.ch,46.631706,10.289051,2359,2026-12-27,2027-01-01
-slf-ORT2,"Ortstock Matt",slf.ch,46.918082,8.95855,1824,2026-12-27,2027-01-01
-slf-OTT2,"Ottere",slf.ch,46.539702,7.561637,2017,2026-12-27,2027-01-01
-slf-PAR2,"Kreuzweg",slf.ch,46.851725,9.804844,2290,2026-12-27,2027-01-01
-slf-PLD2,"Primelod",slf.ch,46.426355,7.250623,2050,2026-12-27,2027-01-01
-slf-PMA2,"Colms da Parsonz",slf.ch,46.580076,9.537387,2429,2026-12-27,2027-01-01
-slf-PUZ1,"La Muota",slf.ch,46.623273,8.856811,2425,2026-12-27,2027-01-01
-slf-PUZ2,"Ils Plauns",slf.ch,46.626351,8.862455,2196,2026-12-27,2027-01-01
-slf-RNZ3,"Rienzenstock",slf.ch,46.684788,8.625968,2390,2026-12-27,2027-01-01
-slf-ROA1,"Brienzer Rothorn",slf.ch,46.78712,8.046917,2348,2026-12-27,2027-01-01
-slf-ROA2,"Rotschalp",slf.ch,46.774319,7.993941,1875,2026-12-27,2027-01-01
-slf-ROT3,"Plang Bi",slf.ch,46.733116,9.604385,2495,2026-12-27,2027-01-01
-slf-SAA1,"Platthorn",slf.ch,46.166345,7.861273,3245,2026-12-27,2027-01-01
-slf-SAA2,"Seetal",slf.ch,46.171835,7.879353,2480,2026-12-27,2027-01-01
-slf-SAA4,"Gibidum",slf.ch,46.124467,7.905531,2680,2026-12-27,2027-01-01
-slf-SAA5,"Mälliga",slf.ch,46.127483,7.981385,2952,2026-12-27,2027-01-01
-slf-SCA1,"Gross Windgällen",slf.ch,46.807255,8.732132,3187,2026-12-27,2027-01-01
-slf-SCA2,"Seewli",slf.ch,46.812955,8.717343,2032,2026-12-27,2027-01-01
-slf-SCA3,"Alpler Tor",slf.ch,46.891538,8.779539,2338,2026-12-27,2027-01-01
-slf-SCB2,"Schönbüel",slf.ch,46.779375,8.103438,1777,2026-12-27,2027-01-01
-slf-SCH1,"Schilthorn",slf.ch,46.557313,7.835202,2996,2026-12-27,2027-01-01
-slf-SCH2,"Türliboden",slf.ch,46.576916,7.834732,2332,2026-12-27,2027-01-01
-slf-SHE2,"Schibe",slf.ch,46.748825,7.812449,1852,2026-12-27,2027-01-01
-slf-SIM1,"Cima del Simano",slf.ch,46.46251,8.971946,2579,2026-12-27,2027-01-01
-slf-SIM2,"Piano del Simano",slf.ch,46.467455,8.980823,2450,2026-12-27,2027-01-01
-slf-SLF2,"Davos Stilli (SLF)",slf.ch,46.812767,9.848265,1563,2026-12-27,2027-01-01
-slf-SMN2,"Ravaischer Salaas",slf.ch,46.95638,10.33834,2512,2026-12-27,2027-01-01
-slf-SPN1,"Chesselhorn",slf.ch,46.218276,8.081379,2980,2026-12-27,2027-01-01
-slf-SPN2,"Ze Seewe",slf.ch,46.229444,8.117624,2620,2026-12-27,2027-01-01
-slf-SPN3,"Wenghorn",slf.ch,46.178012,8.045175,2424,2026-12-27,2027-01-01
-slf-STH2,"Vorderstocken",slf.ch,46.682049,7.519649,1791,2026-12-27,2027-01-01
-slf-STN2,"Oberer Stelligletscher",slf.ch,46.167811,7.750559,2914,2026-12-27,2027-01-01
-slf-SWM1,"Schwarzmönch",slf.ch,46.551367,7.927542,2673,2026-12-27,2027-01-01
-slf-TAM1,"Wildseehorn",slf.ch,46.967422,9.39975,2689,2026-12-27,2027-01-01
-slf-TAM2,"Wildsee",slf.ch,46.968364,9.390925,2468,2026-12-27,2027-01-01
-slf-TAM3,"Schaftäli",slf.ch,46.890984,9.458167,2166,2026-12-27,2027-01-01
-slf-TIT2,"Titlisboden",slf.ch,46.786009,8.409482,2149,2026-12-27,2027-01-01
-slf-TRU1,"Schwarzhorn",slf.ch,46.383447,7.570579,3088,2026-12-27,2027-01-01
-slf-TRU2,"Trubelboden",slf.ch,46.370951,7.585572,2459,2026-12-27,2027-01-01
+slf-LAU2,"Trüttlisbergpass",slf.ch,46.426029,7.379867,1970,2026-12-27,2027-01-02
+slf-LAV1,"Gonda Cotschna",slf.ch,46.784326,10.112328,2405,2026-12-27,2027-01-02
+slf-LHO2,"Russisprung",slf.ch,46.582791,7.943742,2150,2026-12-27,2027-01-02
+slf-LUK1,"Piz Gannaretsch",slf.ch,46.611909,8.786547,3040,2026-12-27,2027-01-02
+slf-LUK2,"Lai Verd",slf.ch,46.604153,8.783521,2555,2026-12-27,2027-01-02
+slf-LUM2,"Lumpegna Süd",slf.ch,46.73118,8.86169,2365,2026-12-27,2027-01-02
+slf-LUM3,"Lumpegna Nord",slf.ch,46.73228,8.86257,2355,2026-12-27,2027-01-02
+slf-MAE2,"Itramen",slf.ch,46.618649,7.943542,2162,2026-12-27,2027-01-02
+slf-MAN1,"Männlichen",slf.ch,46.618115,7.938067,2341,2026-12-27,2027-01-02
+slf-MEI2,"Laucheren",slf.ch,46.743768,8.551014,2220,2026-12-27,2027-01-02
+slf-MES1,"Piz Pian Grand",slf.ch,46.417482,9.155697,2688,2026-12-27,2027-01-02
+slf-MES2,"Pian Grand",slf.ch,46.414011,9.160297,2384,2026-12-27,2027-01-02
+slf-MLB1,"Spitz",slf.ch,47.086761,9.623993,2186,2026-12-27,2027-01-02
+slf-MLB2,"Bärgtälli",slf.ch,47.088468,9.61177,1974,2026-12-27,2027-01-02
+slf-MTR2,"Predanass",slf.ch,46.408726,8.917591,1884,2026-12-27,2027-01-02
+slf-MUN1,"Gärsthorn",slf.ch,46.343827,7.916701,2926,2026-12-27,2027-01-02
+slf-MUN2,"Chiematte",slf.ch,46.333068,7.925203,2205,2026-12-27,2027-01-02
+slf-MUO1,"Wasserbergfirst",slf.ch,46.93935,8.786853,2325,2026-12-27,2027-01-02
+slf-MUO2,"Rupperslaui",slf.ch,46.938217,8.745621,2083,2026-12-27,2027-01-02
+slf-MUT1,"Ruchi",slf.ch,46.863574,9.04508,3103,2026-12-27,2027-01-02
+slf-MUT2,"Mutten",slf.ch,46.858758,9.017484,2481,2026-12-27,2027-01-02
+slf-NAR1,"Motto Crostel",slf.ch,46.465104,8.866917,2299,2026-12-27,2027-01-02
+slf-NAR2,"Bassa di Nara",slf.ch,46.472991,8.868636,2077,2026-12-27,2027-01-02
+slf-NAS2,"Schlivèra",slf.ch,46.815038,10.255321,2350,2026-12-27,2027-01-02
+slf-NEN1,"Creppon Blanc",slf.ch,46.143128,7.354023,2713,2026-12-27,2027-01-02
+slf-NEN3,"Combatzeline",slf.ch,46.143184,7.335297,2203,2026-12-27,2027-01-02
+slf-OBM2,"Obere Meiel",slf.ch,46.421773,7.214386,2097,2026-12-27,2027-01-02
+slf-OBW1,"Sidelhorn",slf.ch,46.549849,8.308415,2733,2026-12-27,2027-01-02
+slf-OBW2,"Jostsee",slf.ch,46.545221,8.315956,2432,2026-12-27,2027-01-02
+slf-OBW3,"Mällige",slf.ch,46.507862,8.354478,2194,2026-12-27,2027-01-02
+slf-OFE1,"Piz Dora",slf.ch,46.605056,10.306127,2949,2026-12-27,2027-01-02
+slf-OFE2,"Murtaröl",slf.ch,46.631706,10.289051,2359,2026-12-27,2027-01-02
+slf-ORT2,"Ortstock Matt",slf.ch,46.918082,8.95855,1824,2026-12-27,2027-01-02
+slf-OTT2,"Ottere",slf.ch,46.539702,7.561637,2017,2026-12-27,2027-01-02
+slf-PAR2,"Kreuzweg",slf.ch,46.851725,9.804844,2290,2026-12-27,2027-01-02
+slf-PLD2,"Primelod",slf.ch,46.426355,7.250623,2050,2026-12-27,2027-01-02
+slf-PMA2,"Colms da Parsonz",slf.ch,46.580076,9.537387,2429,2026-12-27,2027-01-02
+slf-PUZ1,"La Muota",slf.ch,46.623273,8.856811,2425,2026-12-27,2027-01-02
+slf-PUZ2,"Ils Plauns",slf.ch,46.626351,8.862455,2196,2026-12-27,2027-01-02
+slf-RNZ3,"Rienzenstock",slf.ch,46.684788,8.625968,2390,2026-12-27,2027-01-02
+slf-ROA1,"Brienzer Rothorn",slf.ch,46.78712,8.046917,2348,2026-12-27,2027-01-02
+slf-ROA2,"Rotschalp",slf.ch,46.774319,7.993941,1875,2026-12-27,2027-01-02
+slf-ROT3,"Plang Bi",slf.ch,46.733116,9.604385,2495,2026-12-27,2027-01-02
+slf-SAA1,"Platthorn",slf.ch,46.166345,7.861273,3245,2026-12-27,2027-01-02
+slf-SAA2,"Seetal",slf.ch,46.171835,7.879353,2480,2026-12-27,2027-01-02
+slf-SAA4,"Gibidum",slf.ch,46.124467,7.905531,2680,2026-12-27,2027-01-02
+slf-SAA5,"Mälliga",slf.ch,46.127483,7.981385,2952,2026-12-27,2027-01-02
+slf-SCA1,"Gross Windgällen",slf.ch,46.807255,8.732132,3187,2026-12-27,2027-01-02
+slf-SCA2,"Seewli",slf.ch,46.812955,8.717343,2032,2026-12-27,2027-01-02
+slf-SCA3,"Alpler Tor",slf.ch,46.891538,8.779539,2338,2026-12-27,2027-01-02
+slf-SCB2,"Schönbüel",slf.ch,46.779375,8.103438,1777,2026-12-27,2027-01-02
+slf-SCH1,"Schilthorn",slf.ch,46.557313,7.835202,2996,2026-12-27,2027-01-02
+slf-SCH2,"Türliboden",slf.ch,46.576916,7.834732,2332,2026-12-27,2027-01-02
+slf-SHE2,"Schibe",slf.ch,46.748825,7.812449,1852,2026-12-27,2027-01-02
+slf-SIM1,"Cima del Simano",slf.ch,46.46251,8.971946,2579,2026-12-27,2027-01-02
+slf-SIM2,"Piano del Simano",slf.ch,46.467455,8.980823,2450,2026-12-27,2027-01-02
+slf-SLF2,"Davos Stilli (SLF)",slf.ch,46.812767,9.848265,1563,2026-12-27,2027-01-02
+slf-SMN2,"Ravaischer Salaas",slf.ch,46.95638,10.33834,2512,2026-12-27,2027-01-02
+slf-SPN1,"Chesselhorn",slf.ch,46.218276,8.081379,2980,2026-12-27,2027-01-02
+slf-SPN2,"Ze Seewe",slf.ch,46.229444,8.117624,2620,2026-12-27,2027-01-02
+slf-SPN3,"Wenghorn",slf.ch,46.178012,8.045175,2424,2026-12-27,2027-01-02
+slf-STH2,"Vorderstocken",slf.ch,46.682049,7.519649,1791,2026-12-27,2027-01-02
+slf-STN2,"Oberer Stelligletscher",slf.ch,46.167811,7.750559,2914,2026-12-27,2027-01-02
+slf-SWM1,"Schwarzmönch",slf.ch,46.551367,7.927542,2673,2026-12-27,2027-01-02
+slf-TAM1,"Wildseehorn",slf.ch,46.967422,9.39975,2689,2026-12-27,2027-01-02
+slf-TAM2,"Wildsee",slf.ch,46.968364,9.390925,2468,2026-12-27,2027-01-02
+slf-TAM3,"Schaftäli",slf.ch,46.890984,9.458167,2166,2026-12-27,2027-01-02
+slf-TIT2,"Titlisboden",slf.ch,46.786009,8.409482,2149,2026-12-27,2027-01-02
+slf-TRU1,"Schwarzhorn",slf.ch,46.383447,7.570579,3088,2026-12-27,2027-01-02
+slf-TRU2,"Trubelboden",slf.ch,46.370951,7.585572,2459,2026-12-27,2027-01-02
 slf-TUJ1,"Crispalt",slf.ch,46.683729,8.69449,3028,2026-12-27,2027-01-01
 slf-TUJ2,"Culmatsch",slf.ch,46.68388,8.723751,2262,2026-12-27,2027-01-01
 slf-TUJ3,"Nual",slf.ch,46.647031,8.740223,2211,2026-12-27,2027-01-01
-slf-TUM1,"Piz Tumpiv",slf.ch,46.784976,8.992269,3041,2026-12-27,2027-01-01
-slf-TUM2,"Val Miez",slf.ch,46.781066,9.021468,2191,2026-12-27,2027-01-01
-slf-URS1,"Gross Schijen",slf.ch,46.668131,8.63831,2784,2026-12-27,2027-01-01
-slf-URS2,"Giltnasen",slf.ch,46.586786,8.513859,2169,2026-12-27,2027-01-01
-slf-VAL1,"Löita",slf.ch,46.549258,8.610848,2450,2026-12-27,2027-01-01
-slf-VAL2,"Vallascia",slf.ch,46.549038,8.61379,2268,2026-12-27,2027-01-01
+slf-TUM1,"Piz Tumpiv",slf.ch,46.784976,8.992269,3041,2026-12-27,2027-01-02
+slf-TUM2,"Val Miez",slf.ch,46.781066,9.021468,2191,2026-12-27,2027-01-02
+slf-URS1,"Gross Schijen",slf.ch,46.668131,8.63831,2784,2026-12-27,2027-01-02
+slf-URS2,"Giltnasen",slf.ch,46.586786,8.513859,2169,2026-12-27,2027-01-02
+slf-VAL1,"Löita",slf.ch,46.549258,8.610848,2450,2026-12-27,2027-01-02
+slf-VAL2,"Vallascia",slf.ch,46.549038,8.61379,2268,2026-12-27,2027-01-02
 slf-VDS1,"Crêta Besse",slf.ch,46.305191,7.352275,2696,2026-12-27,2027-01-01
-slf-VDS2,"Donin du Jour",slf.ch,46.321511,7.367505,2385,2026-12-27,2027-01-01
-slf-VIN1,"Piz Alpetta",slf.ch,46.928788,10.449316,2975,2026-12-27,2027-01-01
-slf-VIN2,"Alpetta",slf.ch,46.931767,10.442846,2729,2026-12-27,2027-01-01
-slf-VLS1,"Piz Aul",slf.ch,46.6228,9.125067,3121,2026-12-27,2027-01-01
-slf-VLS2,"Alp Calasa",slf.ch,46.674411,9.205241,2064,2026-12-27,2027-01-01
-slf-VRG3,"Porcaresc",slf.ch,46.240399,8.474954,2038,2026-12-27,2027-01-01
-slf-VSC1,"Piz San Jon Dadaint",slf.ch,46.75326,10.339132,3092,2026-12-27,2027-01-01
-slf-VSC2,"Trigl",slf.ch,46.748822,10.352906,2914,2026-12-27,2027-01-01
-slf-WFJ2,"Weissfluhjoch",slf.ch,46.829638,9.809289,2536,2026-12-27,2027-01-01
-slf-YBR2,"Wanne",slf.ch,47.035458,8.825416,1701,2026-12-27,2027-01-01
-slf-ZER1,"Platthorn",slf.ch,46.053659,7.736329,3345,2026-12-27,2027-01-01
-slf-ZER2,"Triftchumme",slf.ch,46.042177,7.727405,2752,2026-12-27,2027-01-01
-slf-ZER4,"Stafelalp",slf.ch,45.997989,7.702391,2408,2026-12-27,2027-01-01
-slf-ZNZ1,"Sarsura Pitschen",slf.ch,46.704252,9.997622,3133,2026-12-27,2027-01-01
-slf-ZNZ2,"Pülschezza",slf.ch,46.697716,10.018844,2677,2026-12-27,2026-12-31
-thunerwetter-westquartier,"Thun Westquartier",thunerwetter.ch,46.753666,7.621184,562,2026-12-27,2026-12-31
-windball-wb-17,"Curnaux",windball.ch,46.29704,7.024162,1154,2026-12-27,2027-01-01
-windball-wb-23,"Chaudzerya",windball.ch,46.502358,7.073641,1286,2026-12-27,2026-12-31
+slf-VDS2,"Donin du Jour",slf.ch,46.321511,7.367505,2385,2026-12-27,2027-01-02
+slf-VIN1,"Piz Alpetta",slf.ch,46.928788,10.449316,2975,2026-12-27,2027-01-02
+slf-VIN2,"Alpetta",slf.ch,46.931767,10.442846,2729,2026-12-27,2027-01-02
+slf-VLS1,"Piz Aul",slf.ch,46.6228,9.125067,3121,2026-12-27,2027-01-02
+slf-VLS2,"Alp Calasa",slf.ch,46.674411,9.205241,2064,2026-12-27,2027-01-02
+slf-VRG3,"Porcaresc",slf.ch,46.240399,8.474954,2038,2026-12-27,2027-01-02
+slf-VSC1,"Piz San Jon Dadaint",slf.ch,46.75326,10.339132,3092,2026-12-27,2027-01-02
+slf-VSC2,"Trigl",slf.ch,46.748822,10.352906,2914,2026-12-27,2027-01-02
+slf-WFJ2,"Weissfluhjoch",slf.ch,46.829638,9.809289,2536,2026-12-27,2027-01-02
+slf-YBR2,"Wanne",slf.ch,47.035458,8.825416,1701,2026-12-27,2027-01-02
+slf-ZER1,"Platthorn",slf.ch,46.053659,7.736329,3345,2026-12-27,2027-01-02
+slf-ZER2,"Triftchumme",slf.ch,46.042177,7.727405,2752,2026-12-27,2027-01-02
+slf-ZER4,"Stafelalp",slf.ch,45.997989,7.702391,2408,2026-12-27,2027-01-02
+slf-ZNZ1,"Sarsura Pitschen",slf.ch,46.704252,9.997622,3133,2026-12-27,2027-01-02
+slf-ZNZ2,"Pülschezza",slf.ch,46.697716,10.018844,2677,2026-12-27,2027-01-02
+thunerwetter-westquartier,"Thun Westquartier",thunerwetter.ch,46.753666,7.621184,562,2026-12-27,2027-01-02
+windball-wb-17,"Curnaux",windball.ch,46.29704,7.024162,1154,2026-12-27,2027-01-02
+windball-wb-23,"Chaudzerya",windball.ch,46.502358,7.073641,1286,2026-12-27,2027-01-02
 windball-wf-33,"Les Millets (Windfox)",windball.ch,46.504536,7.089665,1851,2026-12-27,2026-12-29
-windball-wf-35,"Morlon Beach (Windfox)",windball.ch,46.626369,7.095712,676,2026-12-27,2027-01-01
-windball-wf-37,"wf-37",windball.ch,46.506065,7.063346,829,2026-12-27,2027-01-01
-windline-4096,"Wetterstation Niederhünigen",windline.ch,46.868889,7.643889,840,2026-12-27,2027-01-01
-windline-4104,"Grindelwald First",windline.ch,46.657778,8.055,2150,2026-12-27,2027-01-01
-windline-4109,"Niederhorn",windline.ch,46.711389,7.776667,1960,2026-12-27,2027-01-01
-windline-4116,"Murtèl",windline.ch,46.431111,9.820278,2596,2026-12-27,2027-01-01
-windline-4201,"Linderen-Alp",windline.ch,46.869444,8.295556,1540,2026-12-27,2027-01-01
-windspots-CHGE03,"La Nautique",windspots.org,46.21425,6.171121,372,2026-12-27,2027-01-01
-windspots-CHGE04,"Salève, Les Crêts",windspots.org,46.128239,6.172977,1236,2026-12-27,2026-12-31
-windspots-CHGE08,"Creux de Genthod",windspots.org,46.263584,6.163828,376,2026-12-27,2026-12-31
+windball-wf-35,"Morlon Beach (Windfox)",windball.ch,46.626369,7.095712,676,2026-12-27,2027-01-02
+windball-wf-37,"wf-37",windball.ch,46.506065,7.063346,829,2026-12-27,2027-01-02
+windline-4096,"Wetterstation Niederhünigen",windline.ch,46.868889,7.643889,840,2026-12-27,2027-01-02
+windline-4104,"Grindelwald First",windline.ch,46.657778,8.055,2150,2026-12-27,2027-01-02
+windline-4109,"Niederhorn",windline.ch,46.711389,7.776667,1960,2026-12-27,2027-01-02
+windline-4116,"Murtèl",windline.ch,46.431111,9.820278,2596,2026-12-27,2027-01-02
+windline-4201,"Linderen-Alp",windline.ch,46.869444,8.295556,1540,2026-12-27,2027-01-02
+windspots-CHGE03,"La Nautique",windspots.org,46.21425,6.171121,372,2026-12-27,2027-01-02
+windspots-CHGE04,"Salève, Les Crêts",windspots.org,46.128239,6.172977,1236,2026-12-27,2027-01-01
+windspots-CHGE08,"Creux de Genthod",windspots.org,46.263584,6.163828,376,2026-12-27,2027-01-01
 windspots-CHGE99,"Dev",windspots.org,46.202629,6.160183,372,2026-12-27,2026-12-31
 windspots-CHVD01,"Lac de Joux",windspots.org,46.620295,6.247439,1006,2026-12-27,2027-01-01
-windspots-CHVD12,"Centre Lausannois d'Aviron",windspots.org,46.512496,6.601139,372,2026-12-27,2027-01-01
-windspots-CHVD13,"Thonon",windspots.org,46.364242,6.44331,376,2026-12-27,2026-12-31
-windspots-CHVD14,"Vaud-DSE 1",windspots.org,46.363615,6.935853,372,2026-12-27,2026-12-31
-windspots-CHVD15,"La Pichette",windspots.org,46.469174,6.811508,372,2026-12-27,2026-12-31
-windspots-CHVD16,"Nernier",windspots.org,46.365348,6.301352,372,2026-12-27,2027-01-01
-windspots-CHVD18,"Vaud-DSE 2",windspots.org,46.202905,6.15994,372,2026-12-28,2026-12-31
+windspots-CHVD12,"Centre Lausannois d'Aviron",windspots.org,46.512496,6.601139,372,2026-12-27,2027-01-02
+windspots-CHVD13,"Thonon",windspots.org,46.364242,6.44331,376,2026-12-27,2027-01-01
+windspots-CHVD14,"Vaud-DSE 1",windspots.org,46.363615,6.935853,372,2026-12-27,2027-01-01
+windspots-CHVD15,"La Pichette",windspots.org,46.469174,6.811508,372,2026-12-27,2027-01-01
+windspots-CHVD16,"Nernier",windspots.org,46.365348,6.301352,372,2026-12-27,2027-01-02
+windspots-CHVD18,"Vaud-DSE 2",windspots.org,46.202905,6.15994,372,2026-12-28,2027-01-01
 windspots-CHVD19,"Lutry",windspots.org,46.502291,6.680347,372,2026-12-27,2027-01-01
 windspots-CHVD20,"Vaud-DSE 3",windspots.org,46.20267,6.16092,372,2026-12-28,2026-12-31
 windspots-CHVD22,"Vaud-DSE 5",windspots.org,46.365348,6.301352,372,2026-12-27,2026-12-30
 windspots-CHVD23,"Vaud-DSE 6",windspots.org,46.365348,6.301352,372,2026-12-28,2026-12-30
-windspots-CHVS02,"Planachaux",windspots.org,46.177117,6.840267,1943,2026-12-27,2027-01-01
-windspots-CHVS03,"Les Pétys",windspots.org,46.194113,6.869848,1502,2026-12-27,2027-01-01
-windspots-CHVS04,"Signal de Soi",windspots.org,46.18653,6.9167,2050,2026-12-27,2027-01-01
-yvbeach-yvbeach,"yvbeach",yvbeach.com,46.80541,6.714839,430,2026-12-27,2027-01-01
-zh-mythenquai,"Zürich Mythenquai",zh,47.3563,8.5366,406,2026-12-27,2027-01-01
-zh-tiefenbrunnen,"Zürich Tiefenbrunnen",zh,47.3478,8.5611,406,2026-12-27,2027-01-01
+windspots-CHVS02,"Planachaux",windspots.org,46.177117,6.840267,1943,2026-12-27,2027-01-02
+windspots-CHVS03,"Les Pétys",windspots.org,46.194113,6.869848,1502,2026-12-27,2027-01-02
+windspots-CHVS04,"Signal de Soi",windspots.org,46.18653,6.9167,2050,2026-12-27,2027-01-02
+yvbeach-yvbeach,"yvbeach",yvbeach.com,46.80541,6.714839,430,2026-12-27,2027-01-02
+zh-mythenquai,"Zürich Mythenquai",zh,47.3563,8.5366,406,2026-12-27,2027-01-02
+zh-tiefenbrunnen,"Zürich Tiefenbrunnen",zh,47.3478,8.5611,406,2026-12-27,2027-01-02
